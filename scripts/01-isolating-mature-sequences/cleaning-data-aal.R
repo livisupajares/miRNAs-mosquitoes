@@ -14,7 +14,7 @@ aal_mirna <- read.csv("databases/01-isolating-mature-sequences/aal-mirna.csv",
 # Add aal- before miRNA name
 aal_mirna$mirna_name <- paste0("aal-", aal_mirna$mirna_name)
 # Total number of unique miRNAs
-length(unique(aal_mirna$mirna_name)) # 118
+length(unique(aal_mirna$mirna_name)) # 120
 
 # ===== Deleting extra columns =====
 # Show name of columns
@@ -67,20 +67,42 @@ aal_mirna_mat_denv_up <- aal_mirna_mat_denv |>
 # Total number of unique miRNAs
 length(unique(aal_mirna_mat_denv_up$mirna_name)) # 24
 
+aal_mirna_mat_denv_down <- aal_mirna_mat_denv |>
+  # Remove problematic miRNAs
+  filter(!mirna_name %in% problematic_mirnas) |>
+  # Keep only down-regulated miRNAs
+  filter(exp_DENV == "down-regulated") |>
+  # Remove duplicate miRNA names, keeping the first occurrence
+  distinct(mirna_name, .keep_all = TRUE)
+
+# Total number of unique miRNAs
+length(unique(aal_mirna_mat_denv_down$mirna_name)) # 22
+
 # Deleting the infection column
-aal_mirna_mat_denv_final <- aal_mirna_mat_denv_up[-c(3:5)]
+aal_mirna_mat_denv_up_final <- aal_mirna_mat_denv_up[-c(3:5)]
+aal_mirna_mat_denv_down_final <- aal_mirna_mat_denv_down[-c(3:5)]
 
 # ==== Replace all Ts into Us ====
-aal_mirna_mat_denv_final$mat_seq <- gsub("T", "U", aal_mirna_mat_denv_final$mat_seq)
+aal_mirna_mat_denv_up_final$mat_seq <- gsub("T", "U", aal_mirna_mat_denv_up_final$mat_seq)
+
+aal_mirna_mat_denv_down_final$mat_seq <- gsub("T", "U", aal_mirna_mat_denv_down_final$mat_seq)
 
 # ===== Save the final data frame =====
 write.csv(
-  aal_mirna_mat_denv_final,
+  aal_mirna_mat_denv_up_final,
   "results/00-isolating-mature-sequences/aal_mat_denv_up_seq.csv",
+  row.names = FALSE
+)
+
+write.csv(
+  aal_mirna_mat_denv_down_final,
+  "results/00-isolating-mature-sequences/aal_mat_denv_down_seq.csv",
   row.names = FALSE
 )
 
 # ==== Convert df to fasta ====
 # convert df to fasta and save output into a custom location for
 # subsequent analysis
-df_2_fasta(aal_mirna_mat_denv_final, "sequences/01-isolating-mature-sequences/aal_mat_denv_up.fasta")
+df_2_fasta(aal_mirna_mat_denv_up_final, "sequences/01-isolating-mature-sequences/aal_mat_denv_up.fasta")
+
+df_2_fasta(aal_mirna_mat_denv_down_final, "sequences/01-isolating-mature-sequences/aal_mat_denv_down.fasta")
