@@ -10,7 +10,7 @@ project root, in this order). Table S1 is only read, never changed.
    v3 sheet) vs miRBase v23.1 (Part 3). Aedes aegypti only.
    Scripts 04-09 also each repeat their Table S1 steps for aae-mirna.csv
    (Table S1 kept for reference). Order: 03, 04, 05, 09 (S1 and v3 export),
-   06, 07, 08.
+   06, 07, 08, then 10 and 10b (Table S1 copy with the new Aedes aegypti rows).
 3. `04-build-aae-mirna-v23.R`: builds `databases/01-isolating-mature-sequences/aae-mirna-v23.csv`.
 
 Shared functions live in `mirbase-helpers.R`.
@@ -36,6 +36,8 @@ accession and normalised name second. A mature product is the pair
 | `aae-mirna-new-rows-literature.csv` | Script 06, aae-mirna part: drafted rows in the aae-mirna.csv layout (45 columns) for aae paper findings missing from it |
 | `literature-aae-mirna-combined.csv` | Script 07, aae-mirna part: every aae paper finding in aae-mirna.csv columns with its evidence and `aae_mirna_status` |
 | `new-v23-mirnas-literature-evidence-aae-mirna.csv` | Script 08, aae-mirna part: new/changed v23 miRNAs vs the aae papers, each finding tagged with its aae-mirna.csv status |
+| `TableS1-aae-with-new-literature.xlsx` | Scripts 10 + 10b: copy of Table S1 (metadata + Aedes aegypti sheets of the 2026-11-29 export) with every Aedes aegypti paper miRNA missing from it appended, one row per miRNA per study, filled green; extra columns `is_new`, `needs_manual_revision` (orange when yes), `citation` (Lastname Year), `revision_reason`, `mirna_name_paper`, `sequence_source`, `conditions`, `evidence_locator` |
+| `s1-aae-copy-new-rows.csv` | Script 10: the same rows as text (input of 10b) |
 | `aae-mirbase-v23-in-s1.csv` | Reverse view: every v23 mature miRNA, whether it was in v22, and whether (and in which S1 Excel rows) it appears in S1 |
 
 ## Status values in the S1 files
