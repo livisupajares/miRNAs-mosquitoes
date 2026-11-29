@@ -1,5 +1,6 @@
 # ~~~~~ HELPER FUNCTIONS FOR miRBase / TABLE S1 COMPARISONS ~~~~~
-# Sourced by 02-compare-mirbase-v22-v23.R and 03-reconcile-s1-v23.R
+# Sourced by 02-compare-mirbase-v22-v23.R, 03-reconcile-s1-v23.R and
+# 10-reconcile-aae-mirna-v23.R
 library(dplyr)
 library(stringr)
 library(tidyr)
@@ -56,4 +57,84 @@ mirbase_long <- function(path) {
       precursors = paste(unique(pre_name), collapse = "; "),
       .groups = "drop"
     )
+}
+
+# Mature sequence as written in a curated table -> clean RNA, or NA.
+# Accepts "SEQ" or the miRBase "start - SEQ - end" format. Anything else
+# (e.g. the note "NO HAY SECUENCIA") becomes NA instead of being stripped down
+# to the letters A/C/G/U it happens to contain ("NO HAY SECUENCIA" -> "ACUCA").
+parse_mat_seq <- function(x) {
+  core <- str_match(
+    as.character(x),
+    "^\\s*(?:\\d+\\s*-\\s*)?([ACGUTacgut]+)(?:\\s*-\\s*\\d+)?\\s*$"
+  )[, 2]
+  clean_seq(core)
+}
+
+# For one curated sequence s, find its v23.1 mature product(s):
+# exact sequence first, then containment (isomiR). Returns one row per hit.
+match_v23 <- function(s, v23, label = "S1") {
+  if (is.na(s)) {
+    return(tibble(match_type = paste("no sequence in", label)))
+  }
+  exact <- v23 |> filter(mat_seq == s)
+  if (nrow(exact) > 0) {
+    return(exact |> transmute(
+      match_type = "exact sequence",
+      v23_acc = mat_acc, v23_name = mat_name, v23_seq = mat_seq
+    ))
+  }
+  part <- v23 |> filter(str_detect(mat_seq, fixed(s)) | str_detect(s, fixed(mat_seq)))
+  if (nrow(part) > 0) {
+    return(part |> transmute(
+      match_type = paste0("isomiR: ", seq_relation(s, mat_seq)),
+      v23_acc = mat_acc, v23_name = mat_name, v23_seq = mat_seq
+    ))
+  }
+  tibble(match_type = "no sequence match")
+}
+
+# Map distinct curated entries (columns acc_in, name_in, seq_in) to v23.1 and
+# give each match a status to act on. Used by 10-reconcile-aae-mirna-v23.R
+# (same rules as the inline code in 03-reconcile-s1-v23.R).
+# `label` names the curated table in the status text ("S1", "aae-mirna").
+classify_vs_v23 <- function(entries, v22, v23, label = "S1") {
+  L <- label
+  entries |>
+    mutate(m = lapply(seq_in, match_v23, v23 = v23, label = L)) |>
+    unnest(m) |>
+    # Fall back to the curated accession when the sequence found nothing
+    left_join(
+      v23 |> select(acc_in = mat_acc, acc_v23_name = mat_name, acc_v23_seq = mat_seq),
+      by = "acc_in", relationship = "many-to-many"
+    ) |>
+    mutate(
+      seq_in_v22 = seq_in %in% v22$mat_seq,
+      acc_is_precursor = str_detect(coalesce(acc_in, ""), "^MI\\d"),
+      acc_agrees = !is.na(v23_acc) & coalesce(acc_in, "") == v23_acc,
+      name_agrees = !is.na(v23_name) & strip_species(v23_name) == name_in,
+      seed_same = is.na(v23_seq) | seed(seq_in) == seed(v23_seq),
+      status = case_when(
+        match_type == "exact sequence" & acc_agrees & name_agrees ~ "OK: unchanged",
+        match_type == "exact sequence" & acc_agrees ~ "OK: rename only",
+        match_type == "exact sequence" & !v23_acc %in% v22$mat_acc ~
+          "NEW: now in miRBase (accession new in v23)",
+        match_type == "exact sequence" & acc_is_precursor ~
+          paste("FIX:", L, "has precursor (MI) accession, use mature"),
+        match_type == "exact sequence" & is.na(acc_in) ~ paste("FIX:", L, "accession missing"),
+        match_type == "exact sequence" ~ "CHECK: sequence matches a different accession",
+        # The table copied the v22 sequence and miRBase has since changed it
+        str_starts(match_type, "isomiR") & acc_agrees & seq_in_v22 & seed_same ~
+          paste0("UPDATE: v23 changed sequence (", L, " has v22 seq), same seed"),
+        str_starts(match_type, "isomiR") & acc_agrees & seq_in_v22 ~
+          paste0("UPDATE: v23 changed sequence (", L, " has v22 seq), SEED DIFFERS"),
+        str_starts(match_type, "isomiR") & seed_same ~ "CHECK: isomiR, same seed",
+        str_starts(match_type, "isomiR") ~ "CHECK: isomiR, SEED DIFFERS",
+        !is.na(acc_v23_seq) ~ "CHECK: accession exists but sequence differs",
+        TRUE ~ "NOT IN miRBase v23"
+      )
+    ) |>
+    # Only keep the accession fallback columns when they were needed
+    mutate(across(c(acc_v23_name, acc_v23_seq), ~ if_else(is.na(v23_acc), .x, NA_character_))) |>
+    distinct()
 }
