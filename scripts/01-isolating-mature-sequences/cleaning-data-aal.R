@@ -78,22 +78,44 @@ aal_mirna_mat_denv_down <- aal_mirna_mat_denv |>
 # Total number of unique miRNAs
 length(unique(aal_mirna_mat_denv_down$mirna_name)) # 22
 
+# Up and down-regulated together (problematic miRNAs already excluded, so no
+# miRNA appears in both sets)
+aal_mirna_mat_denv_up_down <- bind_rows(
+  aal_mirna_mat_denv_up,
+  aal_mirna_mat_denv_down
+)
+
+# Total number of unique miRNAs
+length(unique(aal_mirna_mat_denv_up_down$mirna_name)) # 46
+
 # Deleting the infection column
 aal_mirna_mat_denv_up_final <- aal_mirna_mat_denv_up[-c(3:5)]
 aal_mirna_mat_denv_down_final <- aal_mirna_mat_denv_down[-c(3:5)]
+aal_mirna_mat_denv_up_down_final <- aal_mirna_mat_denv_up_down[-c(3:5)]
 
 # ==== Replace all Ts into Us ====
 aal_mirna_mat_denv_up_final$mat_seq <- gsub("T", "U", aal_mirna_mat_denv_up_final$mat_seq)
 
 aal_mirna_mat_denv_down_final$mat_seq <- gsub("T", "U", aal_mirna_mat_denv_down_final$mat_seq)
 
+aal_mirna_mat_denv_up_down_final$mat_seq <- gsub("T", "U", aal_mirna_mat_denv_up_down_final$mat_seq)
+
 # ===== Save the final data frame =====
+# Up and down-regulated together
+write.csv(
+  aal_mirna_mat_denv_up_down_final,
+  "results/00-isolating-mature-sequences/aal_mat_denv_up_down_seq.csv",
+  row.names = FALSE
+)
+
+# Up-regulated
 write.csv(
   aal_mirna_mat_denv_up_final,
   "results/00-isolating-mature-sequences/aal_mat_denv_up_seq.csv",
   row.names = FALSE
 )
 
+# Down-regulated
 write.csv(
   aal_mirna_mat_denv_down_final,
   "results/00-isolating-mature-sequences/aal_mat_denv_down_seq.csv",
@@ -103,6 +125,11 @@ write.csv(
 # ==== Convert df to fasta ====
 # convert df to fasta and save output into a custom location for
 # subsequent analysis
+# Up and down-regulated together
+df_2_fasta(aal_mirna_mat_denv_up_down_final, "sequences/01-isolating-mature-sequences/aal_mat_denv_up_down.fasta")
+
+# Up-regulated
 df_2_fasta(aal_mirna_mat_denv_up_final, "sequences/01-isolating-mature-sequences/aal_mat_denv_up.fasta")
 
+# Down-regulated
 df_2_fasta(aal_mirna_mat_denv_down_final, "sequences/01-isolating-mature-sequences/aal_mat_denv_down.fasta")
