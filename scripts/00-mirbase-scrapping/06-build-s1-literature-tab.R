@@ -20,6 +20,10 @@
 #   curation_status: ADD (missing, significant), CHECK (S1 has a similar
 #   name, a human must decide), EXCLUDED (not significant in the paper).
 #
+# The same steps are then repeated for aae-mirna.csv (v3 sheet, Aedes aegypti
+# tab), from step (d) of script 05, in that table's own column layout:
+#   results/00-mirbase-v23/aae-mirna-new-rows-literature.csv
+#
 # Run from the project root (after 05-):
 #   Rscript scripts/00-mirbase-scrapping/06-build-s1-literature-tab.R
 
@@ -64,4 +68,40 @@ tab <- bind_rows(rows) |>
 write.csv(tab, file.path(out_dir, "s1-new-tab-literature.csv"), row.names = FALSE)
 cat("Rows:", nrow(tab), "\n")
 print(count(tab, infection, species, citation_exp,
+            curation_status = str_sub(curation_status, 1, 8)))
+
+# ==== SAME STEPS FOR aae-mirna.csv (v3 sheet, Aedes aegypti tab) ====
+# Input: step (d) of script 05 (aae papers only). Rows are drafted in the
+# aae-mirna.csv column layout, with study-level columns copied from an
+# aae-mirna.csv row of the same study. Table S1 output above is kept.
+# All text: the aae subset has only numeric logFC values, and the table's
+# columns are text
+lit_aae <- read.csv(file.path(out_dir, "literature-aae-vs-v23-vs-aae-mirna.csv"),
+                    na.strings = c("", "NA"), colClasses = "character")
+use_aae_mirna_tables()
+
+cand_aae <- lit_aae |>
+  filter(in_aae_mirna != "yes") |>
+  mutate(
+    p_num = suppressWarnings(as.numeric(p)),
+    curation_status = case_when(
+      !is.na(p_num) & p_num > 0.05 ~ "EXCLUDED: not significant (p > 0.05)",
+      str_starts(in_aae_mirna, "yes, but") ~ paste0("CHECK: aae-mirna already has ", aae_mirna_names),
+      str_starts(in_aae_mirna, "only in rows") ~
+        paste0("CHECK: aae-mirna has it in a row with no citation: ", aae_mirna_names),
+      TRUE ~ "ADD"
+    )
+  ) |>
+  add_row_keys()
+
+tab_aae <- bind_rows(build_s1_rows(cand_aae)) |>
+  attach_s1_notes() |>
+  rename(aae_mirna_cell_notes = s1_cell_notes) |>
+  select(all_of(s1_cols), all_of(sub("s1_cell_notes", "aae_mirna_cell_notes", review_cols))) |>
+  mutate(across(everything(), ~ coalesce(as.character(.x), "NA"))) |>
+  arrange(curation_status != "ADD", infection, citation_exp, mirna_name)
+
+write.csv(tab_aae, file.path(out_dir, "aae-mirna-new-rows-literature.csv"), row.names = FALSE)
+cat("\naae-mirna.csv rows:", nrow(tab_aae), "\n")
+print(count(tab_aae, infection, citation_exp,
             curation_status = str_sub(curation_status, 1, 8)))

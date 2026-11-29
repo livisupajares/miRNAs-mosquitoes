@@ -1,0 +1,18 @@
+sheet,cell,row,column_letter,column_name,cell_value,mirna_name,acc_mirb,species,citation_exp,doi_exp,infection,row_mirna_in_note,mirnas_named_in_note,same_note_on_cells,note
+Aedes aegypti,B39,39,B,mirna_name,miR-276-3p,miR-276-3p,MIMAT0014223,Aedes aegypti,"Etebari et al., 2015",10.1038/srep15968,denv,TRUE,mir276,,"No aparece miR-276-3p, sino solo como miR-276 en el paper."
+Aedes aegypti,W39,39,W,exp_metric_denv,"IsomiR/Exact read count ratio of 3′ multiple nucleotides extension isomiRs control vs infected, p < 0.05",miR-276-3p,MIMAT0014223,Aedes aegypti,"Etebari et al., 2015",10.1038/srep15968,denv,NA,,,"There's no exacto value. Or cutoff values, it's only been determined that it is statistically significant (p < 0.05) and lower than controls."
+Aedes aegypti,B54,54,B,mirna_name,miR-2945-3p,miR-2945-3p,MIMAT0014316,Aedes aegypti,"Campbell et al., 2014",10.1111/imb.12070,denv,TRUE,mir2945,,"Hay miR-2945-5p(4) en Campbell et al, 2014 y hace match con esta secucnia, pero en miRBase está como 3p."
+Aedes aegypti,B87,87,B,mirna_name,miR-34-5p,miR-34-5p,MIMAT0014245,Aedes aegypti,"Campbell et al., 2014",10.1111/imb.12070,denv,TRUE,mir34,,"Hay miR-34-3p(9d) en Campbell et al, 2014 y hace match con esta secuencia, pero en miRBase está como 5p."
+Aedes aegypti,B191,191,B,mirna_name,miR-999,miR-999,MIMAT0014257,Aedes aegypti,"Campbell et al., 2014",10.1111/imb.12070,denv,TRUE,mir999,,"Está en el paper como miR-999-5p(9d), con un nucleòtido más a la derecha del pre-miRNA comparado con el de miRBase + un CG. 
+
+Por lo que tengo que cambié la secuancia para que haga match al paper."
+Aedes aegypti,B203,203,B,mirna_name,let-7,let-7,MIMAT0014299,Aedes aegypti,"Campbell et al., 2014",10.1111/imb.12070,denv,TRUE,let7,,"En el review está como let-7-5p, pero en miRBase está como let-7"
+Aedes aegypti,B210,210,B,mirna_name,miR-10,miR-10,MIMAT0014277,Aedes aegypti,"Etebari et al., 2015",10.1038/srep15968,denv,TRUE,mir10; mir285; mir989,,"Esta como miR-10 en miRbase, pero como miR-10-5p en el paper.
+Specific classes of isomiRs were observed to be considerably altered in their prevalence by DENV infection. The 3′ multiple nucleotide extension (3MNE) class of isomiRs displayed statistically significant induction in response to DENV infection in miR-285-3p, miR-989-3p and miR-10-5p
+
+isomiR = Recent findings have demonstrated that despite typically being annotated as a specific sequence, individual miRNAs often exist in a range of length and sequence variations termed isomiRs. These variants or isomiRs were once thought to be sequencing errors but have since been demonstrated to be physiologically relevant and post-transcriptionally modified miRNA variants"
+Aedes aegypti,W210,210,W,exp_metric_denv,"IsomiR/Exact read count ratio of 3′ multiple nucleotides extension isomiRs control vs infected, p < 0.05",miR-10,MIMAT0014277,Aedes aegypti,"Etebari et al., 2015",10.1038/srep15968,denv,NA,,,"Median value < 2 of infected. There's no exacto value. Or cutoff values, it's only been determined that it is statistically significant and higher than controls. 
+
+3NM = The read is at least two nucleotides longer than the reference mature sequence, but the  nucleotides align with the hairpin sequence."
+Aedes aegypti,X220,220,X,exp_denv_value,31.9,miR-11900,MIMAT0045999,Aedes aegypti,"Miesen et al., 2016",10.1371/journal.pntd.0004452,denv,NA,,,numerical decrease from 79.7 (control) to 31.9 RPM (denv-2); 79.7/31.9 = 2.50; more than 2-fold difference.
+Aedes aegypti,B225,225,B,mirna_name,miR-124,miR-124,MIMAT0014282,Aedes aegypti,"Campbell et al., 2014",10.1111/imb.12070,denv,TRUE,mir124,,"Se encuentra miR-124-5p en Campbell, et al 2014. En miRBase sale como miR-124"

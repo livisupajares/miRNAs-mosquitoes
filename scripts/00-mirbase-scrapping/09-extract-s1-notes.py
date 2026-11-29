@@ -33,6 +33,14 @@
 # Run from the project root:
 #   python3 scripts/00-mirbase-scrapping/09-extract-s1-notes.py
 #   python3 scripts/00-mirbase-scrapping/09-extract-s1-notes.py <in.xlsx> <out.csv>
+#   python3 scripts/00-mirbase-scrapping/09-extract-s1-notes.py <in.xlsx> <out.csv> "<sheet>"
+#
+# The third argument keeps only one sheet. The aae-mirna.csv version (Aedes
+# aegypti tab of the v3 sheet only; its other tabs are ignored) is:
+#   python3 scripts/00-mirbase-scrapping/09-extract-s1-notes.py \
+#     databases/00-mirbase-scrapping/mirna-vectores-v3-sheet-export-2026-11-29.xlsx \
+#     results/00-mirbase-v23/aae-mirna-v3-cell-notes.csv "Aedes aegypti"
+# Its row numbers are the same as the rows of aae-mirna.csv (row 1 = header).
 
 import csv
 import os
@@ -83,11 +91,14 @@ def mirnas_in(text):
 def main():
     src = sys.argv[1] if len(sys.argv) > 1 else IN_DEFAULT
     out = sys.argv[2] if len(sys.argv) > 2 else OUT_DEFAULT
+    only_sheet = sys.argv[3] if len(sys.argv) > 3 else None
     os.makedirs(os.path.dirname(out), exist_ok=True)
 
     wb = openpyxl.load_workbook(src, data_only=True)
     rows = []
     for ws in wb.worksheets:
+        if only_sheet is not None and ws.title != only_sheet:
+            continue
         # Header row 1 gives the column names; the metadata sheet has none.
         hdr = {}
         for c in range(1, ws.max_column + 1):

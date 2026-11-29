@@ -11,6 +11,10 @@
 #   databases/00-mirbase-scrapping/literature/su2017-additional-file1-seqs.tsv
 # Table S1 is read only.
 #
+# Step (d) repeats the Table S1 check (c) against aae-mirna.csv (the Aedes
+# aegypti tab of the v3 sheet), for the aae papers only:
+#   results/00-mirbase-v23/literature-aae-vs-v23-vs-aae-mirna.csv
+#
 # Run from the project root (after 02- and 03-):
 #   Rscript scripts/00-mirbase-scrapping/05-literature-vs-v23.R
 
@@ -144,6 +148,75 @@ out <- res |>
 
 write.csv(out, file.path(out_dir, "literature-all-vs-v23-vs-s1.csv"), row.names = FALSE)
 
+# ==== (d) aae-mirna.csv (v3 sheet, Aedes aegypti tab) instead of Table S1 ====
+# Same step (c), repeated against aae-mirna.csv. Table S1 is kept above for
+# reference. Aedes aegypti only: only papers on aae are looked up, because
+# aae-mirna.csv has no albopictus rows.
+# Two things in this table that Table S1 does not have:
+#   - 44 rows have a blank citation_exp (the v3 sheet lost them), so a study
+#     match is impossible for those rows. A paper miRNA that matches one of
+#     them by sequence or name is reported as "only in rows with no citation".
+#   - "Hussain et al., 2011)" has a stray ")", which is dropped for matching.
+aae_tab <- read.csv("databases/01-isolating-mature-sequences/aae-mirna.csv",
+  colClasses = "character", na.strings = c("", "NA"),
+  check.names = FALSE, encoding = "UTF-8"
+) |>
+  transmute(
+    citation_exp = str_remove(str_trim(citation_exp), "\\)$"),
+    infection, mirna_name = str_trim(mirna_name),
+    mat_seq_s1 = parse_mat_seq(mat_seq),
+    base = norm_base(mirna_name), arm = get_arm(mirna_name)
+  )
+
+res_aae <- res |> filter(species == "aae")
+
+aae_match <- function(lit_rows, tab, by) {
+  lit_rows |>
+    select(row_id, study, infection, seq, base, arm) |>
+    inner_join(tab, by = by, relationship = "many-to-many") |>
+    mutate(
+      by_seq = !is.na(seq) & !is.na(mat_seq_s1) &
+        (seq == mat_seq_s1 | str_detect(seq, fixed(mat_seq_s1)) |
+          str_detect(mat_seq_s1, fixed(seq))),
+      by_name = base.x == base.y & (is.na(arm.x) | is.na(arm.y) | arm.x == arm.y),
+      by_locus = locus_id(base.x) == locus_id(base.y)
+    ) |>
+    filter(by_seq | by_name | by_locus)
+}
+
+# Same study and infection
+aae_hit <- aae_match(res_aae, aae_tab |> filter(!is.na(citation_exp)),
+  by = c("study" = "citation_exp", "infection")
+) |>
+  group_by(row_id) |>
+  summarise(
+    in_aae_mirna = if_else(any(by_seq | by_name), "yes", "yes, but aae-mirna name differs (check)"),
+    aae_mirna_names = paste(unique(mirna_name), collapse = "; "),
+    .groups = "drop"
+  )
+# Rows with no citation: same infection, matched by sequence or name only
+aae_nocit <- aae_match(res_aae, aae_tab |> filter(is.na(citation_exp)), by = "infection") |>
+  filter(by_seq | by_name) |>
+  group_by(row_id) |>
+  summarise(nocit_names = paste(unique(mirna_name), collapse = "; "), .groups = "drop")
+
+out_aae <- res_aae |>
+  left_join(aae_hit, by = "row_id") |>
+  left_join(aae_nocit, by = "row_id") |>
+  mutate(
+    in_aae_mirna = case_when(
+      !is.na(in_aae_mirna) ~ in_aae_mirna,
+      !is.na(nocit_names) ~ "only in rows with no citation (check)",
+      TRUE ~ "NO - missing from aae-mirna.csv"
+    ),
+    aae_mirna_names = coalesce(aae_mirna_names, nocit_names)
+  ) |>
+  select(study, infection, species, system, comparison, mirna_reported, seq_reported, seq_source,
+         direction, logFC, p, locator, v23_match, v23_name, v23_acc, v23_seq_pos,
+         v23_relation, v23_new, name_candidates, new_arms, in_aae_mirna, aae_mirna_names)
+
+write.csv(out_aae, file.path(out_dir, "literature-aae-vs-v23-vs-aae-mirna.csv"), row.names = FALSE)
+
 # ==== Console summary ====
 cat("Rows (study x miRNA x condition):", nrow(out), "\n")
 print(count(out, infection, study, in_s1))
@@ -153,3 +226,6 @@ print(out |> filter(v23_new %in% TRUE) |>
 cat("\nName-only rows whose locus has a NEW v23 arm (arm unknown):\n")
 print(out |> filter(is.na(seq_reported), new_arms != "") |>
         select(infection, study, mirna_reported, direction, new_arms, in_s1))
+cat("\n== aae papers vs aae-mirna.csv (v3 sheet, Aedes aegypti tab) ==\n")
+cat("Rows:", nrow(out_aae), "\n")
+print(count(out_aae, infection, in_aae_mirna))

@@ -225,3 +225,49 @@ build_s1_rows <- function(cand) lapply(seq_len(nrow(cand)), function(i) {
       new_v23_arms_at_locus = x$new_arms
     )
 })
+
+# ==== Switch to aae-mirna.csv (v3 sheet, Aedes aegypti tab) ====
+# Scripts 06 and 07 first build their Table S1 outputs (kept for reference),
+# then call this to repeat the same steps with aae-mirna.csv as the table:
+#   - templates and column layout come from aae-mirna.csv (45 columns, not the
+#     33 of Table S1), Aedes aegypti rows only;
+#   - cell notes come from the v3 sheet's Aedes aegypti tab
+#     (09-extract-s1-notes.py, aae-mirna-v3-cell-notes.csv).
+# The functions above read these globals when they run, so after this call
+# build_s1_rows() and attach_s1_notes() work on aae-mirna.csv.
+use_aae_mirna_tables <- function() {
+  tab <- read.csv("databases/01-isolating-mature-sequences/aae-mirna.csv",
+    colClasses = "character", na.strings = c("", "NA"),
+    check.names = FALSE, encoding = "UTF-8"
+  ) |>
+    mutate(
+      acc_mirb = str_trim(acc_mirb), mirna_name = str_trim(mirna_name),
+      citation_exp = str_remove(str_trim(citation_exp), "\\)$")
+    )
+  s1_cols <<- names(tab)
+  templates <<- tab |>
+    filter(!is.na(infection), !is.na(citation_exp)) |>
+    group_by(citation_exp, infection) |>
+    slice(1) |>
+    ungroup() |>
+    mutate(across(everything(), ~ str_replace(.x, "^(-?[0-9]+)\\.0$", "\\1")))
+  notes_file <- "results/00-mirbase-v23/aae-mirna-v3-cell-notes.csv"
+  s1_notes <<- if (file.exists(notes_file)) {
+    read.csv(notes_file, na.strings = c("", "NA"), encoding = "UTF-8") |>
+      filter(!is.na(note), note != "") |>
+      mutate(
+        key = note_key(citation_exp, mirna_name),
+        label = paste0(
+          if_else(row_mirna_in_note %in% "FALSE", "CHECK PLACEMENT ", ""),
+          "[", sheet, "!", cell, " ", column_name, "] ", str_squish(note)
+        )
+      ) |>
+      group_by(key) |>
+      summarise(s1_cell_notes = paste(unique(label), collapse = " || "), .groups = "drop")
+  } else {
+    message("NOTE: ", notes_file, " not found; run 09-extract-s1-notes.py on the ",
+            "v3 sheet export first (see that script's header).")
+    tibble(key = character(), s1_cell_notes = character())
+  }
+  invisible(NULL)
+}

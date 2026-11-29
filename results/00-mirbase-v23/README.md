@@ -8,6 +8,9 @@ project root, in this order). Table S1 is only read, never changed.
 2. `03-reconcile-s1-v23.R`: Table S1 (Aedes aegypti) vs miRBase v23.1 (Part 2), and
    `databases/01-isolating-mature-sequences/aae-mirna.csv` (the Aedes aegypti tab of the
    v3 sheet) vs miRBase v23.1 (Part 3). Aedes aegypti only.
+   Scripts 04-09 also each repeat their Table S1 steps for aae-mirna.csv
+   (Table S1 kept for reference). Order: 03, 04, 05, 09 (S1 and v3 export),
+   06, 07, 08.
 3. `04-build-aae-mirna-v23.R`: builds `databases/01-isolating-mature-sequences/aae-mirna-v23.csv`.
 
 Shared functions live in `mirbase-helpers.R`.
@@ -27,6 +30,12 @@ accession and normalised name second. A mature product is the pair
 | `aae-mirna-csv-vs-sheet-v3.csv` | Script 03 Part 3: every cell where `databases/01-isolating-mature-sequences/aae-mirna.csv` differs from the Aedes aegypti tab of the v3 sheet export (2026-11-29: only row 276 `exp_denv_value`, 2.63 vs 2.632) |
 | `aae-mirna-vs-mirbase-v23.csv` | Script 03 Part 3: same as `s1-aae-vs-mirbase-v23.csv`, but for every distinct entry of `aae-mirna.csv` (= v3 sheet, Aedes aegypti tab) |
 | `aae-mirna-denv-vs-mirbase-v23.csv` | Script 03 Part 3: same, only entries with DENV evidence |
+| `../../databases/01-isolating-mature-sequences/aae-mirna-v3-sheet-v23.csv` | Script 04 Part 2: aae-mirna.csv with the v23.1 update applied (same rules and manual decisions as the S1 version `aae-mirna-v23.csv`) |
+| `literature-aae-vs-v23-vs-aae-mirna.csv` | Script 05 step (d): every finding from an **aae** paper vs v23.1 and vs aae-mirna.csv (`in_aae_mirna`). 44 aae-mirna rows have no citation; matches to those are flagged "only in rows with no citation (check)" |
+| `aae-mirna-v3-cell-notes.csv` | Script 09 run on the v3 sheet export, Aedes aegypti tab only (10 notes) |
+| `aae-mirna-new-rows-literature.csv` | Script 06, aae-mirna part: drafted rows in the aae-mirna.csv layout (45 columns) for aae paper findings missing from it |
+| `literature-aae-mirna-combined.csv` | Script 07, aae-mirna part: every aae paper finding in aae-mirna.csv columns with its evidence and `aae_mirna_status` |
+| `new-v23-mirnas-literature-evidence-aae-mirna.csv` | Script 08, aae-mirna part: new/changed v23 miRNAs vs the aae papers, each finding tagged with its aae-mirna.csv status |
 | `aae-mirbase-v23-in-s1.csv` | Reverse view: every v23 mature miRNA, whether it was in v22, and whether (and in which S1 Excel rows) it appears in S1 |
 
 ## Status values in the S1 files
