@@ -19,6 +19,7 @@
 library(dplyr)
 library(stringr)
 library(tidyr)
+# library(readr)
 source("scripts/00-mirbase-scrapping/mirbase-helpers.R")
 
 # ==== PATHS ====
@@ -27,9 +28,19 @@ out_dir <- "results/00-mirbase-v23"
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
 # ==== IMPORT DATA ====
+# aae_v22 <- read_csv("databases/00-mirbase-scrapping/aae-v22.csv")
+# View(aae_v22)
+#
+# aae_v23 <- read_csv("databases/00-mirbase-scrapping/aae-v23.csv")
+# View(aae_v23)
+
 # mirbase_long() gives one row per mature product (accession + sequence),
 # with both arms of every precursor already unfolded into separate rows.
+# this is because in aae_v22 and aae_v33, each row is a miRNA precursor.
+# Each row contains two mature miRNAs (not always)
+# 155 pre miRNAs -→ 164 mature miRNAs
 v22 <- mirbase_long(file.path(in_dir, "aae-v22.csv"))
+# 157 pre miRNAs → 241 mature miRNAs
 v23 <- mirbase_long(file.path(in_dir, "aae-v23.csv"))
 
 # ==== ONE ROW PER NAME ====
