@@ -14,7 +14,7 @@ aae_mirna <- read.csv("databases/01-isolating-mature-sequences/aae-mirna.csv",
 # Add aae- before miRNA name
 aae_mirna$mirna_name <- paste0("aae-", aae_mirna$mirna_name)
 # Total number of unique miRNAs
-length(unique(aae_mirna$mirna_name)) # 123
+length(unique(aae_mirna$mirna_name)) # 127
 
 # ===== Deleting extra columns =====
 # Show name of columns
@@ -29,31 +29,34 @@ aae_mirna_subset <- aae_mirna[-c(1, 3, 5:20, 23:43, 45)]
 aae_mirna_clean <- subset(aae_mirna_subset, !(is.na(mat_seq)))
 
 # Total number of unique miRNAs
-length(unique(aae_mirna_clean$mirna_name)) # 117
+length(unique(aae_mirna_clean$mirna_name)) # 121
 
 # ==== Subsetting miRNAs in DENV ====
 aae_mirna_mat_denv <-
   aae_mirna_clean[grepl("denv", aae_mirna_clean$infection), ]
 
 # Total number of unique miRNAs
-length(unique(aae_mirna_mat_denv$mirna_name)) # 21
+length(unique(aae_mirna_mat_denv$mirna_name)) # 32
 
 # ==== Deleting duplicated rows based on miRNA_name ====
 aae_mirna_mat_denv <-
   aae_mirna_mat_denv[!duplicated(aae_mirna_mat_denv$mirna_name), ]
+
 # Total number of unique miRNAs
-length(unique(aae_mirna_mat_denv$mirna_name)) # 21
+length(unique(aae_mirna_mat_denv$mirna_name)) # 32
 
 # ==== Filtering two dataframes with up and down regulated miRNAs ====
 aae_mirna_mat_denv_up <-
   aae_mirna_mat_denv[grepl("up-regulated", aae_mirna_mat_denv$exp_DENV), ]
+
 # Total number of unique miRNAs
-length(unique(aae_mirna_mat_denv_up$mirna_name)) # 2
+length(unique(aae_mirna_mat_denv_up$mirna_name)) # 4
 
 aae_mirna_mat_denv_down <-
   aae_mirna_mat_denv[grepl("down-regulated", aae_mirna_mat_denv$exp_DENV), ]
+
 # Total number of unique miRNAs
-length(unique(aae_mirna_mat_denv_down$mirna_name)) # 19
+length(unique(aae_mirna_mat_denv_down$mirna_name)) # 28
 
 # Deleting the infection and exp_DENV column
 aae_mirna_mat_denv <- aae_mirna_mat_denv[-c(3:5)]
