@@ -1,6 +1,7 @@
 # ~~~~~ RECONCILE TABLE S1 WITH miRBase v23.1 ~~~~~
 # Goal: find out exactly what the miRBase v23.1 update changes for the
-# miRNAs curated in Table S1, WITHOUT touching Table S1 itself.
+# Aedes aegypti miRNAs curated in Table S1 (Part 2) and in the Aedes aegypti
+# tab of the v3 sheet, aae-mirna.csv (Part 3), WITHOUT touching either table.
 #
 # Design rules (why this is different from 01-diff-mirbasev22-v23.R):
 #   1. The unit of comparison is a MATURE miRNA = (mature accession, sequence).
@@ -128,32 +129,87 @@ write.csv(s1_denv_vs_v23, file.path(out_dir, "s1-aae-denv-vs-mirbase-v23.csv"),
   row.names = FALSE
 )
 
-# ==== PART 3: TABLE S1 (aal) vs miRBase v23.1 aae (naming help only) ====
-# There is no A. albopictus in miRBase. An identical aae mature sequence is a
-# useful hint for the canonical name/arm, not proof of identity.
-s1_aal <- read_excel(file.path(in_dir, "table-s1.xlsx"), sheet = "Aedes albopictus", na = c("", "NA")) |>
-  mutate(excel_row = row_number() + 1, s1_seq = clean_seq(mat_seq)) |>
-  group_by(name_s1 = mirna_name, s1_seq) |>
+# ==== PART 3: aae-mirna.csv (v3 sheet, Aedes aegypti tab) vs miRBase v23.1 ====
+# Same reconciliation as Part 2, but for the Aedes aegypti tab of the Google
+# Sheet "miRNA vectores papers_eliminados_denv_downloaded v3"
+# (id 1MlVXECdXpFMAEipqTM-JMifRbilrACwhlK0oh1BKwlA). Only that tab is used.
+#   - Input: databases/01-isolating-mature-sequences/aae-mirna.csv, the
+#     committed copy of that tab (same 292 rows, same order). It is what
+#     target prediction uses and it does not change when the sheet is edited.
+#   - Check: a dated export of the sheet is compared cell by cell with the
+#     csv; differences go to aae-mirna-csv-vs-sheet-v3.csv, and the script
+#     stops if they disagree on accession, name or sequence.
+aae_csv <- "databases/01-isolating-mature-sequences/aae-mirna.csv"
+sheet_export <- file.path(in_dir, "mirna-vectores-v3-sheet-export-2026-11-29.xlsx")
+
+aae_raw <- read.csv(aae_csv,
+  colClasses = "character", na.strings = c("", "NA"),
+  check.names = FALSE, encoding = "UTF-8"
+)
+sheet <- read_excel(sheet_export,
+  sheet = "Aedes aegypti", col_types = "text", na = c("", "NA")
+) |>
+  # Drop the empty row and the stray "123" below the table
+  filter(!(is.na(acc_mirb) & is.na(mat_seq) & is.na(species)))
+
+stopifnot(
+  identical(names(aae_raw), names(sheet)),
+  nrow(aae_raw) == nrow(sheet)
+)
+
+# Compare text, ignoring surrounding spaces and Excel's "24.0" for 24
+norm_cell <- function(x) str_remove(str_trim(x), "(?<=\\d)\\.0$")
+csv_vs_sheet <- lapply(names(aae_raw), function(col) {
+  a <- norm_cell(aae_raw[[col]])
+  b <- norm_cell(sheet[[col]])
+  differs <- !((is.na(a) & is.na(b)) | (!is.na(a) & !is.na(b) & a == b))
+  tibble(
+    excel_row = which(differs) + 1, column = col,
+    mirna_name = aae_raw$mirna_name[differs],
+    csv_value = aae_raw[[col]][differs], sheet_value = sheet[[col]][differs]
+  )
+}) |> bind_rows()
+write.csv(csv_vs_sheet, file.path(out_dir, "aae-mirna-csv-vs-sheet-v3.csv"), row.names = FALSE)
+if (any(csv_vs_sheet$column %in% c("acc_mirb", "mirna_name", "mat_seq"))) {
+  stop("aae-mirna.csv and the v3 sheet disagree on accession, name or sequence")
+}
+
+aae_vs_v23 <- aae_raw |>
+  mutate(
+    excel_row = row_number() + 1,
+    # 84 accessions in this table end in trailing spaces
+    acc_mirb = str_trim(acc_mirb),
+    mirna_name = str_trim(mirna_name),
+    # Like clean_seq(), but notes such as "NO HAY SECUENCIA" become NA
+    seq_in = parse_mat_seq(mat_seq)
+  ) |>
+  group_by(acc_in = acc_mirb, name_in = mirna_name, seq_in) |>
   summarise(
     excel_rows = paste(excel_row, collapse = ","),
+    n_entries = n(),
     infections = paste(sort(unique(na.omit(infection))), collapse = ","),
     denv_regulation = paste(sort(unique(na.omit(exp_DENV))), collapse = ","),
     studies = paste(unique(citation_exp), collapse = "; "),
     .groups = "drop"
   ) |>
-  mutate(m = lapply(s1_seq, match_one)) |>
-  unnest(m) |>
-  mutate(
-    name_agrees = !is.na(v23_name) & strip_species(v23_name) == name_s1,
-    seed_same = is.na(v23_seq) | seed(s1_seq) == seed(v23_seq)
-  ) |>
+  # Same matching and status rules as Part 2 (see mirbase-helpers.R)
+  classify_vs_v23(v22, v23, label = "aae-mirna") |>
   select(
-    name_s1, s1_seq, match_type, aae_v23_acc = v23_acc,
-    aae_v23_name = v23_name, aae_v23_seq = v23_seq, name_agrees, seed_same,
-    denv_regulation, infections, excel_rows, studies
-  )
+    status,
+    name_aae = name_in, acc_aae = acc_in, aae_seq = seq_in,
+    match_type, v23_acc, v23_name, v23_seq, acc_v23_name, acc_v23_seq,
+    aae_seq_in_v22 = seq_in_v22, seed_same,
+    denv_regulation, infections, n_entries, excel_rows, studies
+  ) |>
+  arrange(status, name_aae)
 
-write.csv(s1_aal, file.path(out_dir, "s1-aal-vs-aae-mirbase-v23.csv"),
+write.csv(aae_vs_v23, file.path(out_dir, "aae-mirna-vs-mirbase-v23.csv"),
+  row.names = FALSE
+)
+
+# DENV subset (up and down)
+aae_denv_vs_v23 <- aae_vs_v23 |> filter(str_detect(infections, "denv"))
+write.csv(aae_denv_vs_v23, file.path(out_dir, "aae-mirna-denv-vs-mirbase-v23.csv"),
   row.names = FALSE
 )
 
@@ -209,7 +265,11 @@ cat("\n== Table S1 aae entries vs v23.1 (all conditions) ==\n")
 print(count(s1_vs_v23, status))
 cat("\n== Table S1 aae DENV-2 entries vs v23.1 ==\n")
 print(count(s1_denv_vs_v23, status))
-cat("\n== Table S1 aal entries vs aae v23.1 ==\n")
-print(count(s1_aal, match_type, name_agrees))
+cat("\n== aae-mirna.csv vs the v3 sheet export (cells that differ) ==\n")
+print(csv_vs_sheet)
+cat("\n== aae-mirna.csv (v3 sheet, Aedes aegypti) entries vs v23.1 ==\n")
+print(count(aae_vs_v23, status))
+cat("\n== aae-mirna.csv DENV entries vs v23.1 ==\n")
+print(count(aae_denv_vs_v23, status, denv_regulation))
 cat("\n== Every aae v23.1 mature miRNA: in miRBase v22.1? in Table S1? ==\n")
 print(count(v23_in_s1, in_v22, in_s1))

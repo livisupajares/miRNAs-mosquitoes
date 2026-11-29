@@ -1,6 +1,5 @@
 # ~~~~~ HELPER FUNCTIONS FOR miRBase / TABLE S1 COMPARISONS ~~~~~
-# Sourced by 02-compare-mirbase-v22-v23.R, 03-reconcile-s1-v23.R and
-# 10-reconcile-aae-mirna-v23.R
+# Sourced by 02-compare-mirbase-v22-v23.R and 03-reconcile-s1-v23.R
 library(dplyr)
 library(stringr)
 library(tidyr)
@@ -95,8 +94,8 @@ match_v23 <- function(s, v23, label = "S1") {
 }
 
 # Map distinct curated entries (columns acc_in, name_in, seq_in) to v23.1 and
-# give each match a status to act on. Used by 10-reconcile-aae-mirna-v23.R
-# (same rules as the inline code in 03-reconcile-s1-v23.R).
+# give each match a status to act on. Used by Part 3 of 03-reconcile-s1-v23.R
+# (same rules as the inline code in its Part 2).
 # `label` names the curated table in the status text ("S1", "aae-mirna").
 classify_vs_v23 <- function(entries, v22, v23, label = "S1") {
   L <- label

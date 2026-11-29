@@ -5,14 +5,10 @@ project root, in this order). Table S1 is only read, never changed.
 
 0. `01-diff-mirbasev22-v23.R`: v22.1 vs v23.1 at the **name** level only (no S1).
 1. `02-compare-mirbase-v22-v23.R`: miRBase v22.1 vs v23.1 only (no S1).
-2. `03-reconcile-s1-v23.R`: Table S1 vs miRBase v23.1.
+2. `03-reconcile-s1-v23.R`: Table S1 (Aedes aegypti) vs miRBase v23.1 (Part 2), and
+   `databases/01-isolating-mature-sequences/aae-mirna.csv` (the Aedes aegypti tab of the
+   v3 sheet) vs miRBase v23.1 (Part 3). Aedes aegypti only.
 3. `04-build-aae-mirna-v23.R`: builds `databases/01-isolating-mature-sequences/aae-mirna-v23.csv`.
-4. `10-reconcile-aae-mirna-v23.R`: the same reconciliation as script 03, but
-   for `databases/01-isolating-mature-sequences/aae-mirna.csv` (the Aedes
-   aegypti tab of the Google Sheet "miRNA vectores
-   papers_eliminados_denv_downloaded v3"). The csv is the input; the sheet
-   export `databases/00-mirbase-scrapping/mirna-vectores-v3-sheet-export-2026-11-29.xlsx`
-   is only used to check that the two still agree. Independent of 04.
 
 Shared functions live in `mirbase-helpers.R`.
 
@@ -28,11 +24,9 @@ accession and normalised name second. A mature product is the pair
 | `aae-mirbase-v22-vs-v23.csv` | Every aae mature miRNA: unchanged, renamed, sequence changed (with seed flag), extra sequence on same accession, new in v23, removed |
 | `s1-aae-vs-mirbase-v23.csv` | Every distinct S1 aae entry (name + acc + sequence) mapped to v23, with a `status` to act on and the S1 Excel rows it came from |
 | `s1-aae-denv-vs-mirbase-v23.csv` | Same, only entries with DENV evidence (feeds target prediction) |
-| `s1-aal-vs-aae-mirbase-v23.csv` | aal S1 sequences vs aae v23 (naming hint only; no aal in miRBase) |
-| `aae-mirna-csv-vs-sheet-v3.csv` | Script 10: every cell where `databases/01-isolating-mature-sequences/aae-mirna.csv` differs from the Aedes aegypti tab of the v3 sheet export (2026-11-29: only row 276 `exp_denv_value`, 2.63 vs 2.632) |
-| `aae-mirna-vs-mirbase-v23.csv` | Script 10: same as `s1-aae-vs-mirbase-v23.csv`, but for every distinct entry of `aae-mirna.csv` (= v3 sheet, Aedes aegypti tab) |
-| `aae-mirna-denv-vs-mirbase-v23.csv` | Script 10: same, only entries with DENV evidence |
-| `aae-mirbase-v23-in-aae-mirna.csv` | Script 10: reverse view, every v23 mature miRNA and whether it appears in `aae-mirna.csv` |
+| `aae-mirna-csv-vs-sheet-v3.csv` | Script 03 Part 3: every cell where `databases/01-isolating-mature-sequences/aae-mirna.csv` differs from the Aedes aegypti tab of the v3 sheet export (2026-11-29: only row 276 `exp_denv_value`, 2.63 vs 2.632) |
+| `aae-mirna-vs-mirbase-v23.csv` | Script 03 Part 3: same as `s1-aae-vs-mirbase-v23.csv`, but for every distinct entry of `aae-mirna.csv` (= v3 sheet, Aedes aegypti tab) |
+| `aae-mirna-denv-vs-mirbase-v23.csv` | Script 03 Part 3: same, only entries with DENV evidence |
 | `aae-mirbase-v23-in-s1.csv` | Reverse view: every v23 mature miRNA, whether it was in v22, and whether (and in which S1 Excel rows) it appears in S1 |
 
 ## Status values in the S1 files
