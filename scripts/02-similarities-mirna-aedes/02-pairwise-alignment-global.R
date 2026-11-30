@@ -34,7 +34,7 @@ score_matrix <- matrix(NA,
   dimnames = list(names_albo, names_aegypti)
 )
 
-# ==== Local Paiwise Alignment ====
+# ==== Global Pairwise Alignment ====
 # Align each combination and save the score and alignment
 # Be patient, it's going to take some time. Time for our coffee break ☕
 for (i in seq_along(albopictus)) {
