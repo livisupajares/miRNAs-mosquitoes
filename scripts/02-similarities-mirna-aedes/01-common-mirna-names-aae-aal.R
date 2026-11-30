@@ -12,7 +12,7 @@ aae_mirna_names <- read.csv("results/00-isolating-mature-sequences/aae_mat_denv_
 )
 
 # Importing csv with up-regulated Aedes albopictus names and sequences
-aal_mirna_names <- read.csv("results/00-isolating-mature-sequences/aal_mat_denv_up_seq.csv",
+aal_mirna_names <- read.csv("results/00-isolating-mature-sequences/aal_mat_denv_up_down_seq.csv",
   na.strings = c("", "NA")
 )
 
