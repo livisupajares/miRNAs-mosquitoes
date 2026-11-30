@@ -1,5 +1,5 @@
 # ~~~~ Pairwise alignment global of miRNAs (match by sequence) ~~~~
-# This script has the purpose to align the mature sequences of miRNAs infected with DENV-2 from up and down-regulated Aedes aegypti and up-regulated Aedes albopictus. This script also creates publication ready figures of the top 3 alignments.
+# This script has the purpose to align the mature sequences of miRNAs infected with DENV-2 from up and down-regulated Aedes aegypti and up-regulated Aedes albopictus. This script also creates publication ready figures of the top 4 alignments.
 
 # ==== Load libraries ====
 # Instala Biostrings si no lo tienes
@@ -97,7 +97,7 @@ for (i in 1:nrow(best_matches)) {
 }
 
 # ==== Create publication ready figures of the top 3 alignments ====
-for (i in 1:3) {
+for (i in 1:4) {
   row <- best_matches[i, ]
   best_alignment <- alignment_list[[row$key]]
 
