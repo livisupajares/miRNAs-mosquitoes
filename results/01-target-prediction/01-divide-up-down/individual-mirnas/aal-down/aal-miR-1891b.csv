@@ -1,0 +1,7 @@
+"microRNA","mRNA","gene_id","energy","targetStart","targetEnd","score","mirna_expression"
+"aal-miR-1891b","AALF025948-RA.1","AALF025948",-22.65,4218,4236,149,"down-regulated"
+"aal-miR-1891b","AALF028062-RA.1","AALF028062",-20.16,182,200,157,"down-regulated"
+"aal-miR-1891b","AALF014961-RA.1","AALF014961",-20.21,2363,2381,141,"down-regulated"
+"aal-miR-1891b","AALF022771-RA.1","AALF022771",-22.12,12595,12613,141,"down-regulated"
+"aal-miR-1891b","AALF014673-RA.1","AALF014673",-21.55,105,123,149,"down-regulated"
+"aal-miR-1891b","AALF018247-RA.1","AALF018247",-21.42,308,327,148,"down-regulated"

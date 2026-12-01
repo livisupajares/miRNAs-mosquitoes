@@ -1,0 +1,6 @@
+"microRNA","mRNA","gene_id","energy","targetStart","targetEnd","score","mirna_expression"
+"aae-miR-11900-3p","AAEL024598-RF","AAEL024598",-21.16,724,746,148,"down-regulated"
+"aae-miR-11900-3p","AAEL024598-RE","AAEL024598",-21.16,724,746,148,"down-regulated"
+"aae-miR-11900-3p","AAEL024598-RD","AAEL024598",-21.16,724,746,148,"down-regulated"
+"aae-miR-11900-3p","AAEL024598-RB","AAEL024598",-21.16,724,746,148,"down-regulated"
+"aae-miR-11900-3p","AAEL024598-RA","AAEL024598",-21.16,724,746,148,"down-regulated"

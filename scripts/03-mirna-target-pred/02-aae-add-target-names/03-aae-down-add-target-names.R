@@ -16,7 +16,10 @@ source("scripts/functions.R")
 
 # ===== Importing data ===== #
 # Add NA to all empty spaces
-aae_miranda_down <- read.csv("databases/02-target-prediction/00-miRNAconsTarget/aae_down/miranda-down-aae.csv")
+# This is the output of `01-divide-up-down.R`: targets of the Aedes aegypti miRNAs
+# that are in common with Aedes albopictus. All of them are down-regulated.
+aae_miranda_down <- read.csv("results/01-target-prediction/01-divide-up-down/aae-miranda-common.csv")
+stopifnot(all(aae_miranda_down$mirna_expression == "down-regulated"))
 
 # Add Aedes aegypti biomart metadata with uniprots for transcripts.
 # This is the direct output from the previous script: `01-fetch-aae-uniprot.R`
@@ -43,11 +46,9 @@ length(unique(aae_miranda_down_tx_names$uniprot_id)) # 1813
 # https://genomebiology.biomedcentral.com/articles/10.1186/gb-2003-5-1-r1
 # https://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-11-292
 
-# List of upregulated microRNAs to filter by
-microRNA_list_miranda <- c(
-  "miR-276-5p",
-  "miR-2945-3p"
-)
+# List of common down-regulated microRNAs to filter by
+# Taken from the data, because the common miRNAs come from `01-divide-up-down.R`
+microRNA_list_miranda <- unique(aae_miranda_down$microRNA)
 
 # Filter the dataset for all microRNAs in one step
 filtered_data_miranda <- aae_miranda_down_tx_names %>%
@@ -65,8 +66,8 @@ candidates_miranda <<- lapply(mirna_list_miranda, function(df) {
 })
 
 # Access each miRNA data frame by its name
-View(candidates_miranda[["miR-276-5p"]])
-View(candidates_miranda[["miR-2945-3p"]])
+View(candidates_miranda[["aae-miR-276-2-3p"]])
+View(candidates_miranda[["aae-miR-2945-3p"]])
 
 # Also filter and sort dataframe with all the up-regulated miRNAs
 aae_miranda_down_tx_names_sorted <- aae_miranda_down_tx_names %>%

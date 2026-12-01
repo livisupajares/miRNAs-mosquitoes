@@ -1,0 +1,7 @@
+"species","group","n_mirnas","n_sites","n_transcripts","n_genes"
+"Aedes aegypti","up",4,1491,1285,484
+"Aedes aegypti","down",28,5301,4183,1448
+"Aedes aegypti","common",5,1048,945,315
+"Aedes albopictus","up",24,1062,620,620
+"Aedes albopictus","down",22,1241,730,730
+"Aedes albopictus","common",5,235,191,191

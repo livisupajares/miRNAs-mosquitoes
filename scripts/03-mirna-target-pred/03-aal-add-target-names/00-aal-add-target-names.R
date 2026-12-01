@@ -15,7 +15,9 @@ source("scripts/functions.R")
 # ===== Importing data ===== #
 # Add NA to all empty spaces
 # Miranda
-aal_miranda <- read.csv("databases/02-target-prediction/00-miRNAconsTarget/aal_up/miranda-aal.csv")
+# This is the output of `01-divide-up-down.R` (targets of up-regulated miRNAs,
+# already filtered by energy and score)
+aal_miranda <- read.csv("results/01-target-prediction/01-divide-up-down/aal-miranda-up.csv")
 
 # vectorbase aal transcripts Foshan strain
 # This file are downloaded from VectorBase
@@ -54,7 +56,9 @@ length(unique(aal_miranda_tx_names$microRNA)) # 24
 # https://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-11-292
 
 # List of microRNAs to filter by
-microRNA_list_miranda <- c("aal-miR-1767", "aal-miR-193-5p", "aal-miR-1951", "aal-miR-424-3p", "aal-miR-4728-5p", "aal-miR-976-5p", "aal-miR-998", "aal-miR-1889b-3p", "aal-miR-190-5p", "aal-miR-252b-5p", "aal-miR-276-5p", "aal-miR-2796-3p", "aal-miR-281-3p", "aal-miR-2943", "aal-miR-2945b-3p", "aal-miR-2945-3p", "aal-miR-2a-3p", "aal-miR-33b-5p", "aal-miR-4110-5p", "aal-miR-5706", "aal-miR-622", "aal-miR-87", "aal-miR-970-3p", "aal-miR-993-3p")
+# Taken from the data, because the up-regulated miRNAs come from
+# `01-divide-up-down.R`
+microRNA_list_miranda <- unique(aal_miranda$microRNA)
 
 # Filter the dataset for all microRNAs in one step
 filtered_data_miranda <- aal_miranda_tx_names %>%

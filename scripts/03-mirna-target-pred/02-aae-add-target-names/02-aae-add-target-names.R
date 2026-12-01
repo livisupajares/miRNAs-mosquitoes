@@ -20,7 +20,9 @@ source("scripts/functions.R")
 # ===== Importing data ===== #
 # Add NA to all empty spaces
 # Miranda
-aae_miranda <- read.csv("databases/02-target-prediction/00-miRNAconsTarget/aae_up/miranda-aae.csv")
+# This is the output of `01-divide-up-down.R` (targets of up-regulated miRNAs,
+# already filtered by energy and score)
+aae_miranda <- read.csv("results/01-target-prediction/01-divide-up-down/aae-miranda-up.csv")
 
 # Add Aedes aegypti biomart metadata with uniprots for transcripts.
 # This is the direct output from the previous script: `01-fetch-aae-uniprot.R`
@@ -54,10 +56,9 @@ length(unique(aae_miranda_tx_names$microRNA)) # 2
 # Energy filtering criteria by these papers: https://www.mdpi.com/2079-7737/11/10/1536 and https://www.mdpi.com/1422-0067/25/18/10135
 
 # List of upregulated microRNAs to filter by
-microRNA_list_miranda <- c(
-  "aae-miR-34-5p",
-  "aae-miR-5119-5p"
-)
+# Taken from the data, because the up-regulated miRNAs come from
+# `01-divide-up-down.R`
+microRNA_list_miranda <- unique(aae_miranda$microRNA)
 
 # Filter the dataset for all microRNAs in one step
 filtered_data_miranda <- aae_miranda_tx_names %>%
