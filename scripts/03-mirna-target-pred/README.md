@@ -39,7 +39,7 @@ The targets were predicted with the **miRNAconsTarget** web server of sRNAtoolbo
 | | *Ae. aegypti* | *Ae. albopictus* |
 | --- | --- | --- |
 | miRNA input | `sequences/01-isolating-mature-sequences/aae_mat_denv_up_down.fasta` (32 miRNAs: 4 up, 28 down) | `sequences/01-isolating-mature-sequences/aal_mat_denv_up_down.fasta` (46 miRNAs: 24 up, 22 down) |
-| 3'UTR input | Uploaded by us: `sequences/03-target-prediction/aae_3utr.fasta` (27,624 sequences from `00-fetch-aae-3-utr.R`), because the server has no *Ae. aegypti* 3'UTR database | Built-in *Ae. albopictus* 3'UTR database of the server |
+| 3'UTR input | Uploaded by us: `sequences/03-target-prediction/aae_3utr.fasta` (27,624 sequences from `00-fetch-aae-3-utr.R`), because the server has no *Ae. aegypti* 3'UTR database | Built-in *Ae. albopictus* 3'UTR database of the server (`Aedes_albopictus3p_UTR.fa`, according to `aal-conf.json`) |
 | Raw output used | `databases/02-target-prediction/00-miRNAconsTarget/aae-up-down/aae-miranda.txt` | `databases/02-target-prediction/00-miRNAconsTarget/aal-up-down/aal-miranda.txt` |
 
 Parameters entered in the server (miRanda):
@@ -57,7 +57,7 @@ Parameters entered in the server (miRanda):
 
 Notes for the Methods section:
 
-- The server developer reported these values as the miRanda defaults. In the header of the raw output that the server returned, the gap penalties appear as open -9.0 and extend -4.0 (the opposite order of the string above), and the energy threshold as 1.0. Re-check the log file of the run before quoting the gap values in the manuscript.
+- The server developer reported these values as the miRanda defaults. The string above is the `parameter_string` recorded in the `conf.json` that the server wrote for each run (program `MIRANDA`). Both runs have the same string. The files are saved next to the raw output as `aae-conf.json` (pipeline `6NBZCH2DN4TIM4S`) and `aal-conf.json` (pipeline `E6BD350T20NDBV1`). The `miranda.txt` files have no header, only the column names.
 - Every raw hit has a score of at least 140, so the score filter in R changes nothing. The energy filter is the one that removes hits.
 - The energy filter of -20 kcal/mol was applied in R (`01-divide-up-down.R`) with `energy <= -20`. More negative energy means a stronger predicted site, so a hit with -22 is kept and one with -18 is removed.
 
@@ -249,6 +249,7 @@ Reading the tables: for example, in the aae common group 945 transcripts (315 ge
 | --- | --- |
 | `aae-up-down/aae-miranda.txt` | Raw miranda hits of the 32 *Ae. aegypti* miRNAs (113,669 rows). Columns above. |
 | `aal-up-down/aal-miranda.txt` | Raw miranda hits of the 46 *Ae. albopictus* miRNAs (15,754 rows). |
+| `aae-up-down/aae-conf.json`, `aal-up-down/aal-conf.json` | Configuration written by the server for each run: pipeline id, program, parameter string, miRNA file and 3'UTR file. This is the record of the parameters used. |
 | `aae_up/`, `aae_down/`, `aal_up/` | Old results of runs made per regulation group. They are not used by the current scripts. |
 | `hsa_controls/miranda.csv` | Raw output of the human positive controls. |
 
