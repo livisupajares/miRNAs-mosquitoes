@@ -1,0 +1,4 @@
+"species","group","level","microRNA","n_sites","n_transcripts","n_genes","n_transcripts_with_id","n_transcripts_without_id","n_unique_ids","n_unique_uniprot","n_unique_uniparc","n_transcripts_with_multiple_ids_same_vectorbase_id","max_ids_per_transcript","n_ids_from_transcripts_with_multiple_ids","n_ids_shared_by_multiple_transcripts","n_transcript_id_pairs"
+"aal","up","group","ALL",1062,620,620,620,0,864,864,0,173,12,430,12,878
+"aal","down","group","ALL",1241,730,730,730,0,1042,1042,0,195,12,517,10,1052
+"aal","common","group","ALL",235,191,191,191,0,265,265,0,50,12,128,3,269

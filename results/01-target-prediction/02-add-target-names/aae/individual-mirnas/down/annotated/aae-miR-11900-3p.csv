@@ -1,0 +1,8 @@
+"microRNA","mRNA","transcript_id","gene_id","uniprot_id","id_type","ids_per_transcript","energy","targetStart","targetEnd","score","mirna_expression"
+"aae-miR-11900-3p","AAEL024598-RF","AAEL024598-RF","AAEL024598","UPI000B78B18C","uniparc",1,-21.16,724,746,148,"down-regulated"
+"aae-miR-11900-3p","AAEL024598-RE","AAEL024598-RE","AAEL024598","UPI000B76DC6B","uniparc",1,-21.16,724,746,148,"down-regulated"
+"aae-miR-11900-3p","AAEL024598-RD","AAEL024598-RD","AAEL024598","Q17GD1","uniprot",2,-21.16,724,746,148,"down-regulated"
+"aae-miR-11900-3p","AAEL024598-RD","AAEL024598-RD","AAEL024598","Q17GC9","uniprot",2,-21.16,724,746,148,"down-regulated"
+"aae-miR-11900-3p","AAEL024598-RB","AAEL024598-RB","AAEL024598","Q17GD0","uniprot",2,-21.16,724,746,148,"down-regulated"
+"aae-miR-11900-3p","AAEL024598-RB","AAEL024598-RB","AAEL024598","Q16EP2","uniprot",2,-21.16,724,746,148,"down-regulated"
+"aae-miR-11900-3p","AAEL024598-RA","AAEL024598-RA","AAEL024598","UPI000B78B18C","uniparc",1,-21.16,724,746,148,"down-regulated"
