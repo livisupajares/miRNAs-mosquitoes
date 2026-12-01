@@ -1,0 +1,10 @@
+{
+ "type": "miRNAconstarget",
+ "pipeline_id": "E6BD350T20NDBV1",
+ "parameter_string": "\"'-sc 140 -en 1.0 -scale 4.0 -go -4.0 -ge -9.0'\"",
+ "name": "E6BD350T20NDBV1_mirconstarget",
+ "program_string": "MIRANDA",
+ "mirna_file": "aal_mat_denv_up_down.fasta",
+ "out_dir": "/opt/sRNAtoolbox_prod/sRNAtoolboxweb/upload/E6BD350T20NDBV1",
+ "utr_file": "/shared/sRNAtoolboxDB/utr/Aedes_albopictus3p_UTR.fa"
+}

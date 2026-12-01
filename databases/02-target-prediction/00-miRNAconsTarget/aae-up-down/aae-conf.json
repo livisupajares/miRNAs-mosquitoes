@@ -1,0 +1,10 @@
+{
+ "type": "miRNAconstarget",
+ "pipeline_id": "6NBZCH2DN4TIM4S",
+ "parameter_string": "\"'-sc 140 -en 1.0 -scale 4.0 -go -4.0 -ge -9.0'\"",
+ "name": "6NBZCH2DN4TIM4S_mirconstarget",
+ "program_string": "MIRANDA",
+ "mirna_file": "aae_mat_denv_up_down.fasta",
+ "out_dir": "/opt/sRNAtoolbox_prod/sRNAtoolboxweb/upload/6NBZCH2DN4TIM4S",
+ "utr_file": "aae_3utr.fasta"
+}
