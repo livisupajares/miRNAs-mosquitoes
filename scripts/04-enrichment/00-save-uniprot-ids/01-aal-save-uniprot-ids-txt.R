@@ -195,8 +195,21 @@ for (dir in old_dirs[dir.exists(old_dirs)]) {
 write.csv(manifest, file.path(input_dir, paste0(species, "-ids-manifest.csv")), row.names = FALSE)
 
 # ==== DATA SUMMARY ====
-# Files written per group and ids per group file
-print(dplyr::count(manifest, group, name = "n_files"))
-print(manifest[!grepl("^per-mirna", manifest$group), c("group", "n_ids", "n_uniprot", "n_uniparc")])
+# Files written per group and ids per group file. The per-miRNA groups have
+# one file per miRNA, so only their number of files is reported (ids of
+# different files overlap and cannot be added)
+summary_ids <- dplyr::left_join(
+  dplyr::count(manifest, group, name = "n_files"),
+  manifest[!grepl("^per-mirna", manifest$group), c("group", "n_ids", "n_uniprot", "n_uniparc")],
+  by = "group"
+)
 # Ids that are targets of both up- and down-regulated miRNAs
-print(n_up_down_shared)
+summary_ids <- dplyr::bind_rows(
+  summary_ids,
+  data.frame(group = "shared-up-and-down", n_files = NA_integer_, n_ids = n_up_down_shared)
+)
+summary_ids <- dplyr::bind_cols(species = species, summary_ids)
+print(summary_ids)
+
+# Saved for future reference
+write.csv(summary_ids, file.path(input_dir, paste0(species, "-ids-summary.csv")), row.names = FALSE)

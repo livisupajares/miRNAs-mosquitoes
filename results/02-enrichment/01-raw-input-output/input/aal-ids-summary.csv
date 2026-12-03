@@ -1,0 +1,9 @@
+"species","group","n_files","n_ids","n_uniprot","n_uniparc"
+"aal","all",1,1564,1564,0
+"aal","common",1,265,265,0
+"aal","down",1,1042,1042,0
+"aal","per-mirna-common",5,NA,NA,NA
+"aal","per-mirna-down",22,NA,NA,NA
+"aal","per-mirna-up",24,NA,NA,NA
+"aal","up",1,864,864,0
+"aal","shared-up-and-down",NA,342,NA,NA
