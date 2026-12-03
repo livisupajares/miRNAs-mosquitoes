@@ -1,25 +1,202 @@
-# ~~~~~ EXTRACT UNIPROT IDS FROM EACH MIRNA AND SAVE THEM TO TXT FILES ~~~~~
-library(dplyr)
-library(readr)
+# ~~~~~ SAVE UNIPROT/UNIPARC IDS TO TXT FILES: Aedes aegypti ~~~~~ #
+# Saves the ids of the targets of Aedes aegypti as .txt files, one id per line, with
+# no commas or punctuation. They are the input of 01-fetch-sequences-stringdb/
+# fetch-uniprot-prot-seq.py, which downloads the sequences for STRING.
+#
+# The ids come from the unique-ids tables of 02-aae-add-target-names.R (one row per unique
+# UniProt/UniParc id, the best site of each id).
+#
+# miRNA DENV-2 groups (one directory each, because the Python script reads the
+# .txt files of ONE directory at a time). Directories are inside
+# results/02-enrichment/01-raw-input-output/input/ :
+#   i)   all/                                  all targets, up- or down-regulated miRNAs
+#                                              uniprot-aae-miranda-all.txt
+#   ii)  up/                                   targets of up-regulated miRNAs
+#                                              uniprot-aae-miranda-up.txt
+#   iii) down/                                 targets of down-regulated miRNAs
+#                                              uniprot-aae-miranda-down.txt
+#   iv)  common/                               targets of the common miRNAs (top 5,
+#                                              identical seed)
+#                                              uniprot-aae-miranda-common.txt
+#   v)   per-mirna/aae-common-per-mirna/        one file per common miRNA (copy of
+#                                              the same miRNA in the up or down folder)
+#   vi)  per-mirna/aae-up-per-mirna/            one file per up-regulated miRNA
+#        per-mirna/aae-down-per-mirna/          one file per down-regulated miRNA
+#                                              <miRNA>-uniprot-aae-miranda.txt
+# Both species share the directories of i) to iv) (all/ has the aae and the aal
+# file). The manifest (aae-ids-manifest.csv) lists every file with its group,
+# regulation and miRNA.
+#
+# To fetch the sequences set input_directory in fetch-uniprot-prot-seq.py to
+# one of these directories and output_dir to the same path under
+# sequences/04-enrichment/00-stringdb-input/.
+#
+# Run from the repository root.
 
-# ==== IMPORT DATA ====
-# Load the miRNA dataframes inside of a list to iterate over them
-# miRanda
-source("scripts/03-mirna-target-pred/01-aae-add-target-names/02-aae-add-target-names.R")
+# ===== Load libraries & files =====
+library("dplyr")
 
-# Load all targets
-# miRanda
-miranda_aae_uniprot_filtered <- read_csv("results/01-target-prediction/00-miRNAconsTarget/aae_up/miranda-aae-uniprot-filtered.csv")
+# ===== Parameters ===== #
+species <- "aae"
+# Output of 02-aae-add-target-names.R
+targets_dir <- "results/01-target-prediction/02-add-target-names/aae"
+# Input of the enrichment analysis
+input_dir <- "results/02-enrichment/01-raw-input-output/input"
+per_mirna_dir <- file.path(input_dir, "per-mirna")
+groups <- c("up", "down", "common")
 
-# ==== EXTRACT UNIPROT IDS ====
-# miRanda per miRNA
-# Extract Uniprot IDs from each miRNA and save them to txt files
-lapply(names(candidates_miranda), function(miRNA_name) {
-  # Extract Uniprot IDs from uniprot_id column
-  uniprot_ids <- candidates_miranda[[miRNA_name]]$uniprot_id
-  # Save to txt file
-  writeLines(uniprot_ids, con = paste0("results/02-enrichment/01-raw-input-output/input/per-mirna/aae-miranda-per-mirna/", miRNA_name, "-uniprot-aae-miranda.txt"))
-})
+# ===== Functions ===== #
+# Reads the ids of one unique-ids table and checks them
+read_ids <- function(path) {
+  stopifnot(file.exists(path))
+  df <- read.csv(path, stringsAsFactors = FALSE)
+  stopifnot(all(c("uniprot_id", "id_type") %in% colnames(df)))
+  stopifnot(nrow(df) > 0)
+  stopifnot(!anyNA(df$uniprot_id))
+  # One row per id
+  stopifnot(!anyDuplicated(df$uniprot_id))
+  # Only capital letters and digits: no commas, spaces or other punctuation
+  stopifnot(all(grepl("^[A-Z0-9]+$", df$uniprot_id)))
+  df[, c("uniprot_id", "id_type")]
+}
 
-# miRanda all
-writeLines(miranda_aae_uniprot_filtered$uniprot_id, con = "results/02-enrichment/01-raw-input-output/input/all/uniprot-aae-miranda-all.txt")
+# Writes one id per line and returns the manifest row of the file
+save_ids <- function(tbl, file, group, mirna, regulation, is_common) {
+  dir.create(dirname(file), showWarnings = FALSE, recursive = TRUE)
+  writeLines(tbl$uniprot_id, con = file)
+  data.frame(
+    species = species,
+    group = group,
+    microRNA = mirna,
+    regulation = regulation,
+    is_common = is_common,
+    n_ids = nrow(tbl),
+    n_uniprot = sum(tbl$id_type == "uniprot"),
+    n_uniparc = sum(tbl$id_type == "uniparc"),
+    file = file,
+    stringsAsFactors = FALSE
+  )
+}
+
+manifest <- list()
+
+# ===== GROUP FILES: up, down and common ===== #
+summary_groups <- read.csv(file.path(targets_dir, paste0(species, "-uniprot-summary-groups.csv")))
+group_tables <- list()
+
+for (group in groups) {
+  tbl <- read_ids(file.path(targets_dir, paste0(species, "-", group, "-unique-ids.csv")))
+  # The number of ids must agree with the statistics of the previous script
+  n_expected <- summary_groups$n_unique_ids[summary_groups$group == group]
+  stopifnot(length(n_expected) == 1, nrow(tbl) == n_expected)
+
+  file <- file.path(input_dir, group, paste0("uniprot-", species, "-miranda-", group, ".txt"))
+  manifest[[length(manifest) + 1]] <- save_ids(tbl, file, group, "ALL", group, NA)
+  group_tables[[group]] <- tbl
+}
+
+# ===== ALL TARGETS: up- or down-regulated miRNAs ===== #
+# An id can be a target of an up- and of a down-regulated miRNA, so it is
+# counted once
+tbl_all <- dplyr::distinct(dplyr::bind_rows(group_tables$up, group_tables$down))
+stopifnot(!anyDuplicated(tbl_all$uniprot_id))
+file_all <- file.path(input_dir, "all", paste0("uniprot-", species, "-miranda-all.txt"))
+manifest[[length(manifest) + 1]] <- save_ids(tbl_all, file_all, "all", "ALL", "up+down", NA)
+n_up_down_shared <- length(intersect(group_tables$up$uniprot_id, group_tables$down$uniprot_id))
+
+# ===== PER-miRNA FILES: up and down folders ===== #
+# Up- and down-regulated miRNAs in separate directories
+summary_mirna <- read.csv(file.path(targets_dir, paste0(species, "-uniprot-summary-by-mirna.csv")))
+common_files <- list.files(
+  file.path(targets_dir, "individual-mirnas", "common", "unique-ids"),
+  pattern = "\\.csv$"
+)
+common_mirnas <- sub("\\.csv$", "", common_files)
+
+mirna_tables <- list()
+mirna_regulation <- c()
+
+for (group in c("up", "down")) {
+  files <- list.files(
+    file.path(targets_dir, "individual-mirnas", group, "unique-ids"),
+    pattern = "\\.csv$", full.names = TRUE
+  )
+  stopifnot(length(files) > 0)
+  for (path in files) {
+    mirna <- sub("\\.csv$", "", basename(path))
+    # A miRNA cannot be up- and down-regulated
+    stopifnot(!(mirna %in% names(mirna_tables)))
+    tbl <- read_ids(path)
+    n_expected <- summary_mirna$n_unique_ids[summary_mirna$group == group & summary_mirna$microRNA == mirna]
+    stopifnot(length(n_expected) == 1, nrow(tbl) == n_expected)
+
+    file <- file.path(
+      per_mirna_dir, paste0(species, "-", group, "-per-mirna"),
+      paste0(mirna, "-uniprot-", species, "-miranda.txt")
+    )
+    manifest[[length(manifest) + 1]] <- save_ids(
+      tbl, file, paste0("per-mirna-", group), mirna, group, mirna %in% common_mirnas
+    )
+    mirna_tables[[mirna]] <- tbl
+    mirna_regulation[mirna] <- group
+  }
+}
+
+# ===== PER-miRNA FILES: common miRNAs ===== #
+# One file per common miRNA (top 5, identical seed). It is a copy of the same
+# miRNA in the up or down folder (checked)
+ids_common <- c()
+for (mirna in common_mirnas) {
+  stopifnot(mirna %in% names(mirna_tables))
+  tbl_common <- read_ids(file.path(targets_dir, "individual-mirnas", "common", "unique-ids", paste0(mirna, ".csv")))
+  stopifnot(setequal(tbl_common$uniprot_id, mirna_tables[[mirna]]$uniprot_id))
+  ids_common <- union(ids_common, tbl_common$uniprot_id)
+
+  file <- file.path(
+    per_mirna_dir, paste0(species, "-common-per-mirna"),
+    paste0(mirna, "-uniprot-", species, "-miranda.txt")
+  )
+  manifest[[length(manifest) + 1]] <- save_ids(
+    tbl_common, file, "per-mirna-common", mirna, mirna_regulation[[mirna]], TRUE
+  )
+}
+
+# ===== CHECKS ===== #
+# The per-miRNA files of a regulation have the ids of its group file
+for (group in c("up", "down")) {
+  ids_mirnas <- unique(unlist(lapply(mirna_tables[mirna_regulation == group], function(t) t$uniprot_id)))
+  stopifnot(setequal(ids_mirnas, group_tables[[group]]$uniprot_id))
+}
+# All per-miRNA files together have the ids of the all file
+stopifnot(setequal(unique(unlist(lapply(mirna_tables, function(t) t$uniprot_id))), tbl_all$uniprot_id))
+# The common miRNAs together have the ids of the common group file
+stopifnot(setequal(ids_common, group_tables$common$uniprot_id))
+
+manifest <- dplyr::bind_rows(manifest)
+
+# Old files in the output directories would also be read by the Python script
+for (dir in unique(dirname(manifest$file))) {
+  written <- basename(manifest$file[dirname(manifest$file) == dir])
+  old_files <- setdiff(list.files(dir, pattern = "\\.txt$"), written)
+  # Files of the other species in a shared directory are expected
+  old_files <- old_files[grepl(paste0("(^|-)", species, "-"), old_files)]
+  if (length(old_files) > 0) {
+    warning("Old txt files in ", dir, ": ", paste(old_files, collapse = ", "))
+  }
+}
+# Directories of the previous version of the pipeline are not updated
+old_dirs <- file.path(input_dir, c("aae-common-all", "aae-common-per-mirna"))
+old_dirs <- c(old_dirs, file.path(per_mirna_dir, paste0(species, "-miranda-per-mirna")))
+for (dir in old_dirs[dir.exists(old_dirs)]) {
+  message("Old directory, not updated by this script: ", dir)
+}
+
+# ===== MANIFEST ===== #
+write.csv(manifest, file.path(input_dir, paste0(species, "-ids-manifest.csv")), row.names = FALSE)
+
+# ==== DATA SUMMARY ====
+# Files written per group and ids per group file
+print(dplyr::count(manifest, group, name = "n_files"))
+print(manifest[!grepl("^per-mirna", manifest$group), c("group", "n_ids", "n_uniprot", "n_uniparc")])
+# Ids that are targets of both up- and down-regulated miRNAs
+print(n_up_down_shared)
