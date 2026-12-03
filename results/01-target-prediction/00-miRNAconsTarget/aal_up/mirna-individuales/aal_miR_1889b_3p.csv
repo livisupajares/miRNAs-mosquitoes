@@ -1,9 +1,0 @@
-"mRNA","transcript_product_descrip","uniprot_id","microRNA","energy","targetStart","targetEnd","score"
-"AALF007174-RA","unspecified product","A0A182GBV7","aal-miR-1889b-3p",-20.72,113,131,161
-"AALF016546-RA","unspecified product","A0A182GVL4,A0A1W7R911","aal-miR-1889b-3p",-20.11,145,162,159
-"AALF023649-RA","sprouty [Source:Projected from Aedes aegypti (AAEL014510) VB Community Annotation]","A0A182H7W6","aal-miR-1889b-3p",-21.41,7479,7497,157
-"AALF002028-RA","ran-binding protein [Source:Projected from Aedes aegypti (AAEL009884) VB Community Annotation]","A0A182G3B9","aal-miR-1889b-3p",-23.55,372,390,153
-"AALF012980-RA","unspecified product","A0A182GNJ3","aal-miR-1889b-3p",-22.4,493,511,153
-"AALF023425-RA","unspecified product","A0A182H7J3","aal-miR-1889b-3p",-23.15,8634,8659,152
-"AALF002936-RA","unspecified product","A0A023EJ77,A0A182G4S7","aal-miR-1889b-3p",-20.96,18,36,145
-"AALF015350-RA","unspecified product","A0A182GT83","aal-miR-1889b-3p",-20.32,153,171,141
