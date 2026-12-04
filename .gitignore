@@ -8,3 +8,6 @@
 *.html
 databases/02-target-prediction/00-miRNAconsTarget/aae_up/datos_secuenciacion.ods
 /Claude outputs
+/sequences/04-enrichment/00-stringdb-input/retry-cache
+/sequences/04-enrichment/00-stringdb-input/dedupe-backup
+/sequences/04-enrichment/00-stringdb-input/all/logs
