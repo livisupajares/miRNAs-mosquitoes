@@ -50,66 +50,63 @@ def choose_base_dir():
 # Let the program detect whether we are in my personal laptop or work computer
 choose_base_dir()
 
-'''
-# Choose input directory to read .txt files with Uniprot kb accessions
-# Uniprot kb/Uniparc IDs for posterior enrichment analysis
+# Input: the .txt files (one UniProtKB/UniParc id per line) written by
+# scripts/04-enrichment/00-save-uniprot-ids/. Each group is a folder; every .txt
+# file inside it is turned into one FASTA file with the same name.
+input_base = root_dir / "results" / "02-enrichment" / "01-raw-input-output" / "input"
 
-## Aedes aegypti Per miRNA input
-input_directory = root_dir / "results" / "02-enrichment" / "01-raw-input-output" / "input" / "per-mirna" / "aae-miranda-per-mirna"
+# Output: FASTA files to upload to the STRING web server. They are stored with
+# the same folder structure as the input
+output_base = root_dir / "sequences" / "04-enrichment" / "00-stringdb-input"
 
-## Aedes albopictus Per miRNA input
-input_directory = root_dir / "results" / "02-enrichment" / "01-raw-input-output" / "input" / "per-mirna" / "aal-miranda-per-mirna"
+# Groups of the analysis (name: folder relative to input_base). Each of the
+# first four folders has one file per species (uniprot-aae-miranda-<group>.txt
+# and uniprot-aal-miranda-<group>.txt)
+GROUPS = {
+    # i) all targets, whether they come from up- or down-regulated miRNAs
+    "all": "all",
+    # ii) all targets of up-regulated miRNAs
+    "up": "up",
+    # iii) all targets of down-regulated miRNAs
+    "down": "down",
+    # iv) all targets of the common miRNAs (top 5, no mismatches in the seed)
+    "common": "common",
+    # v) per-miRNA targets of the common miRNAs (a copy of the common miRNAs)
+    "per-mirna-common-aae": "per-mirna/aae-common-per-mirna",
+    "per-mirna-common-aal": "per-mirna/aal-common-per-mirna",
+    # vi) per-miRNA targets, divided in up- and down-regulated folders
+    "per-mirna-up-aae": "per-mirna/aae-up-per-mirna",
+    "per-mirna-up-aal": "per-mirna/aal-up-per-mirna",
+    "per-mirna-down-aae": "per-mirna/aae-down-per-mirna",
+    "per-mirna-down-aal": "per-mirna/aal-down-per-mirna",
+}
 
-## Aedes aegypti and Aedes albopictus "all" input
-input_directory = root_dir / "results" / "02-enrichment" / "01-raw-input-output" / "input" / "all"
+# JOBS: name -> (input directory, output directory)
+JOBS = {
+    name: (input_base / rel, output_base / rel) for name, rel in GROUPS.items()
+}
 
-## Aedes aegypti common "all" input
-input_directory = root_dir / "results" / "02-enrichment" / "01-raw-input-output" / "input" / "aae-common-all"
+# For unmapped KEGG IDs from taxonomic comparison, uncomment:
+# JOBS["unmapped-kegg"] = (
+#     root_dir / "results" / "03-taxonomic-comparison" / "02-unmapped_kegg_ids",
+#     root_dir / "sequences" / "06-ppi",
+# )
 
-## Aedes aegypti common "per miRNA" input
-input_directory = root_dir / "results" / "02-enrichment" / "01-raw-input-output" / "input" / "aae-common-per-mirna"
+# Usage:
+#   python fetch-uniprot-prot-seq.py                    all the groups
+#   python fetch-uniprot-prot-seq.py up down            only those groups
+#   python fetch-uniprot-prot-seq.py --dry-run          only list the files and ids
+# Group names: see GROUPS above
+args = [a for a in sys.argv[1:] if not a.startswith("--")]
+dry_run = "--dry-run" in sys.argv[1:]
+unknown = [a for a in args if a not in JOBS]
+if unknown:
+    print(f"Unknown group(s): {', '.join(unknown)}. Choose from: {', '.join(JOBS)}")
+    sys.exit(1)
+selected_jobs = args if args else list(JOBS)
 
-# For unmapped KEGG IDs from taxonomic comparison
-input_directory = root_dir / "results" / "03-taxonomic-comparison" / "02-unmapped_kegg_ids"
-'''
-
-## Aedes aegypti Per miRNA input (change accordingly, see above's docstring)
-input_directory = root_dir / "results" / "02-enrichment" / "01-raw-input-output" / "input" / "per-mirna" / "aae-miranda-per-mirna"
-
-'''
-# Choose Output directory to store the FASTA files
-# Uniprot kb/Uniparc IDs + FASTA for posterior enrichment analysis
-
-## Aedes aegypti Per miRNA input
-output_dir = root_dir / "sequences" / "04-enrichment" / "00-stringdb-input" / "per-mirna" / "aal-miranda-per-mirna-stringdb"
-
-## Aedes albopictus Per miRNA input
-output_dir = root_dir / "sequences" / "04-enrichment" / "00-stringdb-input" / "per-mirna" / "aae-miranda-per-mirna-stringdb"
-
-## Aedes aegypti and Aedes albopictus "all" input
-output_dir = root_dir / "sequences" / "04-enrichment" / "00-stringdb-input" / "all"
-
-## Aedes aegypti common "all" input
-output_dir = root_dir / "sequences" / "04-enrichment" / "00-stringdb-input" / "aae-common-all"
-
-## Aedes aegypti common "per miRNA" input
-output_dir = root_dir / "sequences" / "04-enrichment" / "00-stringdb-input" / "aae-common-per-mirna"
-
-# For unmapped KEGG IDs from taxonomic comparison
-output_dir = root_dir / "sequences" / "06-ppi"
-'''
-
-## Aedes aegypti Per miRNA input (change accordingly, see above's docstring)
-output_dir = root_dir / "sequences" / "04-enrichment" / "00-stringdb-input" / "per-mirna" / "aal-miranda-per-mirna-stringdb"
-
-# Add a directory to deposit logs in case an accession can't be fetched
-log_directory = os.path.join(output_dir, "logs")
 # Base URL for UniProt REST API
 base_url = "https://rest.uniprot.org/{database}/{acc}.fasta"
-
-# Create directories if they don't exist
-os.makedirs(output_dir, exist_ok=True)
-os.makedirs(log_directory, exist_ok=True)
 
 
 # Setup logger per miRNA
@@ -307,34 +304,47 @@ def fetch_and_save_sequence(acc, logger):
     return None, reason
 
 
-# Iterate over the dictionary and process each miRNA and its accessions
-# Main execution
-if __name__ == "__main__":
-    # Load accessions dynamically
-    miRNA_to_accessions = load_miRNA_accessions(input_directory)
+# Fetch every accession only once: the same protein is a target of several
+# miRNAs and groups (a result is kept in memory for the next files)
+fetch_cache = {}
 
-    # To store final list of completely failed accessions per miRNA
-    failed_summary = {}
+
+def fetch_cached(acc, logger):
+    if acc in fetch_cache:
+        return fetch_cache[acc], True
+    fetch_cache[acc] = fetch_and_save_sequence(acc, logger)
+    return fetch_cache[acc], False
+
+
+# Process the files of one group (folder)
+def run_job(job_name, input_dir, output_dir, failed_summary):
+    log_directory = os.path.join(output_dir, "logs")
+    os.makedirs(output_dir, exist_ok=True)
+    os.makedirs(log_directory, exist_ok=True)
+
+    miRNA_to_accessions = load_miRNA_accessions(input_dir)
+    print(f"\n##### Group {job_name}: {len(miRNA_to_accessions)} file(s) #####")
 
     # Process each miRNA group
     for mirna, accessions in miRNA_to_accessions.items():
-        print(f"\nProcessing miRNA: {mirna} ({len(accessions)} accessions)")
+        print(f"\nProcessing {mirna} ({len(accessions)} accessions)")
 
         log_file = os.path.join(log_directory, f"log_{mirna}.log")
-        logger = setup_logger(f"logger_{mirna}", log_file)
+        logger = setup_logger(f"logger_{job_name}_{mirna}", log_file)
 
         # Collect all FASTA sequences for the current miRNA
         fasta_sequences = []
         failed_for_mirna = []  # Track accessions that completely failed
 
         for acc in tqdm(accessions, desc=f"Fetching {mirna}", total=len(accessions)):
-            fasta_content, failure_reason = fetch_and_save_sequence(acc, logger)
+            (fasta_content, failure_reason), was_cached = fetch_cached(acc, logger)
             if fasta_content:
                 fasta_sequences.append(fasta_content)
             else:
                 # Only mark as "completely failed" if we tried everything
                 failed_for_mirna.append(acc)
-            time.sleep(0.25)  # Rate limiting so they don't flag your IP
+            if not was_cached:
+                time.sleep(0.25)  # Rate limiting so they don't flag your IP
 
         # Save all sequences for the current miRNA into one FASTA file
         if fasta_sequences:
@@ -348,10 +358,45 @@ if __name__ == "__main__":
             )
         else:
             print(f"No valid sequences found for {mirna}")
-        
+
+        # Every id must be either in the FASTA file or in the failures
+        if len(fasta_sequences) + len(failed_for_mirna) != len(accessions):
+            print(f"WARNING: {mirna} has {len(accessions)} ids but "
+                  f"{len(fasta_sequences)} sequences and {len(failed_for_mirna)} failures")
+
         # Save failures for THIS txt file before moving to next
         if failed_for_mirna:
-            failed_summary[mirna] = failed_for_mirna
+            failed_summary[f"{job_name}/{mirna}"] = failed_for_mirna
+
+
+# Main execution
+if __name__ == "__main__":
+    # Check the input folders before fetching anything
+    for job_name in selected_jobs:
+        input_dir, output_dir = JOBS[job_name]
+        if not input_dir.is_dir():
+            print(f"Input directory not found: {input_dir}")
+            sys.exit(1)
+        txt_files = sorted(p for p in os.listdir(input_dir) if p.endswith(".txt"))
+        if not txt_files:
+            print(f"No .txt files in {input_dir}")
+            sys.exit(1)
+        if dry_run:
+            n_ids = sum(
+                len({l.strip() for l in open(input_dir / p) if l.strip()})
+                for p in txt_files
+            )
+            print(f"{job_name}: {len(txt_files)} file(s), {n_ids} ids\n"
+                  f"    {input_dir}\n -> {output_dir}")
+    if dry_run:
+        sys.exit(0)
+
+    # To store final list of completely failed accessions per file
+    failed_summary = {}
+
+    for job_name in selected_jobs:
+        input_dir, output_dir = JOBS[job_name]
+        run_job(job_name, input_dir, output_dir, failed_summary)
 
     print("\nScript completed successfully.")
 
@@ -365,7 +410,7 @@ if __name__ == "__main__":
     else:
         total_failed = sum(len(acc_list) for acc_list in failed_summary.values())
         print(
-            f"{total_failed} accession(s) failed across {len(failed_summary)} miRNA(s):\n"
+            f"{total_failed} accession(s) failed across {len(failed_summary)} file(s):\n"
         )
 
         for mirna, failed_accs in failed_summary.items():
@@ -378,6 +423,6 @@ if __name__ == "__main__":
                 print(f"    ... and {len(unique_failed) - 10} more")
             print()
 
-        print(f"Full error details are logged in: {log_directory}/")
+        print("Full error details are logged in the logs/ folder of each output directory.")
     print("=" * 60)
     print("Script completed successfully.")
