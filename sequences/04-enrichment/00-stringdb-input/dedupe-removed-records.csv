@@ -1,0 +1,10 @@
+file,accession,kept_header,removed_header,sequence_length,identical_sequence,removed
+all/uniprot-aae-miranda-all.fasta,UPI0000DAAD9A,>UPI0000DAAD9A status=active,>UPI0000DAAD9A status=active,538,True,True
+all/uniprot-aae-miranda-all.fasta,A0A1S4FGH1,>sp|A0A1S4FGH1|FXDIR_AEDAE FXa-directed anticoagulant OS=Aedes aegypti OX=7159 GN=SRPN25 PE=1 SV=1,>sp|A0A1S4FGH1|FXDIR_AEDAE FXa-directed anticoagulant OS=Aedes aegypti OX=7159 GN=SRPN25 PE=1 SV=1,415,True,True
+all/uniprot-aae-miranda-all.fasta,A0A1S4FD88,>sp|A0A1S4FD88|IR76B_AEDAE Ionotropic receptor coreceptor Ir76b OS=Aedes aegypti OX=7159 GN=Ir76b PE=3 SV=1,>sp|A0A1S4FD88|IR76B_AEDAE Ionotropic receptor coreceptor Ir76b OS=Aedes aegypti OX=7159 GN=Ir76b PE=3 SV=1,610,True,True
+down/uniprot-aae-miranda-down.fasta,UPI0000DAAD9A,>UPI0000DAAD9A status=active,>UPI0000DAAD9A status=active,538,True,True
+down/uniprot-aae-miranda-down.fasta,A0A1S4FD88,>sp|A0A1S4FD88|IR76B_AEDAE Ionotropic receptor coreceptor Ir76b OS=Aedes aegypti OX=7159 GN=Ir76b PE=3 SV=1,>sp|A0A1S4FD88|IR76B_AEDAE Ionotropic receptor coreceptor Ir76b OS=Aedes aegypti OX=7159 GN=Ir76b PE=3 SV=1,610,True,True
+up/uniprot-aae-miranda-up.fasta,A0A1S4FGH1,>sp|A0A1S4FGH1|FXDIR_AEDAE FXa-directed anticoagulant OS=Aedes aegypti OX=7159 GN=SRPN25 PE=1 SV=1,>sp|A0A1S4FGH1|FXDIR_AEDAE FXa-directed anticoagulant OS=Aedes aegypti OX=7159 GN=SRPN25 PE=1 SV=1,415,True,True
+per-mirna/aae-down-per-mirna/aae-miR-1000-5p-uniprot-aae-miranda.fasta,UPI0000DAAD9A,>UPI0000DAAD9A status=active,>UPI0000DAAD9A status=active,538,True,True
+per-mirna/aae-down-per-mirna/aae-miR-1890-3p-uniprot-aae-miranda.fasta,A0A1S4FD88,>sp|A0A1S4FD88|IR76B_AEDAE Ionotropic receptor coreceptor Ir76b OS=Aedes aegypti OX=7159 GN=Ir76b PE=3 SV=1,>sp|A0A1S4FD88|IR76B_AEDAE Ionotropic receptor coreceptor Ir76b OS=Aedes aegypti OX=7159 GN=Ir76b PE=3 SV=1,610,True,True
+per-mirna/aae-up-per-mirna/aae-miR-34-5p-uniprot-aae-miranda.fasta,A0A1S4FGH1,>sp|A0A1S4FGH1|FXDIR_AEDAE FXa-directed anticoagulant OS=Aedes aegypti OX=7159 GN=SRPN25 PE=1 SV=1,>sp|A0A1S4FGH1|FXDIR_AEDAE FXa-directed anticoagulant OS=Aedes aegypti OX=7159 GN=SRPN25 PE=1 SV=1,415,True,True
