@@ -59,9 +59,11 @@ input_base = root_dir / "results" / "02-enrichment" / "01-raw-input-output" / "i
 # the same folder structure as the input
 output_base = root_dir / "sequences" / "04-enrichment" / "00-stringdb-input"
 
-# Groups of the analysis (name: folder relative to input_base). Each of the
-# first four folders has one file per species (uniprot-aae-miranda-<group>.txt
-# and uniprot-aal-miranda-<group>.txt)
+# Groups of the analysis (name: folder relative to input_base). The folders of
+# the pooled groups (all, up, down, common, common-up, common-down) have one
+# file per species (uniprot-aae-miranda-<group>.txt and
+# uniprot-aal-miranda-<group>.txt). A species with no file for a group (for
+# example no up-regulated common miRNA) has no file in that folder
 GROUPS = {
     # i) all targets, whether they come from up- or down-regulated miRNAs
     "all": "all",
@@ -71,10 +73,16 @@ GROUPS = {
     "down": "down",
     # iv) all targets of the common miRNAs (top 5, no mismatches in the seed)
     "common": "common",
-    # v) per-miRNA targets of the common miRNAs (a copy of the common miRNAs)
-    "per-mirna-common-aae": "per-mirna/aae-common-per-mirna",
-    "per-mirna-common-aal": "per-mirna/aal-common-per-mirna",
-    # vi) per-miRNA targets, divided in up- and down-regulated folders
+    # v) targets of the common miRNAs, divided by regulation
+    "common-up": "common-up",
+    "common-down": "common-down",
+    # vi) per-miRNA targets of the common miRNAs, divided by regulation
+    "per-mirna-common-up-aae": "per-mirna/aae-common-up-per-mirna",
+    "per-mirna-common-up-aal": "per-mirna/aal-common-up-per-mirna",
+    "per-mirna-common-down-aae": "per-mirna/aae-common-down-per-mirna",
+    "per-mirna-common-down-aal": "per-mirna/aal-common-down-per-mirna",
+    # vii) per-miRNA targets, divided in up- and down-regulated folders (the common
+    # miRNAs are only in vi, not repeated here)
     "per-mirna-up-aae": "per-mirna/aae-up-per-mirna",
     "per-mirna-up-aal": "per-mirna/aal-up-per-mirna",
     "per-mirna-down-aae": "per-mirna/aae-down-per-mirna",
@@ -93,10 +101,15 @@ JOBS = {
 # )
 
 # Usage:
-#   python fetch-uniprot-prot-seq.py                    all the groups
-#   python fetch-uniprot-prot-seq.py up down            only those groups
-#   python fetch-uniprot-prot-seq.py --dry-run          only list the files and ids
-# Group names: see GROUPS above
+#   python 01-fetch-uniprot-prot-seq.py                    all the groups
+#   python 01-fetch-uniprot-prot-seq.py up down            only those groups
+#   python 01-fetch-uniprot-prot-seq.py --dry-run          only list the files and ids
+# Group names: see GROUPS above. A group whose folder does not exist or has no
+# .txt files (a species with no common miRNA of a regulation) is skipped when all
+# the groups are run, and is an error when it is named on the command line.
+# The FASTA files of the common-up, common-down and per-miRNA common groups can
+# also be built from the FASTA files already downloaded with
+# 04-split-common-fasta-by-regulation.py, with no new download
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 dry_run = "--dry-run" in sys.argv[1:]
 unknown = [a for a in args if a not in JOBS]
@@ -372,15 +385,20 @@ def run_job(job_name, input_dir, output_dir, failed_summary):
 # Main execution
 if __name__ == "__main__":
     # Check the input folders before fetching anything
-    for job_name in selected_jobs:
+    skipped = []
+    for job_name in list(selected_jobs):
         input_dir, output_dir = JOBS[job_name]
-        if not input_dir.is_dir():
-            print(f"Input directory not found: {input_dir}")
-            sys.exit(1)
-        txt_files = sorted(p for p in os.listdir(input_dir) if p.endswith(".txt"))
+        txt_files = (
+            sorted(p for p in os.listdir(input_dir) if p.endswith(".txt"))
+            if input_dir.is_dir() else []
+        )
         if not txt_files:
-            print(f"No .txt files in {input_dir}")
-            sys.exit(1)
+            if args:  # named on the command line: it must exist
+                print(f"No .txt files in {input_dir}")
+                sys.exit(1)
+            skipped.append(job_name)
+            selected_jobs.remove(job_name)
+            continue
         if dry_run:
             n_ids = sum(
                 len({l.strip() for l in open(input_dir / p) if l.strip()})
@@ -388,6 +406,11 @@ if __name__ == "__main__":
             )
             print(f"{job_name}: {len(txt_files)} file(s), {n_ids} ids\n"
                   f"    {input_dir}\n -> {output_dir}")
+    if skipped:
+        print(f"Skipped (no folder or no .txt files): {', '.join(skipped)}")
+    if not selected_jobs:
+        print("No group to fetch")
+        sys.exit(1)
     if dry_run:
         sys.exit(0)
 
