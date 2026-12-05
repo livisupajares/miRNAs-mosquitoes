@@ -1,7 +1,7 @@
 # ~~~~~ SAVE UNIPROT/UNIPARC IDS TO TXT FILES: Aedes aegypti ~~~~~ #
 # Saves the ids of the targets of Aedes aegypti as .txt files, one id per line, with
 # no commas or punctuation. They are the input of 01-fetch-sequences-stringdb/
-# fetch-uniprot-prot-seq.py, which downloads the sequences for STRING.
+# 01-fetch-uniprot-prot-seq.py, which downloads the sequences for STRING.
 #
 # The ids come from the unique-ids tables of 02-aae-add-target-names.R (one row per unique
 # UniProt/UniParc id, the best site of each id).
@@ -9,27 +9,38 @@
 # miRNA DENV-2 groups (one directory each, because the Python script reads the
 # .txt files of ONE directory at a time). Directories are inside
 # results/02-enrichment/01-raw-input-output/input/ :
-#   i)   all/                                  all targets, up- or down-regulated miRNAs
+#   i)    all/                                 all targets, up- or down-regulated miRNAs
 #                                              uniprot-aae-miranda-all.txt
-#   ii)  up/                                   targets of up-regulated miRNAs
+#   ii)   up/                                  targets of up-regulated miRNAs
 #                                              uniprot-aae-miranda-up.txt
-#   iii) down/                                 targets of down-regulated miRNAs
+#   iii)  down/                                targets of down-regulated miRNAs
 #                                              uniprot-aae-miranda-down.txt
-#   iv)  common/                               targets of the common miRNAs (top 5,
+#   iv)   common/                              targets of the common miRNAs (top 5,
 #                                              identical seed)
 #                                              uniprot-aae-miranda-common.txt
-#   v)   per-mirna/aae-common-per-mirna/        one file per common miRNA (copy of
-#                                              the same miRNA in the up or down folder)
-#   vi)  per-mirna/aae-up-per-mirna/            one file per up-regulated miRNA
-#        per-mirna/aae-down-per-mirna/          one file per down-regulated miRNA
+#   v)    common-up/                           targets of the common miRNAs that are
+#                                              up-regulated in aae
+#                                              uniprot-aae-miranda-common-up.txt
+#         common-down/                         targets of the common miRNAs that are
+#                                              down-regulated in aae
+#                                              uniprot-aae-miranda-common-down.txt
+#                                              (a species with no common miRNA of a
+#                                              regulation has no file there)
+#   vi)   per-mirna/aae-common-up-per-mirna/    one file per up-regulated common miRNA
+#         per-mirna/aae-common-down-per-mirna/  one file per down-regulated common miRNA
+#   vii)  per-mirna/aae-up-per-mirna/           one file per up-regulated miRNA that is
+#                                              not common
+#         per-mirna/aae-down-per-mirna/         one file per down-regulated miRNA that
+#                                              is not common
 #                                              <miRNA>-uniprot-aae-miranda.txt
-# Both species share the directories of i) to iv) (all/ has the aae and the aal
+# Both species share the directories of i) to v) (all/ has the aae and the aal
 # file). The manifest (aae-ids-manifest.csv) lists every file with its group,
-# regulation and miRNA.
+# regulation and miRNA, and aae-ids-summary.csv has the number of files and ids
+# of each group.
 #
-# To fetch the sequences set input_directory in fetch-uniprot-prot-seq.py to
-# one of these directories and output_dir to the same path under
-# sequences/04-enrichment/00-stringdb-input/.
+# 01-fetch-uniprot-prot-seq.py reads these directories; the sequences of the
+# groups of v) and vi) can also be built from the FASTA files of the up and down
+# folders with 04-split-common-fasta-by-regulation.py (no new download).
 #
 # Run from the repository root.
 
@@ -105,7 +116,7 @@ manifest[[length(manifest) + 1]] <- save_ids(tbl_all, file_all, "all", "ALL", "u
 n_up_down_shared <- length(intersect(group_tables$up$uniprot_id, group_tables$down$uniprot_id))
 
 # ===== PER-miRNA FILES: up and down folders ===== #
-# Up- and down-regulated miRNAs in separate directories
+# Up- and down-regulated miRNAs in separate directories, without the common miRNAs
 summary_mirna <- read.csv(file.path(targets_dir, paste0(species, "-uniprot-summary-by-mirna.csv")))
 common_files <- list.files(
   file.path(targets_dir, "individual-mirnas", "common", "unique-ids"),
@@ -130,39 +141,69 @@ for (group in c("up", "down")) {
     n_expected <- summary_mirna$n_unique_ids[summary_mirna$group == group & summary_mirna$microRNA == mirna]
     stopifnot(length(n_expected) == 1, nrow(tbl) == n_expected)
 
-    file <- file.path(
-      per_mirna_dir, paste0(species, "-", group, "-per-mirna"),
-      paste0(mirna, "-uniprot-", species, "-miranda.txt")
-    )
-    manifest[[length(manifest) + 1]] <- save_ids(
-      tbl, file, paste0("per-mirna-", group), mirna, group, mirna %in% common_mirnas
-    )
+    # The common miRNAs are saved only in the common-up / common-down per-miRNA
+    # folders (next section), so they are not repeated in the up / down folders
+    if (!(mirna %in% common_mirnas)) {
+      file <- file.path(
+        per_mirna_dir, paste0(species, "-", group, "-per-mirna"),
+        paste0(mirna, "-uniprot-", species, "-miranda.txt")
+      )
+      manifest[[length(manifest) + 1]] <- save_ids(
+        tbl, file, paste0("per-mirna-", group), mirna, group, FALSE
+      )
+    }
     mirna_tables[[mirna]] <- tbl
     mirna_regulation[mirna] <- group
   }
 }
 
-# ===== PER-miRNA FILES: common miRNAs ===== #
-# One file per common miRNA (top 5, identical seed). It is a copy of the same
-# miRNA in the up or down folder (checked)
+# ===== PER-miRNA FILES: common miRNAs, divided by regulation ===== #
+# One file per common miRNA (top 5, identical seed), in the folder of its
+# regulation (common-up or common-down). These miRNAs are not saved again in the
+# up or down per-miRNA folders (their ids are checked against the up / down
+# tables). The ids of the common miRNAs of one regulation are also saved
+# together as one pooled file per regulation
 ids_common <- c()
+common_tables <- list(up = list(), down = list())
 for (mirna in common_mirnas) {
   stopifnot(mirna %in% names(mirna_tables))
   tbl_common <- read_ids(file.path(targets_dir, "individual-mirnas", "common", "unique-ids", paste0(mirna, ".csv")))
   stopifnot(setequal(tbl_common$uniprot_id, mirna_tables[[mirna]]$uniprot_id))
   ids_common <- union(ids_common, tbl_common$uniprot_id)
+  regulation <- mirna_regulation[[mirna]]
+  common_tables[[regulation]][[mirna]] <- tbl_common
 
   file <- file.path(
-    per_mirna_dir, paste0(species, "-common-per-mirna"),
+    per_mirna_dir, paste0(species, "-common-", regulation, "-per-mirna"),
     paste0(mirna, "-uniprot-", species, "-miranda.txt")
   )
   manifest[[length(manifest) + 1]] <- save_ids(
-    tbl_common, file, "per-mirna-common", mirna, mirna_regulation[[mirna]], TRUE
+    tbl_common, file, paste0("per-mirna-common-", regulation), mirna, regulation, TRUE
   )
 }
 
+# ===== POOLED FILES: common miRNAs, up- and down-regulated ===== #
+# All the targets of the common miRNAs of one regulation, each id once
+ids_common_group <- list()
+for (regulation in c("up", "down")) {
+  group <- paste0("common-", regulation)
+  tbls <- common_tables[[regulation]]
+  if (length(tbls) == 0) {
+    message("No common miRNA is ", regulation, "-regulated in ", species, ": no ", group, " file")
+    ids_common_group[[regulation]] <- character(0)
+    next
+  }
+  tbl_group <- dplyr::distinct(dplyr::bind_rows(tbls))
+  stopifnot(!anyDuplicated(tbl_group$uniprot_id))
+  file <- file.path(input_dir, group, paste0("uniprot-", species, "-miranda-", group, ".txt"))
+  manifest[[length(manifest) + 1]] <- save_ids(tbl_group, file, group, "ALL", regulation, NA)
+  ids_common_group[[regulation]] <- tbl_group$uniprot_id
+}
+# Ids that are targets of common miRNAs of both regulations
+n_common_up_down_shared <- length(intersect(ids_common_group$up, ids_common_group$down))
+
 # ===== CHECKS ===== #
-# The per-miRNA files of a regulation have the ids of its group file
+# The per-miRNA tables of a regulation (common miRNAs included) have the ids of its group file
 for (group in c("up", "down")) {
   ids_mirnas <- unique(unlist(lapply(mirna_tables[mirna_regulation == group], function(t) t$uniprot_id)))
   stopifnot(setequal(ids_mirnas, group_tables[[group]]$uniprot_id))
@@ -171,6 +212,8 @@ for (group in c("up", "down")) {
 stopifnot(setequal(unique(unlist(lapply(mirna_tables, function(t) t$uniprot_id))), tbl_all$uniprot_id))
 # The common miRNAs together have the ids of the common group file
 stopifnot(setequal(ids_common, group_tables$common$uniprot_id))
+# The common-up and common-down files together have the ids of the common group file
+stopifnot(setequal(union(ids_common_group$up, ids_common_group$down), group_tables$common$uniprot_id))
 
 manifest <- dplyr::bind_rows(manifest)
 
@@ -185,8 +228,10 @@ for (dir in unique(dirname(manifest$file))) {
   }
 }
 # Directories of the previous version of the pipeline are not updated
-old_dirs <- file.path(input_dir, c("aae-common-all", "aae-common-per-mirna"))
+old_dirs <- file.path(input_dir, paste0(species, c("-common-all", "-common-per-mirna")))
 old_dirs <- c(old_dirs, file.path(per_mirna_dir, paste0(species, "-miranda-per-mirna")))
+# per-miRNA common files used to be in one folder, now they are divided by regulation
+old_dirs <- c(old_dirs, file.path(per_mirna_dir, paste0(species, "-common-per-mirna")))
 for (dir in old_dirs[dir.exists(old_dirs)]) {
   message("Old directory, not updated by this script: ", dir)
 }
@@ -203,10 +248,37 @@ summary_ids <- dplyr::left_join(
   manifest[!grepl("^per-mirna", manifest$group), c("group", "n_ids", "n_uniprot", "n_uniparc")],
   by = "group"
 )
-# Ids that are targets of both up- and down-regulated miRNAs
+# A group without a file (no common miRNA of that regulation) is reported with 0
+no_file <- setdiff(
+  c("common-up", "common-down", "per-mirna-common-up", "per-mirna-common-down"),
+  summary_ids$group
+)
+if (length(no_file) > 0) {
+  summary_ids <- dplyr::bind_rows(
+    summary_ids,
+    data.frame(
+      group = no_file, n_files = 0L,
+      n_ids = ifelse(grepl("^per-mirna", no_file), NA, 0L),
+      n_uniprot = ifelse(grepl("^per-mirna", no_file), NA, 0L),
+      n_uniparc = ifelse(grepl("^per-mirna", no_file), NA, 0L)
+    )
+  )
+}
+# Groups in the order of the analysis
+group_order <- c(
+  "all", "up", "down", "common", "common-up", "common-down",
+  "per-mirna-up", "per-mirna-down", "per-mirna-common-up", "per-mirna-common-down"
+)
+summary_ids <- summary_ids[order(match(summary_ids$group, group_order)), ]
+# Ids that are targets of both up- and down-regulated miRNAs, and of the common
+# miRNAs of both regulations
 summary_ids <- dplyr::bind_rows(
   summary_ids,
-  data.frame(group = "shared-up-and-down", n_files = NA_integer_, n_ids = n_up_down_shared)
+  data.frame(
+    group = c("shared-up-and-down", "shared-common-up-and-down"),
+    n_files = NA_integer_,
+    n_ids = c(n_up_down_shared, n_common_up_down_shared)
+  )
 )
 summary_ids <- dplyr::bind_cols(species = species, summary_ids)
 print(summary_ids)
