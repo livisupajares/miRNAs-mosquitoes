@@ -161,7 +161,8 @@ def describe(rel_path):
     stem = rel_path.stem
     species = re.search(r"(aae|aal)", stem).group(1)
     if parts[0] == "per-mirna":
-        group = parts[1].split("-")[1]  # aae-up-per-mirna -> up
+        # aae-up-per-mirna -> up, aal-common-down-per-mirna -> common-down
+        group = "-".join(parts[1].split("-")[1:-2])
         return species, group, stem.split("-uniprot-")[0]
     return species, parts[0], "ALL"
 
@@ -199,8 +200,17 @@ def main():
     for r in earlier_rows:
         earlier_count[r["file"]] = earlier_count.get(r["file"], 0) + 1
 
-    # One FASTA file per txt file of the input
-    txt_files = sorted(input_base.glob("*/*.txt")) + sorted(input_base.glob("per-mirna/*/*.txt"))
+    # Ids of a pooled file that are the same entry as another id are collapsed by
+    # 04-split-common-fasta-by-regulation.py (the files it builds were never downloaded)
+    split_report = output_base / "split-common-fasta-report.csv"
+    collapsed_count = {}
+    if split_report.exists():
+        for r in read_csv(split_report):
+            collapsed_count[r["file"]] = int(r["n_ids_collapsed"])
+
+    # One FASTA file per txt file of the manifests (the old folders that the
+    # 00-save-uniprot-ids scripts no longer write are not read)
+    txt_files = sorted(input_base / rel for rel in manifest)
     report_rows, removed_rows = [], []
     n_changed = 0
     for txt_file in txt_files:
@@ -218,10 +228,14 @@ def main():
         if mirna == "ALL" and group == "all":
             parts = [group_stats.get((species, "up")), group_stats.get((species, "down")), shared.get(species)]
             row["n_stats_ids"] = parts[0] + parts[1] - parts[2] if None not in parts else None
+        elif mirna == "ALL" and group in ("common-up", "common-down"):
+            row["n_stats_ids"] = manifest.get(str(rel_txt))  # no statistics for these groups
         elif mirna == "ALL":
             row["n_stats_ids"] = group_stats.get((species, group))
         else:
-            row["n_stats_ids"] = mirna_stats.get((species, group, mirna))
+            # per-miRNA files of the common miRNAs are in the "common" statistics
+            stats_group = group.split("-")[0] if group.startswith("common") else group
+            row["n_stats_ids"] = mirna_stats.get((species, stats_group, mirna))
         row["ids_agree"] = (
             row["n_txt_ids"] == row["n_manifest_ids"] and row["n_txt_ids"] == row["n_stats_ids"]
         )
@@ -235,7 +249,7 @@ def main():
         kept, removed, conflicts = dedupe_records(records)
         accessions = {r["accession"] for r in kept}
         n_unresolved = len(txt_ids & unresolved_ids)
-        n_earlier = earlier_count.get(str(rel_fasta), 0)
+        n_earlier = earlier_count.get(str(rel_fasta), 0) + collapsed_count.get(str(rel_fasta), 0)
         expected_before = len(txt_ids) - n_unresolved - n_earlier
 
         # Records with the same sequence under different accessions are kept (info only)
@@ -301,20 +315,27 @@ def main():
         writer.writerows(earlier_rows + removed_rows)
 
     print("=" * 78)
-    print(f"{'species':7} {'group':8} {'files':>5} {'txt ids':>8} {'unresolved':>10} {'records':>8} "
+    print(f"{'species':7} {'group':22} {'files':>5} {'txt ids':>8} {'unresolved':>10} {'records':>8} "
           f"{'duplicates':>10} {'after':>7}")
-    for species in ("aae", "aal"):
-        for group in ("all", "up", "down", "common"):
-            rows = [r for r in report_rows if r["species"] == species and r["group"] == group
-                    and r["microRNA"] == "ALL" and "n_records_before" in r]
-            for r in rows:
-                print(f"{species:7} {group:8} {1:>5} {r['n_txt_ids']:>8} {r['n_unresolved_ids']:>10} "
-                      f"{r['n_records_before']:>8} {r['n_duplicates_removed']:>10} {r['n_records_after']:>7}")
-        rows = [r for r in report_rows if r["species"] == species and r["microRNA"] != "ALL"
-                and "n_records_before" in r]
-        print(f"{species:7} {'per-miRNA':8} {len(rows):>5} {sum(r['n_txt_ids'] for r in rows):>8} "
+
+    def print_row(species, label, rows):
+        print(f"{species:7} {label:22} {len(rows):>5} {sum(r['n_txt_ids'] for r in rows):>8} "
               f"{sum(r['n_unresolved_ids'] for r in rows):>10} {sum(r['n_records_before'] for r in rows):>8} "
               f"{sum(r['n_duplicates_removed'] for r in rows):>10} {sum(r['n_records_after'] for r in rows):>7}")
+
+    for species in ("aae", "aal"):
+        done = [r for r in report_rows if r["species"] == species and "n_records_before" in r]
+        for group in ("all", "up", "down", "common", "common-up", "common-down"):
+            rows = [r for r in done if r["group"] == group and r["microRNA"] == "ALL"]
+            if rows:
+                print_row(species, group, rows)
+            elif group.startswith("common-"):
+                print(f"{species:7} {group:22} {0:>5}   (no file: no common miRNA of this regulation)")
+        # per-miRNA files: the sum of files (an id can be in several files)
+        for group in ("up", "down", "common-up", "common-down"):
+            rows = [r for r in done if r["group"] == group and r["microRNA"] != "ALL"]
+            print_row(species, f"per-miRNA {group}", rows) if rows else print(
+                f"{species:7} {'per-miRNA ' + group:22} {0:>5}")
     print("=" * 78)
 
     with_dups = [r for r in report_rows if r.get("n_duplicates_removed")]
