@@ -1,0 +1,2 @@
+#color	category	term ID	term description	observed gene count	background gene count	strength	signal	false discovery rate	matching proteins in your network (IDs)	matching proteins in your network (labels)
+red	STRING clusters	CL:26261	Reverse transcriptase (RNA-dependent DNA polymerase), and Ribonuclease H domain	7	92	1.32	1.11	0.00012	7160.A0A182G6N9,7160.A0A182GC69,7160.A0A182GEI8,7160.A0A182GQQ4,7160.A0A182H7E8,7160.A0A182H9B0,7160.A0A182HDI8	RP20_CCG004135,RP20_CCG007352,RP20_CCG008536,RP20_CCG014064,RP20_CCG023342,RP20_CCG024568,RP20_CCG027228

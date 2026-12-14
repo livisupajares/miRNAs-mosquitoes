@@ -1,0 +1,2 @@
+#color	category	term ID	term description	observed gene count	background gene count	strength	signal	false discovery rate	matching proteins in your network (IDs)	matching proteins in your network (labels)
+red	Pfam	PF14529	Endonuclease-reverse transcriptase 	3	13	1.87	0.74	0.0068	7160.A0A182G4I0,7160.A0A182HB25,7160.A0A182HDJ1	RP20_CCG002743,RP20_CCG025658,RP20_CCG027237

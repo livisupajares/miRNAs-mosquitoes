@@ -1,0 +1,3 @@
+#category	term ID	term description	observed gene count	background gene count	strength	signal	false discovery rate	matching proteins in your network (IDs)	matching proteins in your network (labels)
+GO Function	GO:0005244	Voltage-gated monoatomic ion channel activity	6	74	1.34	1.0	0.00035	7159.Q16IF5,7159.Q16R89,7159.Q16VB8,7159.Q16VB9,7159.Q16ZR9,7159.Q17A73	AAEL013695,AAEL011040,AAEL009619,AAEL009620,AAEL008090,AAEL005392
+GO Function	GO:0004972	NMDA glutamate receptor activity	2	2	2.43	0.68	0.0099	7159.Q16IF5,7159.Q16ZR9	AAEL013695,AAEL008090

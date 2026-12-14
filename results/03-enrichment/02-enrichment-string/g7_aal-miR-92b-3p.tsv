@@ -1,0 +1,2 @@
+#category	term ID	term description	observed gene count	background gene count	strength	signal	false discovery rate	matching proteins in your network (IDs)	matching proteins in your network (labels)
+Pfam	PF00083	Sugar (and other) transporter	4	42	1.54	0.72	0.0075	7160.A0A182GGJ1,7160.A0A182GZ59,7160.A0A182H692,7160.A0A182HAF9	RP20_CCG009530,RP20_CCG018493,RP20_CCG022587,RP20_CCG025274

@@ -1,0 +1,2 @@
+#category	term ID	term description	observed gene count	background gene count	strength	signal	false discovery rate	matching proteins in your network (IDs)	matching proteins in your network (labels)
+UniProt Keywords	KW-0460	Magnesium	5	236	1.17	0.71	0.0079	7160.A0A182G1N5,7160.A0A182G3N7,7160.A0A182GUY8,7160.A0A182H146,7160.A0A182HDC1	RP20_CCG000855,RP20_CCG002233,RP20_CCG016202,RP20_CCG019603,RP20_CCG027115

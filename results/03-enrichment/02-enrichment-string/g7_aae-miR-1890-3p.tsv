@@ -1,0 +1,4 @@
+#category	term ID	term description	observed gene count	background gene count	strength	signal	false discovery rate	matching proteins in your network (IDs)	matching proteins in your network (labels)
+Reactome	MAP-1296052	Ca2+ activated K+ channels	2	2	2.82	1.08	0.0033	7159.Q175Z9,7159.Q176A2	AAEL006461,AAEL006455
+InterPro	IPR005344	TMEM33/Pom33 family	2	2	2.82	0.99	0.0055	7159.Q16Z33,7159.Q17CS7	AAEL008328,AAEL004421
+InterPro	IPR051645	PER33/POM33 transmembrane regulator	2	2	2.82	0.99	0.0055	7159.Q16Z33,7159.Q17CS7	AAEL008328,AAEL004421

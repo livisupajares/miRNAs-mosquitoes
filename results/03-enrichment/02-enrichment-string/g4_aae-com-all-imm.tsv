@@ -1,0 +1,3 @@
+#color	category	term ID	term description	observed gene count	background gene count	strength	signal	false discovery rate	matching proteins in your network (IDs)	matching proteins in your network (labels)
+red	GO Process	GO:0046425	Regulation of receptor signaling pathway via JAK-STAT	8	27	1.12	1.0	6.91e-05	7159.Q0IGF1,7159.Q16JH7,7159.Q16N45,7159.Q16PG7,7159.Q16S45,7159.Q16VT5,7159.Q175E6,7159.Q17DB8	AAEL000393,AAEL012339,AAEL012092,AAEL011648,AAEL010708,AAEL009437,AAEL006664,AAEL004259
+blue	GO Process	GO:0046427	Positive regulation of receptor signaling pathway via JAK-STAT	6	15	1.25	0.89	0.00031	7159.Q16JH7,7159.Q16PG7,7159.Q16S45,7159.Q16VT5,7159.Q175E6,7159.Q17DB8	AAEL012339,AAEL011648,AAEL010708,AAEL009437,AAEL006664,AAEL004259

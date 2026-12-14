@@ -1,0 +1,2 @@
+#category	term ID	term description	observed gene count	background gene count	strength	signal	false discovery rate	matching proteins in your network (IDs)	matching proteins in your network (labels)
+UniProt Keywords	KW-0829	Tyrosine-protein kinase	4	31	1.42	0.65	0.0067	7159.Q17BM1,7159.Q17FJ2,7159.Q17J18,7159.Q17PG3	AAEL004932,AAEL003359,AAEL002172,AAEL000324

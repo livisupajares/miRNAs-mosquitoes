@@ -1,0 +1,2 @@
+#category	term ID	term description	observed gene count	background gene count	strength	signal	false discovery rate	matching proteins in your network (IDs)	matching proteins in your network (labels)
+STRING clusters	CL:25392	SERine  Proteinase INhibitors	4	17	1.59	0.59	0.0089	7160.A0A182GJU2,7160.A0A182H4Q0,7160.A0A182H4Q1,7160.A0A182H581	RP20_CCG011177,RP20_CCG021652,RP20_CCG021653,RP20_CCG021961

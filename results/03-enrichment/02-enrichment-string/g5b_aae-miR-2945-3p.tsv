@@ -1,0 +1,8 @@
+#category	term ID	term description	observed gene count	background gene count	strength	signal	false discovery rate	matching proteins in your network (IDs)	matching proteins in your network (labels)
+GO Process	GO:0110166	DNA synthesis involved in mitochondrial DNA replication	3	3	2.09	0.72	0.0028	7159.Q0IFW6,7159.Q16EA9,7159.Q17K00	AAEL003930,AAEL015297,AAEL001847
+GO Process	GO:0006269	DNA replication, synthesis of primer	3	5	1.87	0.57	0.0093	7159.Q0IFW6,7159.Q16EA9,7159.Q17K00	AAEL003930,AAEL015297,AAEL001847
+GO Component	GO:0034245	Mitochondrial DNA-directed RNA polymerase complex	3	3	2.09	0.92	0.00055	7159.Q0IFW6,7159.Q16EA9,7159.Q17K00	AAEL003930,AAEL015297,AAEL001847
+STRING clusters	CL:3243	Mixed, incl. Nuclear stress granule, and Splicing factor ELAV/Hu	4	7	1.85	0.94	0.00043	7159.J9HZV2,7159.Q175T7,7159.Q17FE8,7159.Q17FE9	J9HZV2_AEDAE,AAEL006555,AAEL003407,AAEL003414
+STRING clusters	CL:18305	Positive regulation of receptor internalization, and Regulation of sprouting of injured axon	3	5	1.87	0.6	0.0078	7159.Q175Q0,7159.Q17FK6,7159.Q17FK7	AAEL006596,AAEL003375,AAEL003381
+COMPARTMENTS	GOCC:0034245	Mitochondrial DNA-directed RNA polymerase complex	3	3	2.09	0.91	0.00062	7159.Q0IFW6,7159.Q16EA9,7159.Q17K00	AAEL003930,AAEL015297,AAEL001847
+InterPro	IPR016064	NAD kinase/diacylglycerol kinase-like domain superfamily	4	12	1.61	0.56	0.0097	7159.Q16HZ7,7159.Q16HZ8,7159.Q17CH0,7159.Q1DGJ8	AAEL013847,AAEL013849,AAEL004542,AAEL015603

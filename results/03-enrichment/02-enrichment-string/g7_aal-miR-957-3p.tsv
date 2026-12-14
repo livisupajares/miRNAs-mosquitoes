@@ -1,0 +1,2 @@
+#category	term ID	term description	observed gene count	background gene count	strength	signal	false discovery rate	matching proteins in your network (IDs)	matching proteins in your network (labels)
+SMART	SM00784	SPT2 chromatin protein	2	2	2.51	0.81	0.0050	7160.A0A182G312,7160.A0A182GQN6	RP20_CCG001767,RP20_CCG014040

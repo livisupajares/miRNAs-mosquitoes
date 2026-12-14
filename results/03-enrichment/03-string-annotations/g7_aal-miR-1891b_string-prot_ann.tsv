@@ -1,0 +1,4 @@
+#node	identifier	domain_summary_url	annotation	other_names_and_aliases
+RP20_CCG014673	7160.A0A182GRW5	Uncharacterized protein.	http://smart.embl.de/smart/DDvec.cgi?smart=316:	A0A182GRW5,A0A182GRW5_AEDAL,RP20_CCG014673,Uncharacterized protein
+RP20_CCG018247	7160.A0A182GYM3	F-box domain-containing protein.	https://smart.embl.de/smart/DDvec.cgi?smart=414:FBOX(13|52)+	109412041,A0A182GYM3,A0A182GYM3_AEDAL,F-box and WD-40 domain protein 4,F-box domain-containing protein,F-box/WD repeat-containing protein 4,RP20_CCG018247,XP_019541228,aalb:109412041
+RP20_CCG028062	7160.A0A182HEQ4	Carboxylic ester hydrolase; Belongs to the type-B carboxylesterase/lipase family.	https://smart.embl.de/smart/DDvec.cgi?smart=513:SIGNAL(1|22)+Pfam_Abhydrolase_3(129|246)+	3.1.1.-,A0A182HEQ4,A0A182HEQ4_AEDAL,Carboxylic ester hydrolase,RP20_CCG028062

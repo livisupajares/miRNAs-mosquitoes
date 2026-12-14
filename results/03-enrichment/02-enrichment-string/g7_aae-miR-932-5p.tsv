@@ -1,0 +1,2 @@
+#category	term ID	term description	observed gene count	background gene count	strength	signal	false discovery rate	matching proteins in your network (IDs)	matching proteins in your network (labels)
+GO Process	GO:0001508	Action potential	5	21	1.44	0.65	0.0042	7159.Q16E79,7159.Q16JN2,7159.Q16MR6,7159.Q173H7,7159.Q17PT9	AAEL015344,AAEL013277,AAEL012221,AAEL007143,AAEL000242

@@ -1,0 +1,6 @@
+#category	term ID	term description	observed gene count	background gene count	strength	signal	false discovery rate	matching proteins in your network (IDs)	matching proteins in your network (labels)
+GO Function	GO:0052917	dol-P-Man:Man(7)GlcNAc(2)-PP-Dol alpha-1,6-mannosyltransferase activity	2	2	3.42	2.43	0.00026	7159.Q16GS9,7159.Q16K89	AAEL014279,AAEL013078
+Pfam	PF03901	Alg9-like mannosyltransferase family	2	5	3.02	1.89	0.0016	7159.Q16GS9,7159.Q16K89	AAEL014279,AAEL013078
+InterPro	IPR021980	PHTF1/2, N-terminal	2	2	3.42	2.39	0.00030	7159.Q16M96,7159.Q16RV6	AAEL012375,AAEL010838
+InterPro	IPR039775	Homeodomain containing protein PHTF1/2	2	2	3.42	2.39	0.00030	7159.Q16M96,7159.Q16RV6	AAEL012375,AAEL010838
+InterPro	IPR005599	GPI mannosyltransferase	2	5	3.02	1.82	0.0020	7159.Q16GS9,7159.Q16K89	AAEL014279,AAEL013078

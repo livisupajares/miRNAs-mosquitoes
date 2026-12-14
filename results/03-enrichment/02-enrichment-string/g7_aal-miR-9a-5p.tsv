@@ -1,0 +1,2 @@
+#category	term ID	term description	observed gene count	background gene count	strength	signal	false discovery rate	matching proteins in your network (IDs)	matching proteins in your network (labels)
+Reactome	MAP-2028269	Signaling by Hippo	3	12	1.89	0.69	0.0097	7160.A0A182G5C0,7160.A0A182GK76,7160.A0A182GVL4	RP20_CCG003300,RP20_CCG011363,RP20_CCG016546

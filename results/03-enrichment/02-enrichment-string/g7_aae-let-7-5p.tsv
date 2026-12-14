@@ -1,0 +1,5 @@
+#category	term ID	term description	observed gene count	background gene count	strength	signal	false discovery rate	matching proteins in your network (IDs)	matching proteins in your network (labels)
+GO Process	GO:0016601	Rac protein signal transduction	3	4	2.03	0.62	0.0073	7159.Q16PW1,7159.Q17LI3,7159.Q17LI4	AAEL011500,AAEL001353,AAEL001337
+Reactome	MAP-5223345	Miscellaneous transport and binding events	4	15	1.58	0.66	0.0045	7159.Q16H42,7159.Q16H43,7159.Q172N9,7159.Q1DH27	AAEL014165,AAEL014164,AAEL007324,AAEL015277
+InterPro	IPR052241	Solute Carrier Family 66 (SLC66) and Scramblase ANY1	4	4	2.15	1.42	1.15e-05	7159.Q16H42,7159.Q16H43,7159.Q172N9,7159.Q1DH27	AAEL014165,AAEL014164,AAEL007324,AAEL015277
+InterPro	IPR006603	PQ-loop repeat	4	9	1.8	0.9	0.00071	7159.Q16H42,7159.Q16H43,7159.Q172N9,7159.Q1DH27	AAEL014165,AAEL014164,AAEL007324,AAEL015277

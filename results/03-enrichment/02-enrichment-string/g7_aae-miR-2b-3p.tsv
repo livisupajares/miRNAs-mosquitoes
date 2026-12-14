@@ -1,0 +1,5 @@
+#category	term ID	term description	observed gene count	background gene count	strength	signal	false discovery rate	matching proteins in your network (IDs)	matching proteins in your network (labels)
+Reactome	MAP-5654738	Signaling by FGFR2	3	31	2.1	1.35	0.0022	7159.Q0IEC2,7159.Q16IP4,7159.Q16WX1	AAEL011420,AAEL013596,AAEL009072
+Reactome	MAP-190236	Signaling by FGFR	3	61	1.81	1.01	0.0088	7159.Q0IEC2,7159.Q16IP4,7159.Q16WX1	AAEL011420,AAEL013596,AAEL009072
+Pfam	PF12510	Smoothelin cytoskeleton protein	2	2	3.12	1.7	0.00069	7159.Q16M45,7159.Q172A6	AAEL012429,AAEL007465
+InterPro	IPR022189	Smoothelin	2	2	3.12	1.39	0.0026	7159.Q16M45,7159.Q172A6	AAEL012429,AAEL007465

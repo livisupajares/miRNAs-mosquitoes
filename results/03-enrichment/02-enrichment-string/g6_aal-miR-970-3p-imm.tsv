@@ -1,0 +1,2 @@
+#color	category	term ID	term description	observed gene count	background gene count	strength	signal	false discovery rate	matching proteins in your network (IDs)	matching proteins in your network (labels)
+red	STRING clusters	CL:7185	Attenuation phase, and Cdc37	3	10	2.3	1.25	0.0011	7160.A0A182G5M6,7160.A0A182G5Y8,7160.A0A182HB57	RP20_CCG003480,RP20_CCG003693,RP20_CCG025714

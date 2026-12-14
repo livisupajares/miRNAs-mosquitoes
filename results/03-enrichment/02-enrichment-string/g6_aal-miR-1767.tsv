@@ -1,0 +1,4 @@
+#category	term ID	term description	observed gene count	background gene count	strength	signal	false discovery rate	matching proteins in your network (IDs)	matching proteins in your network (labels)
+InterPro	IPR002867	IBR domain	2	4	2.6	0.92	0.0090	7160.A0A182GS49,7160.A0A182GZU3	RP20_CCG014779,RP20_CCG018905
+InterPro	IPR031127	E3 ubiquitin ligase RBR family	2	4	2.6	0.92	0.0090	7160.A0A182GS49,7160.A0A182GZU3	RP20_CCG014779,RP20_CCG018905
+InterPro	IPR045840	Ariadne domain	2	3	2.72	0.93	0.0090	7160.A0A182GS49,7160.A0A182GZU3	RP20_CCG014779,RP20_CCG018905

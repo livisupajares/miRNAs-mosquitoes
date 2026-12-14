@@ -1,0 +1,3 @@
+#category	term ID	term description	observed gene count	background gene count	strength	signal	false discovery rate	matching proteins in your network (IDs)	matching proteins in your network (labels)
+UniProt Keywords	KW-0880	Kelch repeat	3	18	1.81	0.81	0.0054	7160.A0A182G4U6,7160.A0A182GDY7,7160.A0A182GYP6	RP20_CCG002972,RP20_CCG008258,RP20_CCG018278
+SMART	SM00875	BTB And C-terminal Kelch	3	13	1.95	0.94	0.0024	7160.A0A182G4U6,7160.A0A182GDY7,7160.A0A182GYP6	RP20_CCG002972,RP20_CCG008258,RP20_CCG018278

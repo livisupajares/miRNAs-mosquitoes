@@ -1,0 +1,2 @@
+#category	term ID	term description	observed gene count	background gene count	strength	signal	false discovery rate	matching proteins in your network (IDs)	matching proteins in your network (labels)
+STRING clusters	CL:12653	Cell surface receptor protein serine/threonine kinase signaling pathway, and BMP binding	4	28	1.62	0.7	0.0074	7160.A0A182GLZ5,7160.A0A182GSD2,7160.A0A182GTN5,7160.A0A182HC58	RP20_CCG012216,RP20_CCG014894,RP20_CCG015582,RP20_CCG026364

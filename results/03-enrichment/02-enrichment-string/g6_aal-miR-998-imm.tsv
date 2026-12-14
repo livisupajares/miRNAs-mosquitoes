@@ -1,0 +1,2 @@
+#color	category	term ID	term description	observed gene count	background gene count	strength	signal	false discovery rate	matching proteins in your network (IDs)	matching proteins in your network (labels)
+blue	GO Process	GO:0002775	Antimicrobial peptide production	2	3	3.0	1.38	0.0032	7160.A0A182GKJ0,7160.A0A182GTR5	RP20_CCG011501,RP20_CCG015621

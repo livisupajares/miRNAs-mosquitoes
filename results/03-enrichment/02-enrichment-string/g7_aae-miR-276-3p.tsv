@@ -1,0 +1,2 @@
+#category	term ID	term description	observed gene count	background gene count	strength	signal	false discovery rate	matching proteins in your network (IDs)	matching proteins in your network (labels)
+Pfam	PF10390	RNA polymerase II elongation factor ELL  	2	2	2.57	0.76	0.0090	7159.Q177T2,7159.Q177T3	AAEL006015,AAEL006021
