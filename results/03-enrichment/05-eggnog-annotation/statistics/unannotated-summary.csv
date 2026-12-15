@@ -1,0 +1,33 @@
+"dataset","species","tier","columns_all_na","n_rows_without_id","n_rows","n_rows_all_na","n_ids","n_ids_all_na","pct_ids_all_na"
+"aae_all","Aedes aegypti","tier_1","protein_name_uniprot; cc_function; go_p; go_f",1,96047,1557,1924,53,2.8
+"aae_all","Aedes aegypti","tier_2","protein_name_uniprot; cc_function; go_p; go_f; uniprot_keywords; cc_similarity",1,96047,42,1924,2,0.1
+"aae_all","Aedes aegypti","tier_3","protein_name_uniprot; cc_function; go_p; go_f; uniprot_keywords; cc_similarity; interpro_uniprot; annotation_from_uniparc",1,96047,42,1924,2,0.1
+"aae_all","Aedes aegypti","name_only","protein_name_uniprot",1,96047,7494,1924,188,9.8
+"aal_all","Aedes albopictus","tier_1","protein_name_uniprot; cc_function; go_p; go_f",3,7089,28,888,4,0.5
+"aal_all","Aedes albopictus","tier_2","protein_name_uniprot; cc_function; go_p; go_f; uniprot_keywords; cc_similarity",3,7089,0,888,0,0
+"aal_all","Aedes albopictus","tier_3","protein_name_uniprot; cc_function; go_p; go_f; uniprot_keywords; cc_similarity; interpro_uniprot; annotation_from_uniparc",3,7089,0,888,0,0
+"aal_all","Aedes albopictus","name_only","protein_name_uniprot",3,7089,111,888,17,1.9
+"aae_per_mirna","Aedes aegypti","tier_1","protein_name_uniprot; cc_function; go_p; go_f",0,18375,218,1191,23,1.9
+"aae_per_mirna","Aedes aegypti","tier_2","protein_name_uniprot; cc_function; go_p; go_f; uniprot_keywords; cc_similarity",0,18375,0,1191,0,0
+"aae_per_mirna","Aedes aegypti","tier_3","protein_name_uniprot; cc_function; go_p; go_f; uniprot_keywords; cc_similarity; interpro_uniprot; annotation_from_uniparc",0,18375,0,1191,0,0
+"aae_per_mirna","Aedes aegypti","name_only","protein_name_uniprot",0,18375,1237,1191,97,8.1
+"aal_per_mirna","Aedes albopictus","tier_1","protein_name_uniprot; cc_function; go_p; go_f",0,189,1,82,1,1.2
+"aal_per_mirna","Aedes albopictus","tier_2","protein_name_uniprot; cc_function; go_p; go_f; uniprot_keywords; cc_similarity",0,189,0,82,0,0
+"aal_per_mirna","Aedes albopictus","tier_3","protein_name_uniprot; cc_function; go_p; go_f; uniprot_keywords; cc_similarity; interpro_uniprot; annotation_from_uniparc",0,189,0,82,0,0
+"aal_per_mirna","Aedes albopictus","name_only","protein_name_uniprot",0,189,2,82,2,2.4
+"aae_all_immune","Aedes aegypti","tier_1","protein_name_uniprot; cc_function; go_p; go_f",0,384,0,168,0,0
+"aae_all_immune","Aedes aegypti","tier_2","protein_name_uniprot; cc_function; go_p; go_f; uniprot_keywords; cc_similarity",0,384,0,168,0,0
+"aae_all_immune","Aedes aegypti","tier_3","protein_name_uniprot; cc_function; go_p; go_f; uniprot_keywords; cc_similarity; interpro_uniprot; annotation_from_uniparc",0,384,0,168,0,0
+"aae_all_immune","Aedes aegypti","name_only","protein_name_uniprot",0,384,22,168,9,5.4
+"aal_all_immune","Aedes albopictus","tier_1","protein_name_uniprot; cc_function; go_p; go_f",0,156,0,72,0,0
+"aal_all_immune","Aedes albopictus","tier_2","protein_name_uniprot; cc_function; go_p; go_f; uniprot_keywords; cc_similarity",0,156,0,72,0,0
+"aal_all_immune","Aedes albopictus","tier_3","protein_name_uniprot; cc_function; go_p; go_f; uniprot_keywords; cc_similarity; interpro_uniprot; annotation_from_uniparc",0,156,0,72,0,0
+"aal_all_immune","Aedes albopictus","name_only","protein_name_uniprot",0,156,0,72,0,0
+"aae_per_mirna_immune",NA,"tier_1","protein_name_uniprot; cc_function; go_p; go_f",0,0,0,0,0,NA
+"aae_per_mirna_immune",NA,"tier_2","protein_name_uniprot; cc_function; go_p; go_f; uniprot_keywords; cc_similarity",0,0,0,0,0,NA
+"aae_per_mirna_immune",NA,"tier_3","protein_name_uniprot; cc_function; go_p; go_f; uniprot_keywords; cc_similarity; interpro_uniprot; annotation_from_uniparc",0,0,0,0,0,NA
+"aae_per_mirna_immune",NA,"name_only","protein_name_uniprot",0,0,0,0,0,NA
+"aal_per_mirna_immune","Aedes albopictus","tier_1","protein_name_uniprot; cc_function; go_p; go_f",0,12,0,12,0,0
+"aal_per_mirna_immune","Aedes albopictus","tier_2","protein_name_uniprot; cc_function; go_p; go_f; uniprot_keywords; cc_similarity",0,12,0,12,0,0
+"aal_per_mirna_immune","Aedes albopictus","tier_3","protein_name_uniprot; cc_function; go_p; go_f; uniprot_keywords; cc_similarity; interpro_uniprot; annotation_from_uniparc",0,12,0,12,0,0
+"aal_per_mirna_immune","Aedes albopictus","name_only","protein_name_uniprot",0,12,0,12,0,0
