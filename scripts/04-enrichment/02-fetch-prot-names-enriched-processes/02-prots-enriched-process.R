@@ -1,62 +1,102 @@
-# ~~~~~ PROTEINS OF ENRICHED PROCESES ~~~~~~
-# This script splits the genes and pathway_genes into a list of protein ids for each enriched process.
-# Then each list is saved into a dataframe with the process name and the list of protein ids.
-# Then, the list of protein ids is matched to their names and/or descriptions with imported dataframes of mapped protein ids from stringdb.
+# ~~~~~ PROTEINS OF ENRICHED PROCESSES ~~~~~~
+# This script takes the fused STRING enrichment tables from 01-fuse-enrichment-results.R
+# and expands them to one row per protein of each enriched term.
+# The protein ids are then matched to their names and descriptions with the STRING
+# protein annotation files of the G1 runs (all targets of each species).
+# Finally, the immune terms (is_immune_non_domain == "yes") are saved separately.
+#
+# Run from the project root. The fused tables already carry species, group, miRNA
+# regulation and the immune flags, so nothing is added here except the protein columns.
 
-# ==== Load libraries ====
+# ==== LOAD LIBRARIES ====
 library(dplyr)
+library(readr)
 library(tidyr)
 library(stringr)
-library("tidylog", warn.conflicts = FALSE)
+
+# ==== PATHS ====
+fused_dir <- "results/03-enrichment/03-fused-enrichments-by-species"
+annotation_dir <- "databases/03-enrichment/string-annotations"
+output_dir <- "results/03-enrichment/04-enrich-full-anotation"
+dir.create(output_dir, showWarnings = FALSE, recursive = TRUE)
 
 # ==== IMPORT DATA ====
-## Import enriched processes data
+## Fused enrichment tables (all columns are read as text first, then numbers are converted;
+## otherwise columns that start with NA, like common_both_species, are guessed as logical)
+read_fused <- function(path) {
+  read_csv(path, col_types = cols(.default = col_character())) |>
+    mutate(across(
+      c(
+        observed_gene_count,
+        background_gene_count,
+        strength,
+        signal,
+        false_discovery_rate,
+        taxon_id,
+        merge_similarity
+      ),
+      as.numeric
+    ))
+}
+
 # Per miRNA
-important_per_mirna_stringdb <- read.csv(
-  "results/02-enrichment/03-fused-enrichments-by-species/per-mirna-stringdb.csv"
-)
+per_mirna_stringdb <- read_fused(file.path(fused_dir, "per-mirna-stringdb.csv"))
 
 # All
-# important_all_stringdb <- read.csv("results/02-enrichment/03-enrichments-important-process/important-all-stringdb.csv")
-important_all_stringdb <- read.csv(
-  "results/02-enrichment/03-fused-enrichments-by-species/all-stringdb.csv"
+all_stringdb <- read_fused(file.path(fused_dir, "all-stringdb.csv"))
+
+## STRING protein annotations: G1 (all targets) of each species.
+## The header of these exports has "annotation" and "domain_summary_url" in the wrong order,
+## so columns are named by position and checked below.
+read_string_annotation <- function(path, species) {
+  read_tsv(
+    path,
+    skip = 1,
+    col_names = c(
+      "node",
+      "matching_proteins_id_network",
+      "annotation",
+      "domain_summary_url",
+      "other_names_and_aliases"
+    ),
+    col_types = cols(.default = col_character()),
+    quote = ""
+  ) |>
+    mutate(species = species) |>
+    select(species, matching_proteins_id_network, annotation)
+}
+
+mapped_protein_ids_stringdb <- bind_rows(
+  read_string_annotation(
+    file.path(annotation_dir, "g1_aae-all_string-prot_ann.tsv"),
+    "Aedes aegypti"
+  ),
+  read_string_annotation(
+    file.path(annotation_dir, "g1_aal-all_string-prot_ann.tsv"),
+    "Aedes albopictus"
+  )
 )
 
-# Aae down-regulated
-# Per miRNA
-aae_per_mirna_down <- read.csv(
-  "results/02-enrichment/02-exports-google-sheets/aae-per-mirna-down-stringdb-export.csv"
-)
-
-# All
-aae_all_down <- read.csv(
-  "results/02-enrichment/02-exports-google-sheets/aae-all-down-stringdb-export.csv"
-)
-
-## Import mapped protein ids from stringdb
-aae_mapped_protein_ids_stringdb <- read.csv(
-  "databases/03-enrichment/aae-mapped_stringdb.csv",
-  sep = "\t"
-) # file separated by tabs despite using csv
-aal_mapped_protein_ids_stringdb <- read.csv(
-  "databases/03-enrichment/aal-mapped_stringdb.csv",
-  sep = "\t"
-) # file separated by tabs despite using csv
-aae_down_mapped_protein_ids_stringdb <- read.csv(
-  "databases/03-enrichment/aae-down-mapped_stringdb.tsv",
-  sep = "\t"
+stopifnot(
+  # annotation holds the description, not the SMART link
+  !any(str_detect(mapped_protein_ids_stringdb$annotation, "^https?://"), na.rm = TRUE),
+  # one annotation per protein and species
+  !anyDuplicated(mapped_protein_ids_stringdb[, c(
+    "species",
+    "matching_proteins_id_network"
+  )])
 )
 
 # ==== FUNCTION TO EXTRACT PROTEIN IDS FROM ENRICHED PROCESSES ====
-# This function takes a dataframe of enriched processes and extracts the protein ids from the 'genes' and 'pathway_genes' columns.
-
+# Each enriched term lists its proteins as comma-separated ids and labels.
+# This function turns them into one row per protein.
+# Placeholder rows ("no export") have no proteins and are kept as a single row.
 expand_genes_to_rows_stringdb <- function(df) {
-  # split both protein ID and label columns
-  df %>%
-    mutate(across(
-      c(matching_proteins_id_network, matching_proteins_labels_network),
-      as.character
-    )) %>%
+  n_ids <- str_count(df$matching_proteins_id_network, ",")
+  n_labels <- str_count(df$matching_proteins_labels_network, ",")
+  stopifnot(identical(n_ids, n_labels)) # ids and labels must line up one to one
+
+  df |>
     separate_rows(
       matching_proteins_id_network,
       matching_proteins_labels_network,
@@ -64,172 +104,78 @@ expand_genes_to_rows_stringdb <- function(df) {
     )
 }
 
-## Apply function to all dataframes
-# Per miRNA
-expanded_per_mirna_stringdb <- expand_genes_to_rows_stringdb(
-  important_per_mirna_stringdb
-)
-
-# All
-expanded_all_stringdb <- expand_genes_to_rows_stringdb(important_all_stringdb)
-
-# Aae down-regulated common
-# Per miRNA
-expanded_aae_per_mirna_down_stringdb <- expand_genes_to_rows_stringdb(
-  aae_per_mirna_down
-)
-
-# All
-expanded_aae_all_down_stringdb <- expand_genes_to_rows_stringdb(aae_all_down)
-
-# ==== FIX AND FUSE MAPPED PROTEIN IDS ====
-## Add a species column to each mapped protein ids dataframe
-# For stringdb
-aae_mapped_protein_ids_stringdb <- aae_mapped_protein_ids_stringdb |>
-  mutate(species = "Aedes aegypti")
-aal_mapped_protein_ids_stringdb <- aal_mapped_protein_ids_stringdb |>
-  mutate(species = "Aedes albopictus")
-aae_down_mapped_protein_ids_stringdb <- aae_down_mapped_protein_ids_stringdb |>
-  mutate(species = "Aedes aegypti")
-
-## Combine the mapped protein ids dataframes into one
-## For stringdb
-mapped_protein_ids_stringdb <- bind_rows(
-  aae_mapped_protein_ids_stringdb,
-  aal_mapped_protein_ids_stringdb
-)
+expanded_per_mirna_stringdb <- expand_genes_to_rows_stringdb(per_mirna_stringdb)
+expanded_all_stringdb <- expand_genes_to_rows_stringdb(all_stringdb)
 
 # ==== FUNCTION TO MATCH PROTEIN IDS TO NAMES ====
-# This function takes a dataframe of protein ids and matches them to their names using the imported mapped protein ids from stringdb.
-# StringDB
-map_stringdb_annotations <- function(
-    df,
-    mapping_df = mapped_protein_ids_stringdb) {
-  df %>%
+# Adds the STRING annotation of each protein, matched by species and STRING id.
+map_stringdb_annotations <- function(df, mapping_df = mapped_protein_ids_stringdb) {
+  n_before <- nrow(df)
+
+  out <- df |>
     left_join(
-      mapping_df %>%
-        dplyr::select(
-          matching_proteins_id_network = stringId,
-          annotation = annotation,
-          species
-        ),
-      by = c("matching_proteins_id_network", "species"),
-      relationship = "many-to-many" # expects multiple matches
-    ) %>%
-    # Replace empty strings with NA (for consistency)
-    mutate(across(where(is.character), ~ na_if(.x, ""))) %>%
-    # Reorder columns so Description is right after gene_id
-    relocate(annotation, .after = matching_proteins_labels_network) %>%
-    # Remove duplicates based on all columns EXCEPT matching_proteins_id_network
-    distinct(across(-matching_proteins_id_network), .keep_all = TRUE)
+      mapping_df,
+      by = c("species", "matching_proteins_id_network"),
+      relationship = "many-to-one"
+    ) |>
+    mutate(across(where(is.character), ~ na_if(.x, ""))) |>
+    relocate(annotation, .after = matching_proteins_labels_network)
+
+  # Every real protein must have an annotation and no row may be gained or lost
+  stopifnot(nrow(out) == n_before)
+  missing_annotation <- out |>
+    filter(export_status == "exported", is.na(annotation))
+  stopifnot(nrow(missing_annotation) == 0)
+
+  out
 }
 
-# ==== APPLY MAPPING FUNCTIONS ====
-## For stringdb
 full_expanded_per_mirna_stringdb <- map_stringdb_annotations(
-  expanded_per_mirna_stringdb,
-  mapped_protein_ids_stringdb
+  expanded_per_mirna_stringdb
 )
+full_expanded_all_stringdb <- map_stringdb_annotations(expanded_all_stringdb)
 
-full_expanded_all_stringdb <- map_stringdb_annotations(
-  expanded_all_stringdb,
-  mapped_protein_ids_stringdb
-)
-
-# aae down-regulated common
-# Per miRNA
-full_expanded_per_mirna_down_stringdb <- map_stringdb_annotations(
-  expanded_aae_per_mirna_down_stringdb,
-  aae_down_mapped_protein_ids_stringdb
-)
-
-# All
-full_expanded_all_down_stringdb <- map_stringdb_annotations(
-  expanded_aae_all_down_stringdb,
-  aae_down_mapped_protein_ids_stringdb
-)
-
-# ==== STRIP TAX ID FROM UNIPROT IDs =====
-# Write a function to remove 7159. and 7160. from matching proteins_id_network.
-
+# ==== STRIP TAX ID FROM UNIPROT IDs ====
+# Remove the leading 7159. or 7160. from matching_proteins_id_network.
 remove_tax_id <- function(df) {
-  df$matching_proteins_id_network <- str_remove_all(
-    df$matching_proteins_id_network,
-    "^[0-9]+\\."
-  )
-  return(df)
+  df |>
+    mutate(
+      matching_proteins_id_network = str_remove(
+        matching_proteins_id_network,
+        "^[0-9]+\\."
+      )
+    )
 }
 
-# Apply function
-# Per miRNA
 full_expanded_per_mirna_stringdb <- remove_tax_id(
   full_expanded_per_mirna_stringdb
 )
-
-# all
 full_expanded_all_stringdb <- remove_tax_id(full_expanded_all_stringdb)
 
-# Aae down-regulated
-# Per miRNA
-full_expanded_per_mirna_down_stringdb <- remove_tax_id(
-  full_expanded_per_mirna_down_stringdb
-)
-
-# All
-full_expanded_all_down_stringdb <- remove_tax_id(
-  full_expanded_all_down_stringdb
-)
-
-# ==== SAVE RESULTS ====
-# Save the full expanded dataframes with protein names and descriptions
-# Per-miRNA
-write.csv(
+# ==== SAVE FULL EXPANDED TABLES ====
+write_csv(
   full_expanded_per_mirna_stringdb,
-  "results/02-enrichment/04-enrich-full-anotation/full-expanded-per-mirna-stringdb.csv",
-  row.names = FALSE
+  file.path(output_dir, "full-expanded-per-mirna-stringdb.csv")
 )
-
-# All
-write.csv(
+write_csv(
   full_expanded_all_stringdb,
-  "results/02-enrichment/04-enrich-full-anotation/full-expanded-all-stringdb.csv",
-  row.names = FALSE
-)
-
-# Aae down-regulated
-# Per miRNA
-write.csv(
-  full_expanded_per_mirna_down_stringdb,
-  "results/02-enrichment/04-enrich-full-anotation/full-expanded-per-mirna-down-stringdb.csv",
-  row.names = FALSE
-)
-
-# All
-write.csv(
-  full_expanded_all_down_stringdb,
-  "results/02-enrichment/04-enrich-full-anotation/full-expanded-all-down-stringdb.csv",
-  row.names = FALSE
+  file.path(output_dir, "full-expanded-all-stringdb.csv")
 )
 
 # ==== FILTER IMMUNE PROCESSES ====
-# all
+# Immune terms that do not come from the domain databases (InterPro, UniProt Keywords, Pfam, SMART)
 immune_expanded_all_stringdb <- full_expanded_all_stringdb |>
-  dplyr::filter(category_of_interest == "immune")
+  filter(is_immune_non_domain == "yes")
 
-# per-mirna
 immune_expanded_per_mirna_stringdb <- full_expanded_per_mirna_stringdb |>
-  dplyr::filter(category_of_interest == "immune")
+  filter(is_immune_non_domain == "yes")
 
-# Aae down-regulated (ALL)
-immune_expanded_all_down_stringdb <- full_expanded_all_down_stringdb |>
-  dplyr::filter(category_of_interest == "immune")
-
-# ==== SAVE FINAL IMMUNE DATASET ====
-# all
-write.csv(immune_expanded_all_stringdb, "results/02-enrichment/04-enrich-full-anotation/immune-expanded-all-stringdb.csv", row.names = FALSE)
-
-# per-mirna
-write.csv(immune_expanded_per_mirna_stringdb, "results/02-enrichment/04-enrich-full-anotation/immune-expanded-per-mirna-stringdb.csv", row.names = FALSE)
-
-# Aae down-regulated (ALL)
-write.csv(immune_expanded_all_down_stringdb, "results/02-enrichment/04-enrich-full-anotation/immune-expanded-all-down-stringdb.csv", row.names = FALSE)
+# ==== SAVE FINAL IMMUNE TABLES ====
+write_csv(
+  immune_expanded_all_stringdb,
+  file.path(output_dir, "immune-expanded-all-stringdb.csv")
+)
+write_csv(
+  immune_expanded_per_mirna_stringdb,
+  file.path(output_dir, "immune-expanded-per-mirna-stringdb.csv")
+)
