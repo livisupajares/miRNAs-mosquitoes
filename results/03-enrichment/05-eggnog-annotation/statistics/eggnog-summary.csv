@@ -1,0 +1,8 @@
+"dataset","species","n_ids","matched_accession","matched_uniparc_id","matched_uniprot_id_current","n_annotated","n_row_all_na","n_no_eggnog_hit","n_not_annotated","pct_not_annotated"
+"aae_all","aae",1924,429,1492,1,1810,112,2,114,5.9
+"aal_all","aal",888,63,822,0,870,15,3,18,2
+"aae_per_mirna","aae",1191,221,970,0,1131,60,0,60,5
+"aal_per_mirna","aal",82,2,80,0,79,3,0,3,3.7
+"aae_all_immune","aae",168,28,140,0,164,4,0,4,2.4
+"aal_all_immune","aal",72,0,72,0,71,1,0,1,1.4
+"aal_per_mirna_immune","aal",12,0,12,0,11,1,0,1,8.3
