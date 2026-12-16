@@ -1,0 +1,8 @@
+"dataset","n_ids","n_ids_all_na","n_ids_one_annotation"
+"aae_all",1924,12,121
+"aal_all",888,0,16
+"aae_per_mirna",1191,6,63
+"aal_per_mirna",82,0,2
+"aae_all_immune",168,0,4
+"aal_all_immune",72,0,0
+"aal_per_mirna_immune",12,0,0
