@@ -4,7 +4,7 @@
 # The eggNOG results are per species, not per group, so each dataset gets the table of its species.
 # How ids are matched (accession, UniParc id, current accession) is explained in 04-eggnog-statistics.R.
 #
-# Output: results/03-enrichment/07-tidying-results/01-uniprot-eggnog/<dataset>-merged.csv, with the new columns
+# Output: results/03-enrichment/06-tidying-results/01-uniprot-eggnog/<dataset>-merged.csv, with the new columns
 # `description_eggnog`, `preferred_name_eggnog`, `pfams_eggnog`, `eggnog_match` and `eggnog_status` after
 # `annotation_from_uniparc`. `matching_proteins_id_network` is renamed to `uniprot_id`
 # and `cc_function`, `go_p` and `go_f` to `cc_function_uniprot`, `go_p_uniprot` and `go_f_uniprot`.
@@ -18,7 +18,7 @@ library(tidylog, warn.conflicts = FALSE)
 # tables), join_eggnog() and the statistics files
 source("scripts/04-enrichment/03-egg-nog-annotations/04-eggnog-statistics.R")
 
-merged_dir <- "results/03-enrichment/07-tidying-results/01-uniprot-eggnog"
+merged_dir <- "results/03-enrichment/06-tidying-results/01-uniprot-eggnog"
 dir.create(merged_dir, recursive = TRUE, showWarnings = FALSE)
 
 # ===== MERGE =====

@@ -20,8 +20,8 @@ library(tidylog, warn.conflicts = FALSE)
 
 # ===== LOAD FILES =====
 # Load the tables merged by `05-merge-eggnog-uniprot-ann.R`
-input_dir <- "results/03-enrichment/07-tidying-results/01-uniprot-eggnog"
-output_dir <- "results/03-enrichment/07-tidying-results/02-final-enrichment/01-final-expanded-ann"
+input_dir <- "results/03-enrichment/06-tidying-results/01-uniprot-eggnog"
+output_dir <- "results/03-enrichment/06-tidying-results/02-final-enrichment/01-final-expanded-ann"
 stats_dir <- file.path(output_dir, "statistics")
 
 # `aae_per_mirna_immune` has no rows, so it has no file
