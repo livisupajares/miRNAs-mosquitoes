@@ -7,13 +7,19 @@ library(stringr)
 library(tidylog, warn.conflicts = FALSE)
 
 # ==== Import data =====
-# Import data from the interpro annotation and fused both species
+# Import the merged annotation tables (eggNOG + UniProt) of both species
 
 # ALL
-all <- read.csv("results/02-enrichment/07-tidying-results/03-final-enrichment/final_expanded_ann_all.csv", na.strings = c("", NA))
+all <- read.csv("results/03-enrichment/07-tidying-results/02-final-enrichment/01-final-expanded-ann/final_expanded_ann_all.csv", na.strings = c("", NA))
 
 # PER - MIRNA
-per_mirna <- read.csv("results/02-enrichment/07-tidying-results/03-final-enrichment/final_expanded_ann_per_mirna.csv", na.strings = c("", NA))
+per_mirna <- read.csv("results/03-enrichment/07-tidying-results/02-final-enrichment/01-final-expanded-ann/final_expanded_ann_per_mirna.csv", na.strings = c("", NA))
+
+# ALL - IMMUNE
+all_immune <- read.csv("results/03-enrichment/07-tidying-results/02-final-enrichment/01-final-expanded-ann/final_expanded_ann_all_immune.csv", na.strings = c("", NA))
+
+# PER - MIRNA - IMMUNE
+per_mirna_immune <- read.csv("results/03-enrichment/07-tidying-results/02-final-enrichment/01-final-expanded-ann/final_expanded_ann_per_mirna_immune.csv", na.strings = c("", NA))
 
 # ==== Add protein names ====
 # Define a helper function to check if a string looks like a VectorBase/UniProt ID
@@ -53,16 +59,53 @@ per_mirna_new <- per_mirna %>%
     .after = "uniprot_id"
   )
 
+# For 'all' (immune)
+all_immune_new <- all_immune %>%
+  mutate(
+    protein_name = case_when(
+      !is_vectorbase_id(matching_proteins_labels_network) ~ matching_proteins_labels_network,
+      !is.na(preferred_name_eggnog) & preferred_name_eggnog != "" ~ preferred_name_eggnog,
+      TRUE ~ uniprot_id
+    ),
+    .after = "uniprot_id"
+  )
+
+# For 'per_mirna' (immune)
+per_mirna_immune_new <- per_mirna_immune %>%
+  mutate(
+    protein_name = case_when(
+      !is_vectorbase_id(matching_proteins_labels_network) ~ matching_proteins_labels_network,
+      !is.na(preferred_name_eggnog) & preferred_name_eggnog != "" ~ preferred_name_eggnog,
+      TRUE ~ uniprot_id
+    ),
+    .after = "uniprot_id"
+  )
+
 # ==== Export data with protein names added =====
+dir.create("results/03-enrichment/07-tidying-results/02-final-enrichment/02-prot-final-exp-ann", recursive = TRUE, showWarnings = FALSE)
 write.csv(
   all_new,
-  "results/02-enrichment/07-tidying-results/03-final-enrichment/prot_final_exp_ann_all.csv",
+  "results/03-enrichment/07-tidying-results/02-final-enrichment/02-prot-final-exp-ann/prot_final_exp_ann_all.csv",
   row.names = FALSE
 )
 
 # For 'per_mirna'
 write.csv(
   per_mirna_new,
-  "results/02-enrichment/07-tidying-results/03-final-enrichment/prot_final_exp_ann_per_mirna.csv",
+  "results/03-enrichment/07-tidying-results/02-final-enrichment/02-prot-final-exp-ann/prot_final_exp_ann_per_mirna.csv",
+  row.names = FALSE
+)
+
+# For 'all' (immune)
+write.csv(
+  all_immune_new,
+  "results/03-enrichment/07-tidying-results/02-final-enrichment/02-prot-final-exp-ann/prot_final_exp_ann_all_immune.csv",
+  row.names = FALSE
+)
+
+# For 'per_mirna' (immune)
+write.csv(
+  per_mirna_immune_new,
+  "results/03-enrichment/07-tidying-results/02-final-enrichment/02-prot-final-exp-ann/prot_final_exp_ann_per_mirna_immune.csv",
   row.names = FALSE
 )
