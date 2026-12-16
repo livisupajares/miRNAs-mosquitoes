@@ -1,87 +1,61 @@
 # ~~~~~ MERGE EGGNOG AND UNIPROT ANNOTATIONS ~~~~~
-# This script will merge uniprot annotation table with eggnog annotation table by `uniprot_id`.
-# Only selected rows will be picked for the merge.
+# This script joins the eggNOG annotation (`Description`, `Preferred_name`, `PFAMs`) to every dataset that
+# 02-separate-df-by-species.R makes (full and immune subsets, "all" and per-miRNA, one df per species).
+# The eggNOG results are per species, not per group, so each dataset gets the table of its species.
+# How ids are matched (accession, UniParc id, current accession) is explained in 04-eggnog-statistics.R.
+#
+# Output: results/03-enrichment/07-tidying-results/01-uniprot-eggnog/<dataset>-merged.csv, with the new columns
+# `description_eggnog`, `preferred_name_eggnog`, `pfams_eggnog`, `eggnog_match` and `eggnog_status` after
+# `annotation_from_uniparc`. `matching_proteins_id_network` is renamed to `uniprot_id`
+# and `cc_function`, `go_p` and `go_f` to `cc_function_uniprot`, `go_p_uniprot` and `go_f_uniprot`.
+
 # ===== LIBRARIES =====
 library(dplyr)
 library(tidylog, warn.conflicts = FALSE)
 
-# ===== LOAD FILES =====
-# Load eggnog annotation files
+# ===== LOAD DATA =====
+# Gives annotated_by_species (the datasets, uniprot annotation included), eggnog_by_species (the stacked eggNOG
+# tables), join_eggnog() and the statistics files
 source("scripts/04-enrichment/03-egg-nog-annotations/04-eggnog-statistics.R")
 
-# Remove unused data
-rm(aae_all_down_eggnog)
-rm(aae_all_eggnog)
-rm(aae_per_mirna_down_eggnog)
-rm(aae_per_mirna_eggnog)
-rm(aal_all_eggnog)
-rm(aal_per_mirna_eggnog)
+merged_dir <- "results/03-enrichment/07-tidying-results/01-uniprot-eggnog"
+dir.create(merged_dir, recursive = TRUE, showWarnings = FALSE)
 
-# Load uniprot annotation files
-aae_all_uniprot <- read.csv("results/02-enrichment/05-eggnog-annotation/aae_all_annotated.csv")
-aae_all_down_uniprot <- read.csv("results/02-enrichment/05-eggnog-annotation/aae_all_down_annotated.csv")
-aae_per_mirna_uniprot <- read.csv("results/02-enrichment/05-eggnog-annotation/aae_per_mirna_annotated.csv")
-aae_per_mirna_down_uniprot <- read.csv("results/02-enrichment/05-eggnog-annotation/aae_per_mirna_down_annotated.csv")
-aal_all_uniprot <- read.csv("results/02-enrichment/05-eggnog-annotation/aal_all_annotated.csv")
-aal_per_mirna_uniprot <- read.csv("results/02-enrichment/05-eggnog-annotation/aal_per_mirna_annotated.csv")
+# ===== MERGE =====
+merged_by_dataset <- list()
 
-# ===== TIDY DATA =====
-# Filter eggnog dfs to keep only relevant columns for merging
-eggnog_clean <- lapply(eggnog, function(df) {
-  eggnog_clean <- df %>%
-    dplyr::select(uniprot_id, Description, Preferred_name, PFAMs) %>%
-    return(df)
-})
+for (dataset_name in names(annotated_by_species)) {
+  species_code <- sub("_.*$", "", dataset_name)
+  df <- annotated_by_species[[dataset_name]]
 
-# Save cleaned eggnog dfs to variables
-eggnog_aae_all_down <- eggnog_clean$aae_all_down
-eggnog_aae_all <- eggnog_clean$aae_all
-eggnog_aae_per_mirna <- eggnog_clean$aae_per_mirna
-eggnog_aae_per_mirna_down <- eggnog_clean$aae_per_mirna_down
-eggnog_aal_all <- eggnog_clean$aal_all
-eggnog_aal_per_mirna <- eggnog_clean$aal_per_mirna
+  if (nrow(df) == 0) {
+    cat("No rows for ", dataset_name, ": file not written\n", sep = "")
+    next
+  }
 
-# Merge databases
-aae_all_merged <- merge(aae_all_uniprot, eggnog_aae_all, by.x = "matching_proteins_id_network", by.y = "uniprot_id", all.x = TRUE)
-aae_all_down_merged <- merge(aae_all_down_uniprot, eggnog_aae_all_down, by.x = "matching_proteins_id_network", by.y = "uniprot_id", all.x = TRUE)
-aae_per_mirna_merged <- merge(aae_per_mirna_uniprot, eggnog_aae_per_mirna, by.x = "matching_proteins_id_network", by.y = "uniprot_id", all.x = TRUE)
-aae_per_mirna_down_merged <- merge(aae_per_mirna_down_uniprot, eggnog_aae_per_mirna_down, by.x = "matching_proteins_id_network", by.y = "uniprot_id", all.x = TRUE)
-aal_all_merged <- merge(aal_all_uniprot, eggnog_aal_all, by.x = "matching_proteins_id_network", by.y = "uniprot_id", all.x = TRUE)
-aal_per_mirna_merged <- merge(aal_per_mirna_uniprot, eggnog_aal_per_mirna, by.x = "matching_proteins_id_network", by.y = "uniprot_id", all.x = TRUE)
-
-# Save merged databases into a list
-annotation <- list(
-  "aae_all_merged" = aae_all_merged,
-  "aae_all_down_merged" = aae_all_down_merged,
-  "aae_per_mirna_merged" = aae_per_mirna_merged,
-  "aae_per_mirna_down_merged" = aae_per_mirna_down_merged,
-  "aal_all_merged" = aal_all_merged,
-  "aal_per_mirna_merged" = aal_per_mirna_merged
-)
-# Clean new df list
-annotation_sorted <- lapply(annotation, function(df) {
-  annotation_sorted <- df %>%
+  merged_by_dataset[[dataset_name]] <- df %>%
+    join_eggnog(eggnog_by_species[[species_code]]) %>%
     # Sort by term_description
     arrange(term_description) %>%
-    # Rename column to uniprot_id
+    # The id of the protein in the STRING network (the accession, also for deleted ones) is called `uniprot_id`
     rename(uniprot_id = matching_proteins_id_network) %>%
-    # Rename uniprot and eggnog annotation columns
-    rename(annotation_stringdb = annotation) %>%
-    rename(protein_name_uniprot = protein_name) %>%
-    rename(cc_function_uniprot = cc_function) %>%
-    rename(go_p_uniprot = go_p) %>%
-    rename(go_f_uniprot = go_f) %>%
-    rename(description_eggnog = Description) %>%
-    rename(preferred_name_eggnog = Preferred_name) %>%
-    rename(pfams_eggnog = PFAMs) %>%
-    # Relocate eggnog annotation columns after `go_f_uniprot`
-    relocate(c(description_eggnog, preferred_name_eggnog, pfams_eggnog), .after = go_f_uniprot)
-})
+    # Uniprot annotation columns (`protein_name_uniprot` already has the suffix)
+    rename(
+      cc_function_uniprot = cc_function,
+      go_p_uniprot = go_p,
+      go_f_uniprot = go_f
+    ) %>%
+    # Eggnog annotation columns after the uniprot annotation
+    relocate(
+      c(description_eggnog, preferred_name_eggnog, pfams_eggnog, eggnog_match, eggnog_status),
+      .after = annotation_from_uniparc
+    )
+}
 
-# ==== SAVE DFS ====
-write.csv(annotation_sorted$aae_all_merged, "results/02-enrichment/07-tidying-results/01-uniprot-eggnog/aae-all-merged.csv", row.names = FALSE)
-write.csv(annotation_sorted$aae_all_down_merged, "results/02-enrichment/07-tidying-results/01-uniprot-eggnog/aae-all-down-merged.csv", row.names = FALSE)
-write.csv(annotation_sorted$aae_per_mirna_merged, "results/02-enrichment/07-tidying-results/01-uniprot-eggnog/aae-per-mirna-merged.csv", row.names = FALSE)
-write.csv(annotation_sorted$aae_per_mirna_down_merged, "results/02-enrichment/07-tidying-results/01-uniprot-eggnog/aae-per-mirna-down-merged.csv", row.names = FALSE)
-write.csv(annotation_sorted$aal_all_merged, "results/02-enrichment/07-tidying-results/01-uniprot-eggnog/aal-all-merged.csv", row.names = FALSE)
-write.csv(annotation_sorted$aal_per_mirna_merged, "results/02-enrichment/07-tidying-results/01-uniprot-eggnog/aal-per-mirna-merged.csv", row.names = FALSE)
+# ===== SAVE DFS =====
+for (dataset_name in names(merged_by_dataset)) {
+  write.csv(merged_by_dataset[[dataset_name]],
+    file = file.path(merged_dir, paste0(gsub("_", "-", dataset_name), "-merged.csv")),
+    row.names = FALSE
+  )
+}
