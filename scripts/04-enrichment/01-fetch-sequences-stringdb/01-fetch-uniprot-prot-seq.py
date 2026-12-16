@@ -1,11 +1,10 @@
 # ~~~~~ FETCH UNIPROT PROTEIN SEQUENCES ~~~~~ #
-# TODO: Turn the script into a module
-# TODO: Add Parallel Processing to make it run faster
 # "miRNA" (miRNA targets) can also be replaced for any .txt file inside a
 # directory that contains uniprotkb and/or uniparc ids.
 # Check the created logs and the terminal output to see if some accession failed.
 
 # Import dependencies
+import csv
 import logging
 import os  # for manipulation of files
 import platform
@@ -18,6 +17,7 @@ from tqdm import tqdm  # progress bars
 
 # Configuration
 root_dir = None
+
 
 def choose_base_dir():
     global root_dir
@@ -37,15 +37,11 @@ def choose_base_dir():
             / "miRNAs-mosquitoes"
         )
     elif os_name == "Linux":
-        root_dir = (
-            Path.home() 
-            / "livisu" 
-            / "git" 
-            / "miRNAs-mosquitoes" 
-        )
+        root_dir = Path.home() / "livisu" / "git" / "miRNAs-mosquitoes"
     else:
         print(f"Unsupported OS: {os_name}")
         sys.exit(1)
+
 
 # Let the program detect whether we are in my personal laptop or work computer
 choose_base_dir()
@@ -90,9 +86,21 @@ GROUPS = {
 }
 
 # JOBS: name -> (input directory, output directory)
-JOBS = {
-    name: (input_base / rel, output_base / rel) for name, rel in GROUPS.items()
-}
+JOBS = {name: (input_base / rel, output_base / rel) for name, rel in GROUPS.items()}
+
+# Enriched ids that are missing from the eggNOG input. eggNOG-mapper was run
+# ahead of time on ALL the targets of each species, so only the enriched ids
+# that were not part of that run need their sequences. The ids are written by
+# scripts/04-enrichment/03-egg-nog-annotations/03-uniprot-ids-txt.R
+# (aae_missing_eggnog.txt, aal_missing_eggnog.txt). One FASTA file per .txt
+# file is written, with the same name (missing_eggnog_ids.csv is ignored).
+# This group is NOT run when no group is named: ask for it explicitly with
+# `python 01-fetch-uniprot-prot-seq.py eggnog-missing`
+EGGNOG_MISSING = "eggnog-missing"
+JOBS[EGGNOG_MISSING] = (
+    root_dir / "results" / "03-enrichment" / "05-eggnog-annotation" / "uniprot_ids_txt",
+    root_dir / "sequences" / "04-enrichment" / "01-eggnog-input-missing",
+)
 
 # For unmapped KEGG IDs from taxonomic comparison, uncomment:
 # JOBS["unmapped-kegg"] = (
@@ -101,9 +109,14 @@ JOBS = {
 # )
 
 # Usage:
-#   python 01-fetch-uniprot-prot-seq.py                    all the groups
+#   python 01-fetch-uniprot-prot-seq.py                    all the groups (not eggnog-missing)
+#   python 01-fetch-uniprot-prot-seq.py eggnog-missing     the *_missing_eggnog.txt ids
 #   python 01-fetch-uniprot-prot-seq.py up down            only those groups
 #   python 01-fetch-uniprot-prot-seq.py --dry-run          only list the files and ids
+#   python 01-fetch-uniprot-prot-seq.py eggnog-missing --retry
+#                                                          only the ids that are not in the FASTA
+#                                                          files yet (the ones that failed); the
+#                                                          new sequences are appended
 # Group names: see GROUPS above. A group whose folder does not exist or has no
 # .txt files (a species with no common miRNA of a regulation) is skipped when all
 # the groups are run, and is an error when it is named on the command line.
@@ -112,11 +125,12 @@ JOBS = {
 # 04-split-common-fasta-by-regulation.py, with no new download
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 dry_run = "--dry-run" in sys.argv[1:]
+retry = "--retry" in sys.argv[1:]
 unknown = [a for a in args if a not in JOBS]
 if unknown:
     print(f"Unknown group(s): {', '.join(unknown)}. Choose from: {', '.join(JOBS)}")
     sys.exit(1)
-selected_jobs = args if args else list(JOBS)
+selected_jobs = args if args else [j for j in JOBS if j != EGGNOG_MISSING]
 
 # Base URL for UniProt REST API
 base_url = "https://rest.uniprot.org/{database}/{acc}.fasta"
@@ -153,6 +167,34 @@ def get_database(acc):
         return "uniparc"
     else:
         return "uniprotkb"
+
+
+# UniParc ids known from a table. The folder of the eggnog-missing group has
+# missing_eggnog_ids.csv (written by 03-uniprot-ids-txt.R) with the UniParc id of
+# every deleted accession. Using it avoids the UniProt ID mapping, which is slow,
+# can time out and, when an accession has several UniParc entries (one per
+# version), returns the first one, which can be an older version of the protein
+def load_uniparc_hints(input_dir):
+    hints = {}
+    csv_file = Path(input_dir) / "missing_eggnog_ids.csv"
+    if csv_file.is_file():
+        with open(csv_file, newline="") as f:
+            for row in csv.DictReader(f):
+                if row.get("uniparc_id") not in (None, "", "NA"):
+                    hints[row["id"]] = row["uniparc_id"]
+    return hints
+
+
+# Accessions (">tr|ACC|NAME") and UniParc ids (">UPI... status=active") already in a FASTA file
+def read_fasta_ids(fasta_file):
+    found = set()
+    if os.path.isfile(fasta_file):
+        with open(fasta_file) as f:
+            for line in f:
+                if line.startswith(">"):
+                    first = line[1:].split()[0]
+                    found.add(first.split("|")[1] if "|" in first else first)
+    return found
 
 
 # Load miRNA names and accessions from input files with deduplication
@@ -263,11 +305,26 @@ def map_to_uniparc(uniprot_id, logger, timeout=15, max_polls=30, poll_delay=2):
 
 
 # Function to fetch and save a UniProt sequence
-def fetch_and_save_sequence(acc, logger):
+def fetch_and_save_sequence(acc, logger, uniparc_id=None):
     database = get_database(acc)
     url = base_url.format(database=database, acc=acc)
     headers = {"User-Agent": "miRNA-fetcher/1.0 (Python Script)"}
     reason = "Unknown error"
+
+    # UniParc id known from the table: fetch that entry directly
+    if uniparc_id:
+        uniparc_url = base_url.format(database="uniparc", acc=uniparc_id)
+        for attempt in range(3):
+            try:
+                response = requests.get(uniparc_url, headers=headers, timeout=10)
+                fasta_content = response.text.strip()
+                if response.status_code == 200 and fasta_content.startswith(">") and "\n" in fasta_content:
+                    return fasta_content, "Success (UniParc id from table)"
+                logger.info(f"Attempt {attempt+1}/3: HTTP {response.status_code} for {acc} ({uniparc_id})")
+            except Exception as e:
+                logger.error(f"Attempt {attempt+1}/3: {type(e).__name__} for {acc} ({uniparc_id})")
+            time.sleep(2)
+        logger.info(f"UniParc id {uniparc_id} of {acc} failed, trying the usual route")
 
     for attempt in range(3):
         try:
@@ -322,10 +379,10 @@ def fetch_and_save_sequence(acc, logger):
 fetch_cache = {}
 
 
-def fetch_cached(acc, logger):
+def fetch_cached(acc, logger, uniparc_id=None):
     if acc in fetch_cache:
         return fetch_cache[acc], True
-    fetch_cache[acc] = fetch_and_save_sequence(acc, logger)
+    fetch_cache[acc] = fetch_and_save_sequence(acc, logger, uniparc_id)
     return fetch_cache[acc], False
 
 
@@ -336,10 +393,23 @@ def run_job(job_name, input_dir, output_dir, failed_summary):
     os.makedirs(log_directory, exist_ok=True)
 
     miRNA_to_accessions = load_miRNA_accessions(input_dir)
+    uniparc_hints = load_uniparc_hints(input_dir)
     print(f"\n##### Group {job_name}: {len(miRNA_to_accessions)} file(s) #####")
 
     # Process each miRNA group
     for mirna, accessions in miRNA_to_accessions.items():
+        fasta_filename = os.path.join(output_dir, f"{mirna}.fasta")
+
+        # --retry: only the ids that are not in the FASTA file yet
+        if retry:
+            already = read_fasta_ids(fasta_filename)
+            accessions = [
+                a for a in accessions
+                if a not in already and uniparc_hints.get(a) not in already
+            ]
+            if not accessions:
+                print(f"\n{mirna}: every id is already in {fasta_filename}")
+                continue
         print(f"\nProcessing {mirna} ({len(accessions)} accessions)")
 
         log_file = os.path.join(log_directory, f"log_{mirna}.log")
@@ -350,7 +420,9 @@ def run_job(job_name, input_dir, output_dir, failed_summary):
         failed_for_mirna = []  # Track accessions that completely failed
 
         for acc in tqdm(accessions, desc=f"Fetching {mirna}", total=len(accessions)):
-            (fasta_content, failure_reason), was_cached = fetch_cached(acc, logger)
+            (fasta_content, failure_reason), was_cached = fetch_cached(
+                acc, logger, uniparc_hints.get(acc)
+            )
             if fasta_content:
                 fasta_sequences.append(fasta_content)
             else:
@@ -361,8 +433,11 @@ def run_job(job_name, input_dir, output_dir, failed_summary):
 
         # Save all sequences for the current miRNA into one FASTA file
         if fasta_sequences:
-            fasta_filename = os.path.join(output_dir, f"{mirna}.fasta")
-            with open(fasta_filename, "w") as f:
+            # --retry adds the new sequences to the existing file
+            mode = "a" if retry and os.path.isfile(fasta_filename) else "w"
+            with open(fasta_filename, mode) as f:
+                if mode == "a":
+                    f.write("\n")
                 f.write(
                     "\n".join(fasta_sequences)
                 )  # Combine all sequences into one file
@@ -374,8 +449,10 @@ def run_job(job_name, input_dir, output_dir, failed_summary):
 
         # Every id must be either in the FASTA file or in the failures
         if len(fasta_sequences) + len(failed_for_mirna) != len(accessions):
-            print(f"WARNING: {mirna} has {len(accessions)} ids but "
-                  f"{len(fasta_sequences)} sequences and {len(failed_for_mirna)} failures")
+            print(
+                f"WARNING: {mirna} has {len(accessions)} ids but "
+                f"{len(fasta_sequences)} sequences and {len(failed_for_mirna)} failures"
+            )
 
         # Save failures for THIS txt file before moving to next
         if failed_for_mirna:
@@ -390,7 +467,8 @@ if __name__ == "__main__":
         input_dir, output_dir = JOBS[job_name]
         txt_files = (
             sorted(p for p in os.listdir(input_dir) if p.endswith(".txt"))
-            if input_dir.is_dir() else []
+            if input_dir.is_dir()
+            else []
         )
         if not txt_files:
             if args:  # named on the command line: it must exist
@@ -404,8 +482,10 @@ if __name__ == "__main__":
                 len({l.strip() for l in open(input_dir / p) if l.strip()})
                 for p in txt_files
             )
-            print(f"{job_name}: {len(txt_files)} file(s), {n_ids} ids\n"
-                  f"    {input_dir}\n -> {output_dir}")
+            print(
+                f"{job_name}: {len(txt_files)} file(s), {n_ids} ids\n"
+                f"    {input_dir}\n -> {output_dir}"
+            )
     if skipped:
         print(f"Skipped (no folder or no .txt files): {', '.join(skipped)}")
     if not selected_jobs:
@@ -446,6 +526,8 @@ if __name__ == "__main__":
                 print(f"    ... and {len(unique_failed) - 10} more")
             print()
 
-        print("Full error details are logged in the logs/ folder of each output directory.")
+        print(
+            "Full error details are logged in the logs/ folder of each output directory."
+        )
     print("=" * 60)
     print("Script completed successfully.")
