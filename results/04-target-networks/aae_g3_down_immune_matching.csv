@@ -1,0 +1,148 @@
+protein_name,enriched_term
+RBFOX2,mRNA 3-UTR binding
+PTBP2,mRNA 3-UTR binding
+PUM2,mRNA 3-UTR binding
+Q16M54,mRNA 3-UTR binding
+CPEB2,mRNA 3-UTR binding
+Q16RU8,mRNA 3-UTR binding
+CSDE1,mRNA 3-UTR binding
+Q170V1,mRNA 3-UTR binding
+Q173T7,mRNA 3-UTR binding
+TIAL1,mRNA 3-UTR binding
+brat,mRNA 3-UTR binding
+LIN28A,mRNA 3-UTR binding
+Q17FE8,mRNA 3-UTR binding
+Q17FE9,mRNA 3-UTR binding
+ZFP36L2,mRNA 3-UTR binding
+DAZAP1,mRNA 3-UTR binding
+ULK2,Positive regulation of apoptotic process
+PTEN,Positive regulation of apoptotic process
+morgue,Positive regulation of apoptotic process
+MTCH2,Positive regulation of apoptotic process
+NF2,Positive regulation of apoptotic process
+DCUN1D3,Positive regulation of apoptotic process
+CBLB,Positive regulation of apoptotic process
+STK17B,Positive regulation of apoptotic process
+TNFAIP8,Positive regulation of apoptotic process
+MAPK10,Positive regulation of apoptotic process
+AKAP1,Positive regulation of apoptotic process
+WWC1,Positive regulation of apoptotic process
+BNIP3,Positive regulation of apoptotic process
+ATG13,Positive regulation of apoptotic process
+SEPT2,Positive regulation of apoptotic process
+SEPT7,Positive regulation of apoptotic process
+TFDP1,Positive regulation of apoptotic process
+MAP3K11,JNK cascade and Activated TAK1 mediates p38 MAPK activation
+NLK,JNK cascade and Activated TAK1 mediates p38 MAPK activation
+MAPK10,JNK cascade and Activated TAK1 mediates p38 MAPK activation
+Tak1,JNK cascade and Activated TAK1 mediates p38 MAPK activation
+MAP2K7,JNK cascade and Activated TAK1 mediates p38 MAPK activation
+Mkk4,JNK cascade and Activated TAK1 mediates p38 MAPK activation
+Q1DH30,JNK cascade and Activated TAK1 mediates p38 MAPK activation
+ULK2,Regulation of apoptotic process
+MYC,Regulation of apoptotic process
+PTEN,Regulation of apoptotic process
+morgue,Regulation of apoptotic process
+DAXX,Regulation of apoptotic process
+MTCH2,Regulation of apoptotic process
+NF2,Regulation of apoptotic process
+DCUN1D3,Regulation of apoptotic process
+TNK2,Regulation of apoptotic process
+CBLB,Regulation of apoptotic process
+STK17B,Regulation of apoptotic process
+TNFAIP8,Regulation of apoptotic process
+UBR3,Regulation of apoptotic process
+PA2G4,Regulation of apoptotic process
+slc25a4,Regulation of apoptotic process
+MAPK10,Regulation of apoptotic process
+SPHK1,Regulation of apoptotic process
+AKAP1,Regulation of apoptotic process
+Q171M1,Regulation of apoptotic process
+WWC1,Regulation of apoptotic process
+BNIP3,Regulation of apoptotic process
+ATG13,Regulation of apoptotic process
+SEPT2,Regulation of apoptotic process
+FBXO11,Regulation of apoptotic process
+BTG1,Regulation of apoptotic process
+ERBB2,Regulation of apoptotic process
+OPA1,Regulation of apoptotic process
+ETS1,Regulation of apoptotic process
+BTRC,Regulation of apoptotic process
+Q17H53,Regulation of apoptotic process
+SEPT7,Regulation of apoptotic process
+TFDP1,Regulation of apoptotic process
+Q17N97,Regulation of apoptotic process
+Q17NA0,Regulation of apoptotic process
+Q17NA3,Regulation of apoptotic process
+MAP3K11,MAPK cascade
+MAP2K1,MAPK cascade
+NLK,MAPK cascade
+MAP3K13,MAPK cascade
+MAP3K4,MAPK cascade
+MAPK10,MAPK cascade
+PTPN11,MAPK cascade
+Tak1,MAPK cascade
+MAP2K7,MAPK cascade
+Mkk4,MAPK cascade
+SOCS5,Regulation of receptor signaling pathway via STAT
+SARM1,Regulation of receptor signaling pathway via STAT
+CDK2,Regulation of receptor signaling pathway via STAT
+Q16N45,Regulation of receptor signaling pathway via STAT
+CCND3,Regulation of receptor signaling pathway via STAT
+Q16S45,Regulation of receptor signaling pathway via STAT
+CNOT4,Regulation of receptor signaling pathway via STAT
+Q17C93,Regulation of receptor signaling pathway via STAT
+LIN28A,Regulation of receptor signaling pathway via STAT
+PTPN2,Regulation of receptor signaling pathway via STAT
+SPRED2,Negative regulation of MAPK cascade
+STRN,Negative regulation of MAPK cascade
+CBLB,Negative regulation of MAPK cascade
+SPRY2,Negative regulation of MAPK cascade
+ARRB1,Negative regulation of MAPK cascade
+DUSP3,Negative regulation of MAPK cascade
+MEN1,Negative regulation of MAPK cascade
+RSU1,Negative regulation of MAPK cascade
+LIMS2,Negative regulation of MAPK cascade
+PTPN2,Negative regulation of MAPK cascade
+PPP6R2,Negative regulation of MAPK cascade
+DDX6,miRNA-mediated gene silencing by inhibition of translation
+TNRC6C,miRNA-mediated gene silencing by inhibition of translation
+J9I002,Regulation of Notch signaling pathway
+CBLB,Regulation of Notch signaling pathway
+ARRB1,Regulation of Notch signaling pathway
+USP10,Regulation of Notch signaling pathway
+Q16M89,Regulation of Notch signaling pathway
+TM2D2,Regulation of Notch signaling pathway
+LLGL1,Regulation of Notch signaling pathway
+XXYLT1,Regulation of Notch signaling pathway
+EPN2,Regulation of Notch signaling pathway
+NEDD4,Regulation of Notch signaling pathway
+Q17C93,Regulation of Notch signaling pathway
+igcm-1,Regulation of Notch signaling pathway
+NUMB,Regulation of Notch signaling pathway
+RASA2,MAPK signaling pathway - fly
+STRN,MAPK signaling pathway - fly
+SPRY2,MAPK signaling pathway - fly
+sem-5,MAPK signaling pathway - fly
+Q16JE9,MAPK signaling pathway - fly
+MAP3K11,MAPK signaling pathway - fly
+MAP2K1,MAPK signaling pathway - fly
+Q16PW1,MAPK signaling pathway - fly
+Q16QQ8,MAPK signaling pathway - fly
+MAP3K4,MAPK signaling pathway - fly
+MAPK10,MAPK signaling pathway - fly
+PTPN11,MAPK signaling pathway - fly
+Tak1,MAPK signaling pathway - fly
+GPRBOS1,MAPK signaling pathway - fly
+ERBB2,MAPK signaling pathway - fly
+ETS1,MAPK signaling pathway - fly
+MAP2K7,MAPK signaling pathway - fly
+Mkk4,MAPK signaling pathway - fly
+MEF2C,MAPK signaling pathway - fly
+Q1DH30,MAPK signaling pathway - fly
+CDK2,Positive regulation of receptor signaling pathway via JAK-STAT
+CCND3,Positive regulation of receptor signaling pathway via JAK-STAT
+Q16S45,Positive regulation of receptor signaling pathway via JAK-STAT
+CNOT4,Positive regulation of receptor signaling pathway via JAK-STAT
+Q17C93,Positive regulation of receptor signaling pathway via JAK-STAT
+LIN28A,Positive regulation of receptor signaling pathway via JAK-STAT

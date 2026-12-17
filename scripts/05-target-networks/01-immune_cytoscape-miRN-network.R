@@ -26,7 +26,7 @@ library(tidylog, warn.conflicts = FALSE)
 
 # ==== PATHS ====
 path_final <- "results/03-enrichment/06-tidying-results/02-final-enrichment/02-prot-final-exp-ann"
-path_out <- "results/04-target-networks/03-immune"
+path_out <- "results/04-target-networks/"
 dir.create(path_out, recursive = TRUE, showWarnings = FALSE)
 
 # ==== IMPORT DATA ====
@@ -136,7 +136,8 @@ dropped_nodes <- bind_rows(immune_all, immune_per_mirna) %>%
   filter(dropped) %>%
   select(
     species, group, mirna, direction, common, term_ID, term_description,
-    protein_name, uniprot_id_dropped = uniprot_id, uniprot_id_kept = kept_uniprot_id,
+    protein_name,
+    uniprot_id_dropped = uniprot_id, uniprot_id_kept = kept_uniprot_id,
     matching_proteins_labels_network, preferred_name_eggnog, gene_name_or_symbol_vb, uniprot_status
   )
 write_csv(dropped_nodes, file.path(path_out, "dropped_repeated_nodes_immune.csv"))
@@ -155,8 +156,12 @@ stats_dropped <- bind_rows(immune_all, immune_per_mirna) %>%
   arrange(species, group, mirna, term_ID)
 write_csv(stats_dropped, file.path(path_out, "statistics_dropped_nodes_immune.csv"))
 
-immune_all <- immune_all %>% filter(!dropped) %>% select(-dropped, -kept_uniprot_id)
-immune_per_mirna <- immune_per_mirna %>% filter(!dropped) %>% select(-dropped, -kept_uniprot_id)
+immune_all <- immune_all %>%
+  filter(!dropped) %>%
+  select(-dropped, -kept_uniprot_id)
+immune_per_mirna <- immune_per_mirna %>%
+  filter(!dropped) %>%
+  select(-dropped, -kept_uniprot_id)
 
 # ==== FUNCTIONS ====
 # Clean enriched terms: remove "Mixed, incl.", commas and parentheses, extra spaces

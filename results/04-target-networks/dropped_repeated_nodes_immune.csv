@@ -1,0 +1,43 @@
+species,group,mirna,direction,common,term_ID,term_description,protein_name,uniprot_id_dropped,uniprot_id_kept,matching_proteins_labels_network,preferred_name_eggnog,gene_name_or_symbol_vb,uniprot_status
+Aedes aegypti,G4,NA,down,common,GO:0046425,Regulation of receptor signaling pathway via JAK-STAT,CNOT4,Q175E6,Q16VT5,AAEL006664,CNOT4,Cnot4,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,GO:0003730,mRNA 3-UTR binding,RBFOX2,Q175T7,J9HZV2,AAEL006555,RBFOX2,Rbfox1,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,GO:0043065,Positive regulation of apoptotic process,DCUN1D3,Q16HN1,Q16FK0,AAEL013970,DCUN1D3,NA,active
+Aedes aegypti,G3,NA,down,NA,GO:0043065,Positive regulation of apoptotic process,CBLB,Q16UZ9,Q16G52,AAEL009739,CBLB,NA,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,GO:0043065,Positive regulation of apoptotic process,NF2,Q177U9,Q16F39,AAEL006018,NF2,Mer,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,GO:0043065,Positive regulation of apoptotic process,ULK2,Q17EE6,J9HFC1,AAEL003819,ULK2,Atg1,inactive_deleted
+Aedes aegypti,G4,NA,down,common,GO:0046427,Positive regulation of receptor signaling pathway via JAK-STAT,CNOT4,Q175E6,Q16VT5,AAEL006664,CNOT4,Cnot4,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,CL:5077,"JNK cascade, and Activated TAK1 mediates p38 MAPK activation",MAP3K11,Q16KH0,Q16KG9,AAEL012997,MAP3K11,slpr,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,CL:5077,"JNK cascade, and Activated TAK1 mediates p38 MAPK activation",Tak1,Q173S0,Q173R9,AAEL007031,Tak1,TAK1,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,CL:5077,"JNK cascade, and Activated TAK1 mediates p38 MAPK activation",NLK,Q17BW3,Q16MK9,AAEL004797,NLK,nmo,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,CL:5077,"JNK cascade, and Activated TAK1 mediates p38 MAPK activation",MAP2K7,Q1DH08,Q17FJ2,AAEL015365,MAP2K7,LOC5578019,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,GO:0042981,Regulation of apoptotic process,DCUN1D3,Q16HN1,Q16FK0,AAEL013970,DCUN1D3,NA,active
+Aedes aegypti,G3,NA,down,NA,GO:0042981,Regulation of apoptotic process,UBR3,Q16LM4,Q16LM2,AAEL012603,UBR3,NA,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,GO:0042981,Regulation of apoptotic process,UBR3,Q16LM5,Q16LM2,AAEL012604,UBR3,NA,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,GO:0042981,Regulation of apoptotic process,TNK2,Q16UV1,Q16FU4,AAEL009785,TNK2,Ack,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,GO:0042981,Regulation of apoptotic process,CBLB,Q16UZ9,Q16G52,AAEL009739,CBLB,NA,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,GO:0042981,Regulation of apoptotic process,NF2,Q177U9,Q16F39,AAEL006018,NF2,Mer,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,GO:0042981,Regulation of apoptotic process,ULK2,Q17EE6,J9HFC1,AAEL003819,ULK2,Atg1,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,GO:0042981,Regulation of apoptotic process,slc25a4,Q1HRU0,Q16RN6,AAEL004855,slc25a4,NA,active
+Aedes aegypti,G3,NA,down,NA,GO:0000165,MAPK cascade,MAP3K11,Q16KH0,Q16KG9,AAEL012997,MAP3K11,slpr,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,GO:0000165,MAPK cascade,PTPN11,Q16YG8,Q16YG3,AAEL008528,PTPN11,NA,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,GO:0000165,MAPK cascade,Tak1,Q173S0,Q173R9,AAEL007031,Tak1,TAK1,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,GO:0000165,MAPK cascade,NLK,Q17BW3,Q16MK9,AAEL004797,NLK,nmo,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,GO:0000165,MAPK cascade,MAP2K7,Q1DH08,Q17FJ2,AAEL015365,MAP2K7,LOC5578019,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,GO:1904892,Regulation of receptor signaling pathway via STAT,CNOT4,Q175E6,Q16VT5,AAEL006664,CNOT4,Cnot4,inactive_deleted
+Aedes aegypti,G2,NA,up,NA,GO:0000900,mRNA regulatory element binding translation repressor activity,MSI1,Q17NC1,Q177R3,AAEL000729,MSI1,NA,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,GO:0043409,Negative regulation of MAPK cascade,ARRB1,Q16NE5,Q16ID9,AAEL012004,ARRB1,NA,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,GO:0043409,Negative regulation of MAPK cascade,CBLB,Q16UZ9,Q16G52,AAEL009739,CBLB,NA,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,GO:0043409,Negative regulation of MAPK cascade,MEN1,Q179R0,Q179C2,AAEL005553,MEN1,Mnn1,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,GO:0035278,miRNA-mediated gene silencing by inhibition of translation,TNRC6C,Q172C7,Q172C6,AAEL007449,TNRC6C,NA,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,GO:0035278,miRNA-mediated gene silencing by inhibition of translation,TNRC6C,Q172C8,Q172C6,AAEL007447,TNRC6C,NA,active
+Aedes aegypti,G3,NA,down,NA,GO:0008593,Regulation of Notch signaling pathway,ARRB1,Q16NE5,Q16ID9,AAEL012004,ARRB1,NA,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,GO:0008593,Regulation of Notch signaling pathway,CBLB,Q16UZ9,Q16G52,AAEL009739,CBLB,NA,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,GO:0008593,Regulation of Notch signaling pathway,USP10,Q17EP1,Q16LB3,AAEL003733,USP10,Usp10,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,GO:0008593,Regulation of Notch signaling pathway,igcm-1,Q17G69,Q17DL2,AAEL003169,igcm-1,LOC5577413,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,GO:0008593,Regulation of Notch signaling pathway,NEDD4,Q17HX3,Q16Z11,AAEL002536,NEDD4,LOC5575004,inactive_deleted
+Aedes aegypti,G3,NA,down,NA,GO:0008593,Regulation of Notch signaling pathway,XXYLT1,Q17KT8,Q16WK8,AAEL001590,XXYLT1,NA,inactive_deleted
+Aedes aegypti,G2,NA,up,NA,CL:10916,"Mixed, incl. Regulation of actin dynamics for phagocytic cup formation, and RAC1 GTPase cycle",igcm-1,Q17G69,Q17DL2,AAEL003169,igcm-1,LOC5577413,inactive_deleted
+Aedes aegypti,G2,NA,up,NA,CL:10916,"Mixed, incl. Regulation of actin dynamics for phagocytic cup formation, and RAC1 GTPase cycle",igcm-1,Q17G70,Q17DL2,AAEL003167,igcm-1,LOC5564164,inactive_deleted
+Aedes aegypti,G2,NA,up,NA,CL:10916,"Mixed, incl. Regulation of actin dynamics for phagocytic cup formation, and RAC1 GTPase cycle",PAK3,Q17HS6,Q16SB0,AAEL002594,PAK3,Pak,inactive_deleted
+Aedes aegypti,G2,NA,up,NA,CL:10916,"Mixed, incl. Regulation of actin dynamics for phagocytic cup formation, and RAC1 GTPase cycle",ACTB,Q6QNY2,Q16VS2,AAEL001951,ACTB,Act-4,active
+Aedes aegypti,G3,NA,down,NA,GO:0046427,Positive regulation of receptor signaling pathway via JAK-STAT,CNOT4,Q175E6,Q16VT5,AAEL006664,CNOT4,Cnot4,inactive_deleted

@@ -1,0 +1,25 @@
+species,group,mirna,direction,common,term_ID,term_description,n_before,n_dropped,n_after
+Aedes aegypti,G2,NA,up,NA,CL:10916,"Mixed, incl. Regulation of actin dynamics for phagocytic cup formation, and RAC1 GTPase cycle",15,4,11
+Aedes aegypti,G2,NA,up,NA,GO:0000900,mRNA regulatory element binding translation repressor activity,6,1,5
+Aedes aegypti,G2,NA,up,NA,GO:0003730,mRNA 3-UTR binding,10,0,10
+Aedes aegypti,G3,NA,down,NA,CL:5077,"JNK cascade, and Activated TAK1 mediates p38 MAPK activation",11,4,7
+Aedes aegypti,G3,NA,down,NA,GO:0000165,MAPK cascade,15,5,10
+Aedes aegypti,G3,NA,down,NA,GO:0003730,mRNA 3-UTR binding,17,1,16
+Aedes aegypti,G3,NA,down,NA,GO:0008593,Regulation of Notch signaling pathway,19,6,13
+Aedes aegypti,G3,NA,down,NA,GO:0035278,miRNA-mediated gene silencing by inhibition of translation,4,2,2
+Aedes aegypti,G3,NA,down,NA,GO:0042981,Regulation of apoptotic process,43,8,35
+Aedes aegypti,G3,NA,down,NA,GO:0043065,Positive regulation of apoptotic process,21,4,17
+Aedes aegypti,G3,NA,down,NA,GO:0043409,Negative regulation of MAPK cascade,14,3,11
+Aedes aegypti,G3,NA,down,NA,GO:0046427,Positive regulation of receptor signaling pathway via JAK-STAT,7,1,6
+Aedes aegypti,G3,NA,down,NA,GO:1904892,Regulation of receptor signaling pathway via STAT,11,1,10
+Aedes aegypti,G3,NA,down,NA,aag04013,MAPK signaling pathway - fly,20,0,20
+Aedes aegypti,G4,NA,down,common,GO:0046425,Regulation of receptor signaling pathway via JAK-STAT,8,1,7
+Aedes aegypti,G4,NA,down,common,GO:0046427,Positive regulation of receptor signaling pathway via JAK-STAT,6,1,5
+Aedes albopictus,G2,NA,up,NA,CL:26261,"Reverse transcriptase (RNA-dependent DNA polymerase), and Ribonuclease H domain",18,0,18
+Aedes albopictus,G2,NA,up,NA,CL:26265,Reverse transcriptase (RNA-dependent DNA polymerase),11,0,11
+Aedes albopictus,G2,NA,up,NA,CL:27786,"Retrovirus-related Pol polyprotein, and DDE transposase retroviral integrase sub-family",17,0,17
+Aedes albopictus,G3,NA,down,NA,CL:27773,"DDE transposase retroviral integrase sub-family, and Reverse transcriptase/Diguanylate cyclase domain",21,0,21
+Aedes albopictus,G3,NA,down,NA,CL:28223,"Mixed, incl. Domain of unknown function DUF5641, and Pao retrotransposon peptidase",18,0,18
+Aedes albopictus,G6,aal-miR-87,up,not-common,CL:26261,"Reverse transcriptase (RNA-dependent DNA polymerase), and Ribonuclease H domain",7,0,7
+Aedes albopictus,G6,aal-miR-970-3p,up,not-common,CL:7185,"Attenuation phase, and Cdc37",3,0,3
+Aedes albopictus,G6,aal-miR-998,up,not-common,GO:0002775,Antimicrobial peptide production,2,0,2
