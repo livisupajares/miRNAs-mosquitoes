@@ -6,7 +6,7 @@ r1 [label="eggNOG-mapper (legacy), run 1\naae 4,437 rows / aal 1,480 rows", shap
 en1 [label="Enriched ids of the datasets", shape=parallelogram, fillcolor="#d9f0d9", margin="0.02,0.06"];
 d1 [label="Accession or UniParc id\nin the G1 FASTA headers?", shape=diamond, fillcolor="#fff3b8", margin="0.02,0.02"];
 ok [label="Already in run 1", shape=box, fillcolor="#dcebfa"];
-ms [label="03-uniprot-ids-txt.R\nmissing ids: aae 179, aal 95\n(51 active, 223 deleted)", shape=parallelogram, fillcolor="#d9f0d9", margin="0.02,0.06"];
+ms [label="03-uniprot-ids-txt.R\nmissing ids: aae 179, aal 95\n(51 active, 223 deleted)", shape=box, fillcolor="#dcebfa"];
 f2 [label="01-fetch-uniprot-prot-seq.py eggnog-missing\n(5 ids fixed with UniParc hints)", shape=box, fillcolor="#dcebfa"];
 r2 [label="eggNOG-mapper (legacy), run 2\naae 178 rows / aal 95 rows", shape=invtrapezium, fillcolor="#fde3bf", margin="0.05,0.05"];
 stk [label="04-eggnog-statistics.R\nstack run 1 + run 2 per species", shape=box, fillcolor="#dcebfa"];

@@ -174,7 +174,7 @@ The tables came as Excel files in `databases/04-eggnog-annotation/`: `g1_aae_all
 
 ### Step 5. The enriched proteins that eggNOG never saw (`03-uniprot-ids-txt.R`)
 
-<p align="center"><img src="docs/img/04-eggnog.png" alt="Flowchart of the eggNOG steps"></p>
+<p align="center"><img src="docs/img/04-eggnog.png" alt="Flowchart of the eggNOG steps" width="600"></p>
 
 When I compared the enriched proteins with the eggNOG input, some enriched ids were not in it. `03-uniprot-ids-txt.R` finds them by looking at the headers of the G1 FASTA files: an enriched id counts as already run if its accession is in a header, or its UniParc id (column `uniparc_id`) is.
 
