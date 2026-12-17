@@ -1,0 +1,178 @@
+species,node,uniprot_id,primary_category,all_categories,n_categories,confidence,note,knowledge_categories
+Aedes aegypti,BNIP3,Q175B2,"Apoptosis, cell cycle and growth","Apoptosis, cell cycle and growth | Metabolism and mitochondria",2,high,NA,NA
+Aedes aegypti,BTG1,Q17C29,"Apoptosis, cell cycle and growth","Apoptosis, cell cycle and growth",1,high,NA,NA
+Aedes aegypti,CCND3,Q16PG7,"Apoptosis, cell cycle and growth","Apoptosis, cell cycle and growth",1,high,NA,NA
+Aedes aegypti,CDK2,Q16JH7,"Apoptosis, cell cycle and growth","Apoptosis, cell cycle and growth",1,high,NA,NA
+Aedes aegypti,DAXX,Q0IFP2,"Apoptosis, cell cycle and growth","Apoptosis, cell cycle and growth",1,low,NA,NA
+Aedes aegypti,PA2G4,Q16MG5,"Apoptosis, cell cycle and growth","Apoptosis, cell cycle and growth",1,low,NA,NA
+Aedes aegypti,Q16S45,Q16S45,"Apoptosis, cell cycle and growth","Apoptosis, cell cycle and growth",1,high,NA,NA
+Aedes aegypti,Q171M1,Q171M1,"Apoptosis, cell cycle and growth","Apoptosis, cell cycle and growth | Transcription, RNA binding and post-transcriptional regulation",2,low,NA,NA
+Aedes aegypti,TNFAIP8,Q16HN3,"Apoptosis, cell cycle and growth","Apoptosis, cell cycle and growth",1,low,NA,NA
+Aedes aegypti,ACTB,Q16VS2 ; Q6QNY2,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking | Development and differentiation",2,high,NA,NA
+Aedes aegypti,DBNL,Q17M42,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking",1,high,NA,NA
+Aedes aegypti,EPN2,Q16WV9,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking",1,high,NA,NA
+Aedes aegypti,FHDC1,Q16U10,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking",1,high,NA,NA
+Aedes aegypti,LIMS2,Q17I99,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking | Signaling cascades",2,high,NA,NA
+Aedes aegypti,LLGL1,Q16UF4,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking | Apoptosis, cell cycle and growth",2,low,NA,NA
+Aedes aegypti,NF2,Q16F39 ; Q177U9,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking",1,high,NA,NA
+Aedes aegypti,Q16JE9,Q16JE9,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking",1,high,NA,NA
+Aedes aegypti,Q16N45,Q16N45,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking",1,high,NA,NA
+Aedes aegypti,Q16PW1,Q16PW1,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking",1,low,NA,NA
+Aedes aegypti,Q1DH30,Q1DH30,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking",1,high,NA,NA
+Aedes aegypti,RAC2,Q16V02,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking | Signaling cascades | Development and differentiation",3,high,NA,NA
+Aedes aegypti,RSU1,Q17HI9,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking",1,low,NA,"Cytoskeleton, adhesion and trafficking"
+Aedes aegypti,SEPT2,Q179W2,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking | Apoptosis, cell cycle and growth",2,high,NA,NA
+Aedes aegypti,SEPT7,Q17KS9,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking | Apoptosis, cell cycle and growth",2,high,NA,NA
+Aedes aegypti,igcm-1,Q17DL2 ; Q17G69 ; Q17G70,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking",1,high,NA,NA
+Aedes aegypti,EFNB2,Q0IFP7,Development and differentiation,Development and differentiation | Signaling cascades,2,low,ephrin signaling and axon guidance,NA
+Aedes aegypti,NUMB,Q17L41,Development and differentiation,Development and differentiation,1,low,Notch regulator and neural developmental protein,NA
+Aedes aegypti,MTCH2,Q16ES8,Metabolism and mitochondria,Metabolism and mitochondria,1,high,NA,NA
+Aedes aegypti,OPA1,Q17EC7,Metabolism and mitochondria,"Metabolism and mitochondria | Apoptosis, cell cycle and growth",2,high,NA,NA
+Aedes aegypti,XXYLT1,Q16WK8 ; Q17KT8,Metabolism and mitochondria,Metabolism and mitochondria,1,low,NA,NA
+Aedes aegypti,slc25a4,Q16RN6 ; Q1HRU0,Metabolism and mitochondria,"Metabolism and mitochondria | Apoptosis, cell cycle and growth",2,high,NA,NA
+Aedes aegypti,ATG13,Q177Z0,Protein homeostasis and degradation,Protein homeostasis and degradation,1,high,NA,NA
+Aedes aegypti,BTRC,Q17FK5,Protein homeostasis and degradation,Protein homeostasis and degradation | Signaling cascades,2,high,NA,NA
+Aedes aegypti,CBLB,Q16G52 ; Q16UZ9,Protein homeostasis and degradation,Protein homeostasis and degradation,1,high,NA,NA
+Aedes aegypti,DCUN1D3,Q16FK0 ; Q16HN1,Protein homeostasis and degradation,Protein homeostasis and degradation,1,high,NA,NA
+Aedes aegypti,FBXO11,Q17BQ9,Protein homeostasis and degradation,Protein homeostasis and degradation,1,high,NA,NA
+Aedes aegypti,NEDD4,Q16Z11 ; Q17HX3,Protein homeostasis and degradation,Protein homeostasis and degradation,1,high,NA,NA
+Aedes aegypti,Q17N97,Q17N97,Protein homeostasis and degradation,Protein homeostasis and degradation,1,high,NA,NA
+Aedes aegypti,UBR3,Q16LM2 ; Q16LM4 ; Q16LM5,Protein homeostasis and degradation,Protein homeostasis and degradation,1,high,NA,NA
+Aedes aegypti,ULK2,J9HFC1 ; Q17EE6,Protein homeostasis and degradation,Protein homeostasis and degradation | Signaling cascades,2,low,NA,NA
+Aedes aegypti,USP10,Q16LB3 ; Q17EP1,Protein homeostasis and degradation,Protein homeostasis and degradation,1,high,NA,NA
+Aedes aegypti,morgue,Q0IF72,Protein homeostasis and degradation,Protein homeostasis and degradation,1,high,NA,NA
+Aedes aegypti,AKAP1,Q16YU5,Signaling cascades,"Signaling cascades | Transcription, RNA binding and post-transcriptional regulation",2,low,NA,NA
+Aedes aegypti,ARHGAP1,Q16WV5,Signaling cascades,"Signaling cascades | Cytoskeleton, adhesion and trafficking",2,high,GTPase regulator; kept with signaling (Rho-family GTPases themselves are under cytoskeleton),NA
+Aedes aegypti,ARRB1,Q16ID9 ; Q16NE5,Signaling cascades,Signaling cascades,1,low,NA,NA
+Aedes aegypti,DUSP3,Q176D4,Signaling cascades,Signaling cascades,1,high,NA,NA
+Aedes aegypti,ERBB2,Q17D67,Signaling cascades,Signaling cascades | Development and differentiation,2,high,NA,NA
+Aedes aegypti,GPRBOS1,Q173V0,Signaling cascades,Signaling cascades,1,high,NA,Signaling cascades
+Aedes aegypti,MAP2K1,Q16L96,Signaling cascades,Signaling cascades,1,high,NA,NA
+Aedes aegypti,MAP2K7,Q17FJ2 ; Q1DH08,Signaling cascades,Signaling cascades,1,high,NA,NA
+Aedes aegypti,MAP3K11,Q16KG9 ; Q16KH0,Signaling cascades,Signaling cascades,1,high,NA,NA
+Aedes aegypti,MAP3K13,Q16RU6,Signaling cascades,Signaling cascades,1,high,NA,NA
+Aedes aegypti,MAP3K4,Q16SX1,Signaling cascades,Signaling cascades,1,high,NA,NA
+Aedes aegypti,MAPK10,Q16Y83,Signaling cascades,Signaling cascades,1,high,NA,NA
+Aedes aegypti,Mkk4,Q17GI1,Signaling cascades,Signaling cascades,1,high,NA,NA
+Aedes aegypti,NLK,Q16MK9 ; Q17BW3,Signaling cascades,Signaling cascades,1,high,NA,NA
+Aedes aegypti,PAK3,Q16SB0 ; Q17HS6,Signaling cascades,Signaling cascades,1,high,NA,NA
+Aedes aegypti,PPP6R2,Q17KC1,Signaling cascades,Signaling cascades,1,high,NA,NA
+Aedes aegypti,PTEN,J9HY36,Signaling cascades,Signaling cascades,1,high,NA,NA
+Aedes aegypti,PTPN11,Q16YG3 ; Q16YG8,Signaling cascades,Signaling cascades,1,high,NA,NA
+Aedes aegypti,PTPN2,Q17JS6,Signaling cascades,Signaling cascades,1,high,NA,NA
+Aedes aegypti,Pak3,Q17P09,Signaling cascades,Signaling cascades,1,high,NA,NA
+Aedes aegypti,Q16G89,Q16G89,Signaling cascades,Signaling cascades,1,high,NA,NA
+Aedes aegypti,Q16QQ8,Q16QQ8,Signaling cascades,Signaling cascades,1,high,NA,NA
+Aedes aegypti,Q17C93,Q17C93,Signaling cascades,Signaling cascades,1,low,NA,Signaling cascades
+Aedes aegypti,RASA2,Q0C7B1,Signaling cascades,Signaling cascades,1,high,NA,NA
+Aedes aegypti,SARM1,Q16F20,Signaling cascades,Signaling cascades,1,high,NA,NA
+Aedes aegypti,SOCS5,Q0IGF1,Signaling cascades,"Signaling cascades | Apoptosis, cell cycle and growth | Protein homeostasis and degradation",3,high,NA,NA
+Aedes aegypti,SPHK1,Q16YK7,Signaling cascades,Signaling cascades,1,high,NA,NA
+Aedes aegypti,SPRED2,Q0IG47,Signaling cascades,Signaling cascades,1,high,NA,Signaling cascades
+Aedes aegypti,SPRY2,Q16G62,Signaling cascades,Signaling cascades,1,high,NA,Signaling cascades
+Aedes aegypti,STK17B,Q16H82,Signaling cascades,Signaling cascades,1,low,NA,NA
+Aedes aegypti,STRN,Q16E95,Signaling cascades,Signaling cascades,1,high,NA,NA
+Aedes aegypti,TNK2,Q16FU4 ; Q16UV1,Signaling cascades,Signaling cascades,1,high,NA,NA
+Aedes aegypti,Tak1,Q173R9 ; Q173S0,Signaling cascades,Signaling cascades,1,high,NA,NA
+Aedes aegypti,grk-2,Q174J8,Signaling cascades,Signaling cascades,1,high,NA,NA
+Aedes aegypti,sem-5,Q16GF8,Signaling cascades,Signaling cascades,1,high,NA,Signaling cascades
+Aedes aegypti,CNOT4,Q16VT5 ; Q175E6,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation | Protein homeostasis and degradation",2,high,NA,NA
+Aedes aegypti,CPEB2,Q16N83,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",1,high,NA,NA
+Aedes aegypti,CSDE1,Q16U47,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",1,high,NA,NA
+Aedes aegypti,DAZAP1,Q1HR40,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",1,high,NA,NA
+Aedes aegypti,DDX6,Q16YL3,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",1,high,NA,NA
+Aedes aegypti,ETS1,Q17EH0,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",1,high,NA,NA
+Aedes aegypti,IGF2BP3,Q174K3,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",1,high,NA,NA
+Aedes aegypti,LIN28A,Q17DB8,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation | Development and differentiation",2,high,NA,Development and differentiation
+Aedes aegypti,MEF2C,Q17KU1,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",1,high,NA,NA
+Aedes aegypti,MEN1,Q179C2 ; Q179R0,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",1,low,NA,"Transcription, RNA binding and post-transcriptional regulation"
+Aedes aegypti,MSI1,Q177R3 ; Q17NC1,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation | Development and differentiation",2,high,NA,Development and differentiation
+Aedes aegypti,MYC,J9HTL1,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",1,low,NA,NA
+Aedes aegypti,PTBP2,Q16IC1,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",1,high,NA,NA
+Aedes aegypti,PUM2,Q16M53,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",1,high,NA,NA
+Aedes aegypti,Q16M54,Q16M54,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",1,high,NA,NA
+Aedes aegypti,Q16RU8,Q16RU8,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",1,high,NA,NA
+Aedes aegypti,Q170V1,Q170V1,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",1,high,NA,NA
+Aedes aegypti,Q173T7,Q173T7,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",1,high,NA,NA
+Aedes aegypti,Q17FE8,Q17FE8,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation | Development and differentiation",2,high,NA,NA
+Aedes aegypti,Q17FE9,Q17FE9,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",1,high,NA,NA
+Aedes aegypti,Q17H53,Q17H53,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",1,high,NA,NA
+Aedes aegypti,RBFOX2,J9HZV2 ; Q175T7,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation | Development and differentiation",2,high,NA,Development and differentiation
+Aedes aegypti,TFDP1,Q17LN7,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",1,high,NA,NA
+Aedes aegypti,TIAL1,Q175B9,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",1,high,NA,NA
+Aedes aegypti,TNRC6C,Q172C6 ; Q172C7 ; Q172C8,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",1,high,NA,NA
+Aedes aegypti,WWC1,Q172V0,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation | Signaling cascades",2,low,annotation says transcription regulation; also Hippo-pathway protein,NA
+Aedes aegypti,ZFP36L2,Q17IM8,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",1,high,NA,NA
+Aedes aegypti,brat,Q17BL6,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation | Development and differentiation",2,high,NA,Development and differentiation
+Aedes aegypti,J9I002,J9I002,Unknown / insufficient annotation,Unknown / insufficient annotation,1,low,NA,NA
+Aedes aegypti,Q16M89,Q16M89,Unknown / insufficient annotation,Unknown / insufficient annotation,1,low,NA,NA
+Aedes aegypti,Q17NA0,Q17NA0,Unknown / insufficient annotation,Unknown / insufficient annotation,1,low,annotation conflicts: 'basement membrane proteoglycan' vs DNA-binding/nucleus,NA
+Aedes aegypti,Q17NA3,Q17NA3,Unknown / insufficient annotation,Unknown / insufficient annotation,1,low,annotation conflicts: 'basement membrane proteoglycan' vs DNA-binding/nucleus,NA
+Aedes aegypti,TM2D2,Q16RN1,Unknown / insufficient annotation,Unknown / insufficient annotation,1,low,NA,NA
+Aedes albopictus,HSP90AB1,A0A182G5M6 ; A0A182HB57,Protein homeostasis and degradation,Protein homeostasis and degradation,1,high,aal-miR-970-3p weak term (duplicated HSP90 copies),NA
+Aedes albopictus,A0A182G1A8,A0A182G1A8,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182G1V5,A0A182G1V5,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182G284,A0A182G284,Retrotransposon / mobile element,Retrotransposon / mobile element,1,high,NA,NA
+Aedes albopictus,A0A182G4I0,A0A182G4I0,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182G632,A0A182G632,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182G6A9,A0A182G6A9,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182G6N9,A0A182G6N9,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182G7M8,A0A182G7M8,Retrotransposon / mobile element,Retrotransposon / mobile element,1,high,NA,NA
+Aedes albopictus,A0A182G8D9,A0A182G8D9,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182GAW7,A0A182GAW7,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182GB00,A0A182GB00,Retrotransposon / mobile element,Retrotransposon / mobile element,1,high,NA,NA
+Aedes albopictus,A0A182GB50,A0A182GB50,Retrotransposon / mobile element,Retrotransposon / mobile element,1,high,NA,NA
+Aedes albopictus,A0A182GBH8,A0A182GBH8,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182GBY5,A0A182GBY5,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182GBY9,A0A182GBY9,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182GBZ5,A0A182GBZ5,Retrotransposon / mobile element,Retrotransposon / mobile element,1,high,NA,NA
+Aedes albopictus,A0A182GC69,A0A182GC69,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182GD37,A0A182GD37,Retrotransposon / mobile element,Retrotransposon / mobile element,1,high,NA,NA
+Aedes albopictus,A0A182GEG1,A0A182GEG1,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182GEI8,A0A182GEI8,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182GGQ6,A0A182GGQ6,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182GGV5,A0A182GGV5,Retrotransposon / mobile element,Retrotransposon / mobile element,1,high,NA,NA
+Aedes albopictus,A0A182GGW7,A0A182GGW7,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182GJT3,A0A182GJT3,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182GM03,A0A182GM03,Retrotransposon / mobile element,Retrotransposon / mobile element,1,high,NA,NA
+Aedes albopictus,A0A182GM52,A0A182GM52,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182GM87,A0A182GM87,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182GP18,A0A182GP18,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182GPS6,A0A182GPS6,Retrotransposon / mobile element,Retrotransposon / mobile element,1,high,NA,NA
+Aedes albopictus,A0A182GQQ4,A0A182GQQ4,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182GRU8,A0A182GRU8,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182GRW5,A0A182GRW5,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182GSH6,A0A182GSH6,Retrotransposon / mobile element,Retrotransposon / mobile element,1,high,NA,NA
+Aedes albopictus,A0A182GT83,A0A182GT83,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182GUG3,A0A182GUG3,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182GWT3,A0A182GWT3,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182GZD8,A0A182GZD8,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182GZX4,A0A182GZX4,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182H060,A0A182H060,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182H373,A0A182H373,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182H3K8,A0A182H3K8,Retrotransposon / mobile element,Retrotransposon / mobile element,1,high,NA,NA
+Aedes albopictus,A0A182H3T1,A0A182H3T1,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182H3V6,A0A182H3V6,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182H3Z5,A0A182H3Z5,Retrotransposon / mobile element,Retrotransposon / mobile element,1,high,NA,NA
+Aedes albopictus,A0A182H530,A0A182H530,Retrotransposon / mobile element,Retrotransposon / mobile element,1,high,NA,NA
+Aedes albopictus,A0A182H5P7,A0A182H5P7,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182H637,A0A182H637,Retrotransposon / mobile element,Retrotransposon / mobile element,1,high,NA,NA
+Aedes albopictus,A0A182H681,A0A182H681,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182H7E8,A0A182H7E8,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182H869,A0A182H869,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182H8T5,A0A182H8T5,Retrotransposon / mobile element,Retrotransposon / mobile element,1,high,NA,NA
+Aedes albopictus,A0A182H9B0,A0A182H9B0,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182HA07,A0A182HA07,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182HB25,A0A182HB25,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182HB39,A0A182HB39,Retrotransposon / mobile element,Retrotransposon / mobile element,1,high,NA,NA
+Aedes albopictus,A0A182HDC0,A0A182HDC0,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182HDI8,A0A182HDI8,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182HDJ1,A0A182HDJ1,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182HDN6,A0A182HDN6,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182HE13,A0A182HE13,Retrotransposon / mobile element,Retrotransposon / mobile element,1,high,NA,NA
+Aedes albopictus,A0A182HEF9,A0A182HEF9,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182HEI5,A0A182HEI5,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,A0A182HF73,A0A182HF73,Retrotransposon / mobile element,Retrotransposon / mobile element,1,medium,NA,NA
+Aedes albopictus,AKAP10,A0A182GKJ0 ; A0A182GTR5,Signaling cascades,Signaling cascades | Metabolism and mitochondria,2,low,aal-miR-998 weak term (two near-identical copies),NA
+Aedes albopictus,PPP5C,A0A182G5Y8,Signaling cascades,Signaling cascades,1,low,aal-miR-970-3p weak term; also Hsp90 co-chaperone,NA
+Aedes albopictus,UBA1,A0A182GI84,Unknown / insufficient annotation,Unknown / insufficient annotation,1,low,"eggNOG says E1 enzyme (UBA1) domains; InterPro/UniProt/VectorBase say reverse transcriptase. Conflicting, so Unknown",NA
