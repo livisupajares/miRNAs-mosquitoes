@@ -1,0 +1,32 @@
+digraph enr { rankdir=TB; graph [fontname="DejaVu Sans", fontsize=12, nodesep=0.4, ranksep=0.5, pad=0.3, bgcolor="white"];
+node [fontname="DejaVu Sans", fontsize=11, style=filled, color="#4a5560", penwidth=1.2, margin="0.16,0.08"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#3c4650", arrowsize=0.8];
+a [label="STRING exports (.tsv)\n62 complete + 12 immune subsets = 74 files", shape=parallelogram, fillcolor="#d9f0d9", margin="0.02,0.06"];
+b [label="01-fuse-enrichment-results.R\nboth species, group metadata, is_immune flags,\nplaceholder rows for groups without export", shape=box, fillcolor="#dcebfa"];
+b1 [label="all-stringdb.csv  1,413 rows\nper-mirna-stringdb.csv  1,057 rows", shape=parallelogram, fillcolor="#d9f0d9", margin="0.02,0.06"];
+c [label="02-prots-enriched-process.R\none row per protein of each enriched term", shape=box, fillcolor="#dcebfa"];
+c1 [label="4 expanded tables\n(full / immune, all / per-mirna)", shape=parallelogram, fillcolor="#d9f0d9", margin="0.02,0.06"];
+d [label="03-annotation-uniprot.py\nfor each of the 2,820 distinct ids:", shape=box, fillcolor="#dcebfa"];
+q1 [label="Entry active\nin UniProtKB?", shape=diamond, fillcolor="#fff3b8", margin="0.02,0.02"];
+u1 [label="UniProtKB REST annotation\n(494 ids)", shape=box, fillcolor="#dcebfa"];
+q2 [label="Merged into one\ncurrent accession?", shape=diamond, fillcolor="#fff3b8", margin="0.02,0.02"];
+u2 [label="Annotate that accession\n(uniprot_id_current)", shape=box, fillcolor="#dcebfa"];
+u3 [label="UniParc: predicted annotation\nannotation_from_uniparc = yes\n(2,127 ids)", shape=box, fillcolor="#dcebfa"];
+vb [label="VectorBase web service (all ids)\nproduct description, gene name", shape=box, fillcolor="#dcebfa"];
+e [label="01-clean-annotation.R\ndrop gene_primary, merge name columns,\nmove annotation columns", shape=box, fillcolor="#dcebfa"];
+f [label="02-separate-df-by-species.R", shape=box, fillcolor="#dcebfa"];
+o [label="8 tables (aae / aal)\n+ unannotated statistics", shape=parallelogram, fillcolor="#d9f0d9", margin="0.02,0.06"];
+en [label="End", shape=oval, fillcolor="#e6e6e6"];
+a -> b -> b1 -> c -> c1 -> d -> q1;
+q1 -> u1 [label=" yes"]; q1 -> q2 [label=" no (2,326 ids)"];
+q2 -> u2 [label=" yes"]; q2 -> u3 [label=" no"];
+u1 -> vb; u2 -> vb; u3 -> vb;
+vb -> e -> f -> o -> en;
+subgraph cluster_leg { label="Symbols"; fontsize=10; style="rounded"; color="#c8c8c8";
+ l1 [label="start / end", fontsize=9, shape=oval, fillcolor="#e6e6e6"];
+ l2 [label="process (script)", fontsize=9, shape=box, fillcolor="#dcebfa"];
+ l3 [label="manual step\n(web server)", fontsize=9, shape=invtrapezium, fillcolor="#fde3bf", margin="0.05,0.05"];
+ l4 [label="data / file", fontsize=9, shape=parallelogram, fillcolor="#d9f0d9", margin="0.02,0.06"];
+ l5 [label="decision", fontsize=9, shape=diamond, fillcolor="#fff3b8", margin="0.02,0.02"];
+ l1 -> l2 -> l3 -> l4 -> l5 [style=invis]; }
+}

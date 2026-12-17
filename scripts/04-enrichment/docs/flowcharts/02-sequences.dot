@@ -1,0 +1,43 @@
+digraph seq { rankdir=TB; graph [fontname="DejaVu Sans", fontsize=12, nodesep=0.4, ranksep=0.5, pad=0.3, bgcolor="white"];
+node [fontname="DejaVu Sans", fontsize=11, style=filled, color="#4a5560", penwidth=1.2, margin="0.16,0.08"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#3c4650", arrowsize=0.8];
+st [label="Start\nunique UniProt / UniParc ids\nper miRNA and group", shape=oval, fillcolor="#e6e6e6"];
+b [label="00-aae / 01-aal-save-uniprot-ids-txt.R", shape=box, fillcolor="#dcebfa"];
+txt [label=".txt files (one id per line)\n+ manifest + summary", shape=parallelogram, fillcolor="#d9f0d9", margin="0.02,0.06"];
+c [label="01-fetch-uniprot-prot-seq.py\nUniProt REST API (about 2 days)", shape=box, fillcolor="#dcebfa"];
+d1 [label="All ids\ndownloaded?", shape=diamond, fillcolor="#fff3b8", margin="0.02,0.02"];
+r [label="02-retry-failed-uniprot-seq.py\ndeleted accessions asked to UniParc", shape=box, fillcolor="#dcebfa"];
+d2 [label="Duplicate\nrecords?", shape=diamond, fillcolor="#fff3b8", margin="0.02,0.02"];
+ap [label="03-dedupe-fasta-records.py --apply\nremove duplicates", shape=box, fillcolor="#dcebfa"];
+chk [label="03-dedupe-fasta-records.py\nreport: records = ids - unresolved - duplicates", shape=box, fillcolor="#dcebfa"];
+d3 [label="List of common\nmiRNAs changed?", shape=diamond, fillcolor="#fff3b8", margin="0.02,0.02"];
+sp [label="04-split-common-fasta-by-regulation.py\nbuild common-up / common-down\nfrom files already downloaded", shape=box, fillcolor="#dcebfa"];
+stt [label="05-fasta-statistics.py", shape=box, fillcolor="#dcebfa"];
+fa [label="FASTA files\nsequences/04-enrichment/00-stringdb-input/", shape=parallelogram, fillcolor="#d9f0d9", margin="0.02,0.06"];
+en [label="End", shape=oval, fillcolor="#e6e6e6"];
+st -> b -> txt -> c -> d1;
+d1 -> r [label=" no"]; r -> d1;
+d1 -> d2 [label=" yes"];
+d2 -> ap [label=" yes"]; ap -> chk; d2 -> chk [label=" no"];
+chk -> d3;
+d3 -> sp [label=" yes"]; sp -> stt;
+d3 -> stt [label=" no"];
+stt -> fa -> en;
+t [shape=plaintext, style="", fontsize=10, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+<TR><TD BGCOLOR="#eef2f6"><B>pooled group</B></TD><TD BGCOLOR="#eef2f6"><B>aae ids</B></TD><TD BGCOLOR="#eef2f6"><B>aae FASTA</B></TD><TD BGCOLOR="#eef2f6"><B>aal ids</B></TD><TD BGCOLOR="#eef2f6"><B>aal FASTA</B></TD></TR>
+<TR><TD>all (G1)</TD><TD>4,483</TD><TD>4,480</TD><TD>1,564</TD><TD>1,564</TD></TR>
+<TR><TD>up (G2)</TD><TD>1,203</TD><TD>1,202</TD><TD>864</TD><TD>864</TD></TR>
+<TR><TD>down (G3)</TD><TD>3,741</TD><TD>3,739</TD><TD>1,042</TD><TD>1,042</TD></TR>
+<TR><TD>common (G4)</TD><TD>824</TD><TD>824</TD><TD>265</TD><TD>265</TD></TR>
+<TR><TD>common-up (G4a)</TD><TD>none</TD><TD>none</TD><TD>155</TD><TD>155</TD></TR>
+<TR><TD>common-down (G4b)</TD><TD>824</TD><TD>824</TD><TD>131</TD><TD>131</TD></TR>
+</TABLE>>];
+en -> t [style=invis];
+subgraph cluster_leg { label="Symbols"; fontsize=10; style="rounded"; color="#c8c8c8";
+ l1 [label="start / end", fontsize=9, shape=oval, fillcolor="#e6e6e6"];
+ l2 [label="process (script)", fontsize=9, shape=box, fillcolor="#dcebfa"];
+ l3 [label="manual step\n(web server)", fontsize=9, shape=invtrapezium, fillcolor="#fde3bf", margin="0.05,0.05"];
+ l4 [label="data / file", fontsize=9, shape=parallelogram, fillcolor="#d9f0d9", margin="0.02,0.06"];
+ l5 [label="decision", fontsize=9, shape=diamond, fillcolor="#fff3b8", margin="0.02,0.02"];
+ l1 -> l2 -> l3 -> l4 -> l5 [style=invis]; }
+}

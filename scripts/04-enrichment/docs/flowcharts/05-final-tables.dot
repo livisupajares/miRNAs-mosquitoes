@@ -1,0 +1,34 @@
+digraph fin { rankdir=TB; graph [fontname="DejaVu Sans", fontsize=12, nodesep=0.4, ranksep=0.5, pad=0.3, bgcolor="white"];
+node [fontname="DejaVu Sans", fontsize=11, style=filled, color="#4a5560", penwidth=1.2, margin="0.16,0.08"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#3c4650", arrowsize=0.8];
+a [label="01-uniprot-eggnog\n7 *-merged.csv", shape=parallelogram, fillcolor="#d9f0d9", margin="0.02,0.06"];
+b [label="01-merging-all-per-mirna.R\nsort by term, then FDR", shape=box, fillcolor="#dcebfa"];
+d1 [label="annotation_string is\n\"Uncharacterized protein\"\nor a VectorBase-style id?", shape=diamond, fillcolor="#fff3b8", margin="0.02,0.02"];
+na [label="Set annotation_string to NA", shape=box, fillcolor="#dcebfa"];
+k [label="Keep annotation_string", shape=box, fillcolor="#dcebfa"];
+c [label="Stack aae + aal\nannotation statistics", shape=box, fillcolor="#dcebfa"];
+t1 [label="final_expanded_ann_*.csv\nall 103,140 / per_mirna 18,564 rows\nall_immune 540 / per_mirna_immune 12 rows", shape=parallelogram, fillcolor="#d9f0d9", margin="0.02,0.06"];
+p [label="03-add-protein-names.R\nprotein_name for each row", shape=box, fillcolor="#dcebfa"];
+q1 [label="STRING label is a name\n(not a VectorBase / UniProt-like id)?", shape=diamond, fillcolor="#fff3b8", margin="0.02,0.02"];
+n1 [label="protein_name = STRING label", shape=box, fillcolor="#dcebfa"];
+q2 [label="preferred_name_eggnog\navailable?", shape=diamond, fillcolor="#fff3b8", margin="0.02,0.02"];
+n2 [label="protein_name =\npreferred_name_eggnog", shape=box, fillcolor="#dcebfa"];
+n3 [label="protein_name = uniprot_id", shape=box, fillcolor="#dcebfa"];
+t2 [label="prot_final_exp_ann_*.csv\nsame rows + protein_name", shape=parallelogram, fillcolor="#d9f0d9", margin="0.02,0.06"];
+en [label="End", shape=oval, fillcolor="#e6e6e6"];
+a -> b -> d1;
+d1 -> na [label=" yes"]; d1 -> k [label=" no"];
+na -> c; k -> c;
+c -> t1 -> p -> q1;
+q1 -> n1 [label=" yes"]; q1 -> q2 [label=" no"];
+q2 -> n2 [label=" yes"]; q2 -> n3 [label=" no"];
+n1 -> t2; n2 -> t2; n3 -> t2;
+t2 -> en;
+subgraph cluster_leg { label="Symbols"; fontsize=10; style="rounded"; color="#c8c8c8";
+ l1 [label="start / end", fontsize=9, shape=oval, fillcolor="#e6e6e6"];
+ l2 [label="process (script)", fontsize=9, shape=box, fillcolor="#dcebfa"];
+ l3 [label="manual step\n(web server)", fontsize=9, shape=invtrapezium, fillcolor="#fde3bf", margin="0.05,0.05"];
+ l4 [label="data / file", fontsize=9, shape=parallelogram, fillcolor="#d9f0d9", margin="0.02,0.06"];
+ l5 [label="decision", fontsize=9, shape=diamond, fillcolor="#fff3b8", margin="0.02,0.02"];
+ l1 -> l2 -> l3 -> l4 -> l5 [style=invis]; }
+}
