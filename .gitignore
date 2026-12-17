@@ -11,3 +11,5 @@ databases/02-target-prediction/00-miRNAconsTarget/aae_up/datos_secuenciacion.ods
 /sequences/04-enrichment/00-stringdb-input/retry-cache
 /sequences/04-enrichment/00-stringdb-input/dedupe-backup
 /sequences/04-enrichment/00-stringdb-input/all/logs
+/results/04-target-networks/node-categories/node_categories_citations.csv
+/scripts/05-target-networks/category-evidence-citations.py
