@@ -1,6 +1,6 @@
 # ~~~~ node categories: the curated (reviewed) table ~~~~~
-# Makes node_categories_reviewed.csv, the input of 04-immune_node-categories.R.
-# Run order: 01 (Cytoscape tables) -> 02 (this script) -> 03 (citations, Python, optional) -> 04 (categories for Cytoscape).
+# Makes node_categories_reviewed.csv, the input of 03-immune_node-categories.R.
+# Run order: 01 (Cytoscape tables) -> 02 (this script) -> 03 (categories for Cytoscape).
 #
 # IMPORTANT: this table is a CURATION, not a computation. Each node was assigned 1 to 4 categories by reading its
 # annotation columns (annotation_string, UniProt, InterPro, eggNOG, VectorBase), using keyword rules as a first pass
@@ -30,7 +30,7 @@ path_networks <- "results/04-target-networks" # *_names.csv from script 01
 path_out <- "results/04-target-networks/node-categories"
 dir.create(path_out, recursive = TRUE, showWarnings = FALSE)
 
-# ==== CATEGORIES (same names as in 04-immune_node-categories.R) ====
+# ==== CATEGORIES (same names as in 03-immune_node-categories.R) ====
 valid_categories <- c(
   "Signaling cascades",
   "Apoptosis, cell cycle and growth",
@@ -235,7 +235,7 @@ stopifnot(
   !any(vapply(cat_list, function(x) "Unknown / insufficient annotation" %in% x && length(x) > 1, logical(1)))
 )
 
-# Same nodes as the networks (the STRINGdb name in parentheses of the weak aal nodes is removed, as in script 04)
+# Same nodes as the networks (the STRINGdb name in parentheses of the weak aal nodes is removed, as in script 03)
 files_names <- list.files(path_networks, pattern = "_names\\.csv$", full.names = TRUE)
 stopifnot(length(files_names) > 0)
 net_nodes <- lapply(files_names, function(f) {

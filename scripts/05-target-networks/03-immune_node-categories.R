@@ -12,7 +12,7 @@
 #      them to node_categories_reviewed.csv before the final files are made (allow_unreviewed <- FALSE).
 # With the reviewed table complete (all nodes already in it) nothing is classified.
 #
-# Run it from the project root (the folder with the .Rproj), e.g. source("scripts/05-target-networks/04-immune_node-categories.R").
+# Run it from the project root (the folder with the .Rproj), e.g. source("scripts/05-target-networks/03-immune_node-categories.R").
 # Output (path_out):
 #   node_categories_final.csv        : node-to-category table (one row per node)
 #   category_palette.csv             : category, Cytoscape column name, colour (same colours for Cytoscape and the legend)
