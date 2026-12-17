@@ -1,0 +1,73 @@
+network,species,category,n_nodes
+aae_g2_up_immune,Aedes aegypti,"Transcription, RNA binding and post-transcriptional regulation",11
+aae_g2_up_immune,Aedes aegypti,Signaling cascades,7
+aae_g2_up_immune,Aedes aegypti,"Cytoskeleton, adhesion and trafficking",6
+aae_g2_up_immune,Aedes aegypti,Development and differentiation,6
+aae_g2_up_immune,Aedes aegypti,"Apoptosis, cell cycle and growth",0
+aae_g2_up_immune,Aedes aegypti,Metabolism and mitochondria,0
+aae_g2_up_immune,Aedes aegypti,Protein homeostasis and degradation,0
+aae_g2_up_immune,Aedes aegypti,Retrotransposon / mobile element,0
+aae_g2_up_immune,Aedes aegypti,Unknown / insufficient annotation,0
+aae_g3_down_immune,Aedes aegypti,Signaling cascades,34
+aae_g3_down_immune,Aedes aegypti,"Transcription, RNA binding and post-transcriptional regulation",28
+aae_g3_down_immune,Aedes aegypti,"Apoptosis, cell cycle and growth",15
+aae_g3_down_immune,Aedes aegypti,Protein homeostasis and degradation,13
+aae_g3_down_immune,Aedes aegypti,"Cytoskeleton, adhesion and trafficking",12
+aae_g3_down_immune,Aedes aegypti,Development and differentiation,6
+aae_g3_down_immune,Aedes aegypti,Metabolism and mitochondria,5
+aae_g3_down_immune,Aedes aegypti,Unknown / insufficient annotation,5
+aae_g3_down_immune,Aedes aegypti,Retrotransposon / mobile element,0
+aae_g4_down_common_immune,Aedes aegypti,"Apoptosis, cell cycle and growth",4
+aae_g4_down_common_immune,Aedes aegypti,Protein homeostasis and degradation,2
+aae_g4_down_common_immune,Aedes aegypti,"Transcription, RNA binding and post-transcriptional regulation",2
+aae_g4_down_common_immune,Aedes aegypti,"Cytoskeleton, adhesion and trafficking",1
+aae_g4_down_common_immune,Aedes aegypti,Development and differentiation,1
+aae_g4_down_common_immune,Aedes aegypti,Signaling cascades,1
+aae_g4_down_common_immune,Aedes aegypti,Metabolism and mitochondria,0
+aae_g4_down_common_immune,Aedes aegypti,Retrotransposon / mobile element,0
+aae_g4_down_common_immune,Aedes aegypti,Unknown / insufficient annotation,0
+aal_g2_up_immune,Aedes albopictus,Retrotransposon / mobile element,34
+aal_g2_up_immune,Aedes albopictus,Unknown / insufficient annotation,1
+aal_g2_up_immune,Aedes albopictus,"Apoptosis, cell cycle and growth",0
+aal_g2_up_immune,Aedes albopictus,"Cytoskeleton, adhesion and trafficking",0
+aal_g2_up_immune,Aedes albopictus,Development and differentiation,0
+aal_g2_up_immune,Aedes albopictus,Metabolism and mitochondria,0
+aal_g2_up_immune,Aedes albopictus,Protein homeostasis and degradation,0
+aal_g2_up_immune,Aedes albopictus,Signaling cascades,0
+aal_g2_up_immune,Aedes albopictus,"Transcription, RNA binding and post-transcriptional regulation",0
+aal_g3_down_immune,Aedes albopictus,Retrotransposon / mobile element,39
+aal_g3_down_immune,Aedes albopictus,"Apoptosis, cell cycle and growth",0
+aal_g3_down_immune,Aedes albopictus,"Cytoskeleton, adhesion and trafficking",0
+aal_g3_down_immune,Aedes albopictus,Development and differentiation,0
+aal_g3_down_immune,Aedes albopictus,Metabolism and mitochondria,0
+aal_g3_down_immune,Aedes albopictus,Protein homeostasis and degradation,0
+aal_g3_down_immune,Aedes albopictus,Signaling cascades,0
+aal_g3_down_immune,Aedes albopictus,"Transcription, RNA binding and post-transcriptional regulation",0
+aal_g3_down_immune,Aedes albopictus,Unknown / insufficient annotation,0
+aal_g6_miR-87_up_not-common_immune,Aedes albopictus,Retrotransposon / mobile element,7
+aal_g6_miR-87_up_not-common_immune,Aedes albopictus,"Apoptosis, cell cycle and growth",0
+aal_g6_miR-87_up_not-common_immune,Aedes albopictus,"Cytoskeleton, adhesion and trafficking",0
+aal_g6_miR-87_up_not-common_immune,Aedes albopictus,Development and differentiation,0
+aal_g6_miR-87_up_not-common_immune,Aedes albopictus,Metabolism and mitochondria,0
+aal_g6_miR-87_up_not-common_immune,Aedes albopictus,Protein homeostasis and degradation,0
+aal_g6_miR-87_up_not-common_immune,Aedes albopictus,Signaling cascades,0
+aal_g6_miR-87_up_not-common_immune,Aedes albopictus,"Transcription, RNA binding and post-transcriptional regulation",0
+aal_g6_miR-87_up_not-common_immune,Aedes albopictus,Unknown / insufficient annotation,0
+aal_g6_miR-970-3p_up_not-common_immune,Aedes albopictus,Protein homeostasis and degradation,2
+aal_g6_miR-970-3p_up_not-common_immune,Aedes albopictus,Signaling cascades,1
+aal_g6_miR-970-3p_up_not-common_immune,Aedes albopictus,"Apoptosis, cell cycle and growth",0
+aal_g6_miR-970-3p_up_not-common_immune,Aedes albopictus,"Cytoskeleton, adhesion and trafficking",0
+aal_g6_miR-970-3p_up_not-common_immune,Aedes albopictus,Development and differentiation,0
+aal_g6_miR-970-3p_up_not-common_immune,Aedes albopictus,Metabolism and mitochondria,0
+aal_g6_miR-970-3p_up_not-common_immune,Aedes albopictus,Retrotransposon / mobile element,0
+aal_g6_miR-970-3p_up_not-common_immune,Aedes albopictus,"Transcription, RNA binding and post-transcriptional regulation",0
+aal_g6_miR-970-3p_up_not-common_immune,Aedes albopictus,Unknown / insufficient annotation,0
+aal_g6_miR-998_up_not-common_immune,Aedes albopictus,Metabolism and mitochondria,2
+aal_g6_miR-998_up_not-common_immune,Aedes albopictus,Signaling cascades,2
+aal_g6_miR-998_up_not-common_immune,Aedes albopictus,"Apoptosis, cell cycle and growth",0
+aal_g6_miR-998_up_not-common_immune,Aedes albopictus,"Cytoskeleton, adhesion and trafficking",0
+aal_g6_miR-998_up_not-common_immune,Aedes albopictus,Development and differentiation,0
+aal_g6_miR-998_up_not-common_immune,Aedes albopictus,Protein homeostasis and degradation,0
+aal_g6_miR-998_up_not-common_immune,Aedes albopictus,Retrotransposon / mobile element,0
+aal_g6_miR-998_up_not-common_immune,Aedes albopictus,"Transcription, RNA binding and post-transcriptional regulation",0
+aal_g6_miR-998_up_not-common_immune,Aedes albopictus,Unknown / insufficient annotation,0

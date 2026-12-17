@@ -1,0 +1,26 @@
+name,type,primary_category,categories,cat_signaling,cat_apoptosis_growth,cat_transcription_rna,cat_protein_homeostasis,cat_cytoskeleton_adhesion,cat_development,cat_metabolism,cat_retrotransposon,cat_unknown
+PUM2,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+mRNA 3-UTR binding,enriched term,,,,,,,,,,,
+Q16M54,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+CPEB2,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+Q170V1,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+IGF2BP3,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+TIAL1,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+brat,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation | Development and differentiation",0,0,1,0,0,1,0,0,0
+Q17FE8,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation | Development and differentiation",0,0,1,0,0,1,0,0,0
+Q17FE9,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+ZFP36L2,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+mRNA regulatory element binding translation repressor activity,enriched term,,,,,,,,,,,
+MSI1,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation | Development and differentiation",0,0,1,0,0,1,0,0,0
+EFNB2,protein,Development and differentiation,Development and differentiation | Signaling cascades,1,0,0,0,0,1,0,0,0
+Regulation of actin dynamics for phagocytic cup formation and RAC1 GTPase cycle,enriched term,,,,,,,,,,,
+Q16G89,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+PAK3,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+FHDC1,protein,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking",0,0,0,0,1,0,0,0,0
+RAC2,protein,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking | Signaling cascades | Development and differentiation",1,0,0,0,1,1,0,0,0
+ACTB,protein,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking | Development and differentiation",0,0,0,0,1,1,0,0,0
+ARHGAP1,protein,Signaling cascades,"Signaling cascades | Cytoskeleton, adhesion and trafficking",1,0,0,0,1,0,0,0,0
+grk-2,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+igcm-1,protein,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking",0,0,0,0,1,0,0,0,0
+DBNL,protein,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking",0,0,0,0,1,0,0,0,0
+Pak3,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0

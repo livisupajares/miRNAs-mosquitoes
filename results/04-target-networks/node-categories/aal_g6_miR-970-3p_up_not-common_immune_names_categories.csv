@@ -1,0 +1,6 @@
+name,type,primary_category,categories,cat_signaling,cat_apoptosis_growth,cat_transcription_rna,cat_protein_homeostasis,cat_cytoskeleton_adhesion,cat_development,cat_metabolism,cat_retrotransposon,cat_unknown
+HSP90AB1 (RP20_CCG003480),protein,Protein homeostasis and degradation,Protein homeostasis and degradation,0,0,0,1,0,0,0,0,0
+aal-miR-970-3p,miRNA,,,,,,,,,,,
+Attenuation phase and Cdc37,enriched term,,,,,,,,,,,
+PPP5C (RP20_CCG003693),protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+HSP90AB1 (RP20_CCG025714),protein,Protein homeostasis and degradation,Protein homeostasis and degradation,0,0,0,1,0,0,0,0,0

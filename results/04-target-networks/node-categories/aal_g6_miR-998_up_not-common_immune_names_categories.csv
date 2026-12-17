@@ -1,0 +1,5 @@
+name,type,primary_category,categories,cat_signaling,cat_apoptosis_growth,cat_transcription_rna,cat_protein_homeostasis,cat_cytoskeleton_adhesion,cat_development,cat_metabolism,cat_retrotransposon,cat_unknown
+AKAP10 (RP20_CCG011501),protein,Signaling cascades,Signaling cascades | Metabolism and mitochondria,1,0,0,0,0,0,1,0,0
+aal-miR-998,miRNA,,,,,,,,,,,
+Antimicrobial peptide production,enriched term,,,,,,,,,,,
+AKAP10 (RP20_CCG015621),protein,Signaling cascades,Signaling cascades | Metabolism and mitochondria,1,0,0,0,0,0,1,0,0

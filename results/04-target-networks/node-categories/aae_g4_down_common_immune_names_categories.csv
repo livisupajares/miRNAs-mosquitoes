@@ -1,0 +1,10 @@
+name,type,primary_category,categories,cat_signaling,cat_apoptosis_growth,cat_transcription_rna,cat_protein_homeostasis,cat_cytoskeleton_adhesion,cat_development,cat_metabolism,cat_retrotransposon,cat_unknown
+SOCS5,protein,Signaling cascades,"Signaling cascades | Apoptosis, cell cycle and growth | Protein homeostasis and degradation",1,1,0,1,0,0,0,0,0
+Regulation of receptor signaling pathway via JAK-STAT,enriched term,,,,,,,,,,,
+CDK2,protein,"Apoptosis, cell cycle and growth","Apoptosis, cell cycle and growth",0,1,0,0,0,0,0,0,0
+Q16N45,protein,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking",0,0,0,0,1,0,0,0,0
+CCND3,protein,"Apoptosis, cell cycle and growth","Apoptosis, cell cycle and growth",0,1,0,0,0,0,0,0,0
+Q16S45,protein,"Apoptosis, cell cycle and growth","Apoptosis, cell cycle and growth",0,1,0,0,0,0,0,0,0
+CNOT4,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation | Protein homeostasis and degradation",0,0,1,1,0,0,0,0,0
+LIN28A,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation | Development and differentiation",0,0,1,0,0,1,0,0,0
+Positive regulation of receptor signaling pathway via JAK-STAT,enriched term,,,,,,,,,,,

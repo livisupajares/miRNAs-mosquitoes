@@ -1,0 +1,110 @@
+name,type,primary_category,categories,cat_signaling,cat_apoptosis_growth,cat_transcription_rna,cat_protein_homeostasis,cat_cytoskeleton_adhesion,cat_development,cat_metabolism,cat_retrotransposon,cat_unknown
+RBFOX2,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation | Development and differentiation",0,0,1,0,0,1,0,0,0
+mRNA 3-UTR binding,enriched term,,,,,,,,,,,
+PTBP2,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+PUM2,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+Q16M54,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+CPEB2,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+Q16RU8,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+CSDE1,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+Q170V1,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+Q173T7,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+TIAL1,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+brat,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation | Development and differentiation",0,0,1,0,0,1,0,0,0
+LIN28A,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation | Development and differentiation",0,0,1,0,0,1,0,0,0
+Q17FE8,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation | Development and differentiation",0,0,1,0,0,1,0,0,0
+Q17FE9,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+ZFP36L2,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+DAZAP1,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+ULK2,protein,Protein homeostasis and degradation,Protein homeostasis and degradation | Signaling cascades,1,0,0,1,0,0,0,0,0
+Positive regulation of apoptotic process,enriched term,,,,,,,,,,,
+PTEN,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+morgue,protein,Protein homeostasis and degradation,Protein homeostasis and degradation,0,0,0,1,0,0,0,0,0
+MTCH2,protein,Metabolism and mitochondria,Metabolism and mitochondria,0,0,0,0,0,0,1,0,0
+NF2,protein,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking",0,0,0,0,1,0,0,0,0
+DCUN1D3,protein,Protein homeostasis and degradation,Protein homeostasis and degradation,0,0,0,1,0,0,0,0,0
+CBLB,protein,Protein homeostasis and degradation,Protein homeostasis and degradation,0,0,0,1,0,0,0,0,0
+STK17B,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+TNFAIP8,protein,"Apoptosis, cell cycle and growth","Apoptosis, cell cycle and growth",0,1,0,0,0,0,0,0,0
+MAPK10,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+AKAP1,protein,Signaling cascades,"Signaling cascades | Transcription, RNA binding and post-transcriptional regulation",1,0,1,0,0,0,0,0,0
+WWC1,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation | Signaling cascades",1,0,1,0,0,0,0,0,0
+BNIP3,protein,"Apoptosis, cell cycle and growth","Apoptosis, cell cycle and growth | Metabolism and mitochondria",0,1,0,0,0,0,1,0,0
+ATG13,protein,Protein homeostasis and degradation,Protein homeostasis and degradation,0,0,0,1,0,0,0,0,0
+SEPT2,protein,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking | Apoptosis, cell cycle and growth",0,1,0,0,1,0,0,0,0
+SEPT7,protein,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking | Apoptosis, cell cycle and growth",0,1,0,0,1,0,0,0,0
+TFDP1,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+MAP3K11,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+JNK cascade and Activated TAK1 mediates p38 MAPK activation,enriched term,,,,,,,,,,,
+NLK,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+Tak1,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+MAP2K7,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+Mkk4,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+Q1DH30,protein,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking",0,0,0,0,1,0,0,0,0
+Regulation of apoptotic process,enriched term,,,,,,,,,,,
+MYC,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+DAXX,protein,"Apoptosis, cell cycle and growth","Apoptosis, cell cycle and growth",0,1,0,0,0,0,0,0,0
+TNK2,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+UBR3,protein,Protein homeostasis and degradation,Protein homeostasis and degradation,0,0,0,1,0,0,0,0,0
+PA2G4,protein,"Apoptosis, cell cycle and growth","Apoptosis, cell cycle and growth",0,1,0,0,0,0,0,0,0
+slc25a4,protein,Metabolism and mitochondria,"Metabolism and mitochondria | Apoptosis, cell cycle and growth",0,1,0,0,0,0,1,0,0
+SPHK1,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+Q171M1,protein,"Apoptosis, cell cycle and growth","Apoptosis, cell cycle and growth | Transcription, RNA binding and post-transcriptional regulation",0,1,1,0,0,0,0,0,0
+FBXO11,protein,Protein homeostasis and degradation,Protein homeostasis and degradation,0,0,0,1,0,0,0,0,0
+BTG1,protein,"Apoptosis, cell cycle and growth","Apoptosis, cell cycle and growth",0,1,0,0,0,0,0,0,0
+ERBB2,protein,Signaling cascades,Signaling cascades | Development and differentiation,1,0,0,0,0,1,0,0,0
+OPA1,protein,Metabolism and mitochondria,"Metabolism and mitochondria | Apoptosis, cell cycle and growth",0,1,0,0,0,0,1,0,0
+ETS1,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+BTRC,protein,Protein homeostasis and degradation,Protein homeostasis and degradation | Signaling cascades,1,0,0,1,0,0,0,0,0
+Q17H53,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+Q17N97,protein,Protein homeostasis and degradation,Protein homeostasis and degradation,0,0,0,1,0,0,0,0,0
+Q17NA0,protein,Unknown / insufficient annotation,Unknown / insufficient annotation,0,0,0,0,0,0,0,0,1
+Q17NA3,protein,Unknown / insufficient annotation,Unknown / insufficient annotation,0,0,0,0,0,0,0,0,1
+MAPK cascade,enriched term,,,,,,,,,,,
+MAP2K1,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+MAP3K13,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+MAP3K4,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+PTPN11,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+SOCS5,protein,Signaling cascades,"Signaling cascades | Apoptosis, cell cycle and growth | Protein homeostasis and degradation",1,1,0,1,0,0,0,0,0
+Regulation of receptor signaling pathway via STAT,enriched term,,,,,,,,,,,
+SARM1,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+CDK2,protein,"Apoptosis, cell cycle and growth","Apoptosis, cell cycle and growth",0,1,0,0,0,0,0,0,0
+Q16N45,protein,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking",0,0,0,0,1,0,0,0,0
+CCND3,protein,"Apoptosis, cell cycle and growth","Apoptosis, cell cycle and growth",0,1,0,0,0,0,0,0,0
+Q16S45,protein,"Apoptosis, cell cycle and growth","Apoptosis, cell cycle and growth",0,1,0,0,0,0,0,0,0
+CNOT4,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation | Protein homeostasis and degradation",0,0,1,1,0,0,0,0,0
+Q17C93,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+PTPN2,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+SPRED2,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+Negative regulation of MAPK cascade,enriched term,,,,,,,,,,,
+STRN,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+SPRY2,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+ARRB1,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+DUSP3,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+MEN1,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+RSU1,protein,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking",0,0,0,0,1,0,0,0,0
+LIMS2,protein,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking | Signaling cascades",1,0,0,0,1,0,0,0,0
+PPP6R2,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+DDX6,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+miRNA-mediated gene silencing by inhibition of translation,enriched term,,,,,,,,,,,
+TNRC6C,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+J9I002,protein,Unknown / insufficient annotation,Unknown / insufficient annotation,0,0,0,0,0,0,0,0,1
+Regulation of Notch signaling pathway,enriched term,,,,,,,,,,,
+USP10,protein,Protein homeostasis and degradation,Protein homeostasis and degradation,0,0,0,1,0,0,0,0,0
+Q16M89,protein,Unknown / insufficient annotation,Unknown / insufficient annotation,0,0,0,0,0,0,0,0,1
+TM2D2,protein,Unknown / insufficient annotation,Unknown / insufficient annotation,0,0,0,0,0,0,0,0,1
+LLGL1,protein,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking | Apoptosis, cell cycle and growth",0,1,0,0,1,0,0,0,0
+XXYLT1,protein,Metabolism and mitochondria,Metabolism and mitochondria,0,0,0,0,0,0,1,0,0
+EPN2,protein,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking",0,0,0,0,1,0,0,0,0
+NEDD4,protein,Protein homeostasis and degradation,Protein homeostasis and degradation,0,0,0,1,0,0,0,0,0
+igcm-1,protein,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking",0,0,0,0,1,0,0,0,0
+NUMB,protein,Development and differentiation,Development and differentiation,0,0,0,0,0,1,0,0,0
+RASA2,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+MAPK signaling pathway - fly,enriched term,,,,,,,,,,,
+sem-5,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+Q16JE9,protein,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking",0,0,0,0,1,0,0,0,0
+Q16PW1,protein,"Cytoskeleton, adhesion and trafficking","Cytoskeleton, adhesion and trafficking",0,0,0,0,1,0,0,0,0
+Q16QQ8,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+GPRBOS1,protein,Signaling cascades,Signaling cascades,1,0,0,0,0,0,0,0,0
+MEF2C,protein,"Transcription, RNA binding and post-transcriptional regulation","Transcription, RNA binding and post-transcriptional regulation",0,0,1,0,0,0,0,0,0
+Positive regulation of receptor signaling pathway via JAK-STAT,enriched term,,,,,,,,,,,

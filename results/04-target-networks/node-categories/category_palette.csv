@@ -1,0 +1,10 @@
+category,column,colour
+Signaling cascades,cat_signaling,#F1C40F
+"Apoptosis, cell cycle and growth",cat_apoptosis_growth,#E74C3C
+"Transcription, RNA binding and post-transcriptional regulation",cat_transcription_rna,#E67E22
+Protein homeostasis and degradation,cat_protein_homeostasis,#8E44AD
+"Cytoskeleton, adhesion and trafficking",cat_cytoskeleton_adhesion,#27AE60
+Development and differentiation,cat_development,#2E5EAA
+Metabolism and mitochondria,cat_metabolism,#795548
+Retrotransposon / mobile element,cat_retrotransposon,#E91E9C
+Unknown / insufficient annotation,cat_unknown,#9E9E9E
