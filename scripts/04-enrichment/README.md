@@ -54,7 +54,7 @@ All of it is in `scripts/04-enrichment/`.
 | | `04-eggnog-statistics.R` | Stacks the two eggNOG runs of each species and counts how many enriched proteins got an annotation. |
 | | `05-merge-eggnog-uniprot-ann.R` | Joins the eggNOG annotation to the 7 datasets. |
 | `04-tidying-results` | `01-merging-all-per-mirna.R` | Sorts, cleans and stacks the species. Writes the `final_expanded_ann_*` tables and the annotation statistics. |
-| | `03-add-protein-names.R` | Adds the `protein_name` column. Writes the `prot_final_exp_ann_*` tables. |
+| | `02-add-protein-names.R` | Adds the `protein_name` column. Writes the `prot_final_exp_ann_*` tables. |
 
 Where things are saved:
 
@@ -209,7 +209,7 @@ An id counts as **not annotated** when it has no eggNOG row (`no_eggnog_hit`) or
 
 **01-merging-all-per-mirna.R** reads the 7 merged tables, sorts each one by `term_description` and then by `false_discovery_rate`, sets `annotation_string` to NA when it only says "Uncharacterized protein" or is a VectorBase-style id, and stacks aae and aal. It prints the annotation statistics in the console and also saves them as CSV in `01-final-expanded-ann/statistics/`.
 
-**03-add-protein-names.R** adds the `protein_name` column right after `uniprot_id`. The name is taken in this order: the STRING label (unless it looks like a VectorBase or UniProt id), then `preferred_name_eggnog`, then the `uniprot_id` itself. The tables are otherwise the same.
+**02-add-protein-names.R** adds the `protein_name` column right after `uniprot_id`. The name is taken in this order: the STRING label (unless it looks like a VectorBase or UniProt id), then `preferred_name_eggnog`, then the `uniprot_id` itself. The tables are otherwise the same.
 
 ## Settings of the external tools
 
@@ -453,7 +453,7 @@ Rscript scripts/04-enrichment/03-egg-nog-annotations/05-merge-eggnog-uniprot-ann
 
 # 5. final tables
 Rscript scripts/04-enrichment/04-tidying-results/01-merging-all-per-mirna.R
-Rscript scripts/04-enrichment/04-tidying-results/03-add-protein-names.R
+Rscript scripts/04-enrichment/04-tidying-results/02-add-protein-names.R
 ```
 
 `03-dedupe-fasta-records.py` without `--apply` only reports. Use `--apply` only after reading the report. The options of each script are explained in its header.

@@ -8,7 +8,7 @@ na [label="Set annotation_string to NA", shape=box, fillcolor="#dcebfa"];
 k [label="Keep annotation_string", shape=box, fillcolor="#dcebfa"];
 c [label="Stack aae + aal\nannotation statistics", shape=box, fillcolor="#dcebfa"];
 t1 [label="final_expanded_ann_*.csv\nall 103,140 / per_mirna 18,564 rows\nall_immune 540 / per_mirna_immune 12 rows", shape=parallelogram, fillcolor="#d9f0d9", margin="0.02,0.06"];
-p [label="03-add-protein-names.R\nprotein_name for each row", shape=box, fillcolor="#dcebfa"];
+p [label="02-add-protein-names.R\nprotein_name for each row", shape=box, fillcolor="#dcebfa"];
 q1 [label="STRING label is a name\n(not a VectorBase / UniProt-like id)?", shape=diamond, fillcolor="#fff3b8", margin="0.02,0.02"];
 n1 [label="protein_name = STRING label", shape=box, fillcolor="#dcebfa"];
 q2 [label="preferred_name_eggnog\navailable?", shape=diamond, fillcolor="#fff3b8", margin="0.02,0.02"];
