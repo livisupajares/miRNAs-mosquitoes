@@ -1,5 +1,6 @@
 # ~~~~ miRNA network cytoscape ~~~~~
 # Make input tables for cytoscape. Taken from this medium article: https://medium.com/@snippetsbio/how-to-use-cytoscape-for-making-interaction-networks-6-simple-steps-176a1e147020
+# NOTE: make sure not to have duplicated nodes (with the same preferred_name)
 
 # ==== LIBRARIES ====
 library(dplyr)
