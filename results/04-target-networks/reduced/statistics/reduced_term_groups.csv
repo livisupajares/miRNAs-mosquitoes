@@ -1,0 +1,13 @@
+network,kept_term,node_label,merged_terms,panel
+aae_g2_up_immune,mRNA 3-UTR binding,mRNA 3-UTR binding incl. mRNA regulatory element binding translation repressor activity,mRNA regulatory element binding translation repressor activity,
+aae_g2_up_immune,Regulation of actin dynamics for phagocytic cup formation and RAC1 GTPase cycle,Regulation of actin dynamics for phagocytic cup formation and RAC1 GTPase cycle,,
+aae_g3_down_immune,MAPK signaling pathway - fly,MAPK signaling pathway - fly,JNK cascade and Activated TAK1 mediates p38 MAPK activation | MAPK cascade,p1_mapk
+aae_g3_down_immune,miRNA-mediated gene silencing by inhibition of translation,miRNA-mediated gene silencing by inhibition of translation,,p5_mrna
+aae_g3_down_immune,mRNA 3-UTR binding,mRNA 3-UTR binding,,p5_mrna
+aae_g3_down_immune,Negative regulation of MAPK cascade,Negative regulation of MAPK cascade,,p1_mapk
+aae_g3_down_immune,Regulation of apoptotic process,Regulation of apoptotic process,Positive regulation of apoptotic process,p2_apoptosis
+aae_g3_down_immune,Regulation of receptor signaling pathway via STAT,Regulation of receptor signaling pathway via STAT,Positive regulation of receptor signaling pathway via JAK-STAT,p3_jakstat
+aae_g3_down_immune,Regulation of Notch signaling pathway,Regulation of Notch signaling pathway,,p4_notch
+aae_g4_down_common_immune,Regulation of receptor signaling pathway via JAK-STAT,Regulation of receptor signaling pathway via JAK-STAT,Positive regulation of receptor signaling pathway via JAK-STAT,
+aal_g2_up_immune,Retrovirus-related Pol polyprotein and DDE transposase retroviral integrase sub-family,Retrovirus-related Pol polyprotein and DDE transposase retroviral integrase sub-family,,
+aal_g2_up_immune,Reverse transcriptase RNA-dependent DNA polymerase and Ribonuclease H domain,Reverse transcriptase RNA-dependent DNA polymerase and Ribonuclease H domain,Reverse transcriptase RNA-dependent DNA polymerase,

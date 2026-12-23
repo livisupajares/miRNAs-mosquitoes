@@ -1,0 +1,9 @@
+network,panel,nodes_before,edges_before,nodes_after,edges_after,terms_after
+aae_g2_up_immune,merged,25,26,24,22,2
+aae_g3_down_immune,p1_mapk,109,147,33,33,2
+aae_g3_down_immune,p2_apoptosis,109,147,36,35,1
+aae_g3_down_immune,p3_jakstat,109,147,11,10,1
+aae_g3_down_immune,p4_notch,109,147,14,13,1
+aae_g3_down_immune,p5_mrna,109,147,20,18,2
+aae_g4_down_common_immune,merged,9,12,8,7,1
+aal_g2_up_immune,merged,38,46,37,35,2

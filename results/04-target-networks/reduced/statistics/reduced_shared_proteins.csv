@@ -1,0 +1,9 @@
+network,protein,panels
+aae_g3_down_immune,ARRB1,p1_mapk | p4_notch
+aae_g3_down_immune,CBLB,p1_mapk | p2_apoptosis | p4_notch
+aae_g3_down_immune,ERBB2,p1_mapk | p2_apoptosis
+aae_g3_down_immune,ETS1,p1_mapk | p2_apoptosis
+aae_g3_down_immune,LIN28A,p3_jakstat | p5_mrna
+aae_g3_down_immune,MAPK10,p1_mapk | p2_apoptosis
+aae_g3_down_immune,PTPN2,p1_mapk | p3_jakstat
+aae_g3_down_immune,Q17C93,p3_jakstat | p4_notch
