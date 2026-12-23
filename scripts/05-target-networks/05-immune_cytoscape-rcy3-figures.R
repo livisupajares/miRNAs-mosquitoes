@@ -151,6 +151,11 @@ for (id in network_ids) {
   message("done: ", id, " (", nrow(networks[[id]]$nodes), " nodes, ", nrow(networks[[id]]$edges), " edges)")
 }
 
+# make_style() replaces the style of the same name, and networks that were using the old one (for example those of a
+# session opened before running the script) fall back to the default style. The style is therefore applied to every
+# network of the session, so original and reduced networks look the same.
+for (net_title in getNetworkList()) setVisualStyle(style_name, network = net_title)
+
 if (save_session) {
   saveSession(file.path(path_out, session_name))
 }
