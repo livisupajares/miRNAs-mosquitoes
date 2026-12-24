@@ -1,7 +1,7 @@
 # ~~~~ immune networks drawn in Cytoscape with RCy3 (no import dialogs) ~~~~~
-# Builds the networks of 01-immune_cytoscape-miRN-network.R (and, with use_reduced = TRUE, the smaller versions made by
-# 04-immune_reduce-networks.R) directly in a running Cytoscape through RCy3 (CyREST),
-# applies the same style as the figures of the first run, and saves a Cytoscape session with the networks.
+# Builds the networks of 01-immune_cytoscape-miRN-network.R and the smaller versions made by
+# 04-immune_reduce-networks.R directly in a running Cytoscape through RCy3 (CyREST),
+# applies the same style as the figures of the first run to all of them, and saves one Cytoscape session with the networks.
 # No images are exported: look at the networks in Cytoscape and export them from there.
 # It follows the steps of the tutorial used for the tables
 # (https://medium.com/@snippetsbio/how-to-use-cytoscape-for-making-interaction-networks-6-simple-steps-176a1e147020):
@@ -20,11 +20,14 @@
 #
 # Layout: the first-run figures were arranged by hand. Here a force-directed layout is used (layout_name below);
 # nodes can still be moved by hand in Cytoscape afterwards, and the session is saved to open them there.
-# use_reduced = FALSE : the 8 original networks of script 01 (session immune_networks_rcy3.cys)
-# use_reduced = TRUE  : the reduced version of each network where script 04 made one (merged terms, aae G3 in 5 panels),
-#                       and the original network where it did not (session immune_networks_reduced_rcy3.cys)
+# Two groups (collections) are made in the same session:
+#   "Immune networks (miRNA targets)"          : the 8 original networks of script 01
+#   "Immune networks (miRNA targets, reduced)" : the reduced version of each network where script 04 made one
+#                                                 (merged terms, aae G3 in 5 panels), and the original network where it did not
+# Run it on an empty Cytoscape session (File > New > Session). The script stops if networks are already open, so that
+# nothing is added twice, and stops if the session file already exists (overwrite_session below).
 # Output (path_out):
-#   <session_name>.cys : Cytoscape session with the networks (if save_session is TRUE)
+#   <session_name>.cys : Cytoscape session with both groups (if save_session is TRUE)
 
 # ==== LIBRARIES ====
 library(dplyr)
@@ -38,17 +41,18 @@ library(RCy3)
 # ==== PATHS ====
 # Relative to the project root (open the R project / run from the repo root), same as script 01.
 path_networks <- "results/04-target-networks" # *_matching.csv and *_names.csv from script 01
-path_reduced <- "results/04-target-networks/reduced" # same files from script 04 (only used if use_reduced is TRUE)
+path_reduced <- "results/04-target-networks/reduced" # same files from script 04
 path_out <- "results/04-target-networks/cytoscape-figures"
 dir.create(path_out, recursive = TRUE, showWarnings = FALSE)
 
 # ==== SETTINGS ====
-use_reduced <- TRUE # FALSE reproduces the original 8 networks of script 01
 style_name <- "mirna-enrichment-immune"
-collection_name <- if (use_reduced) "Immune networks (miRNA targets, reduced)" else "Immune networks (miRNA targets)"
+collection_original <- "Immune networks (miRNA targets)"
+collection_reduced <- "Immune networks (miRNA targets, reduced)"
 layout_name <- "force-directed" # any layout of layoutNetwork(), e.g. "attribute-circle", "circular", "grid"
 save_session <- TRUE
-session_name <- if (use_reduced) "immune_networks_reduced_rcy3" else "immune_networks_rcy3"
+session_name <- "immune_networks_rcy3"
+overwrite_session <- FALSE # TRUE replaces a session file of the same name
 
 # Style values of the first run
 type_levels <- c("protein", "enriched term", "miRNA")
@@ -56,34 +60,44 @@ fill_colours <- c("#AEE0F4", "#F5C2E7", "#B3F7AF") # blue, pink, green
 shapes <- c("ELLIPSE", "ROUND_RECTANGLE", "DIAMOND")
 widths <- c(85, 200, 200) # nodes of the same type share the size
 heights <- c(55, 55, 55)
+label_widths <- c(80, 200, 200) # label wraps onto a second line at this width; protein labels such as "HSP90AB1 (RP20_CCG025714)" are wider than the node
 
 # ==== CHECK CYTOSCAPE ====
 cytoscapePing() # stops with a message if Cytoscape is not open
 print(cytoscapeVersionInfo())
+
+# Networks already open would be mixed with the new ones (and a style made below would replace the style they use)
+open_networks <- tryCatch(getNetworkList(), error = function(e) character(0))
+if (length(open_networks[nzchar(open_networks)]) > 0) {
+  stop("Cytoscape already has networks open. Start an empty session (File > New > Session) and run the script again.")
+}
+session_file <- file.path(path_out, paste0(session_name, ".cys"))
+if (save_session && file.exists(session_file) && !overwrite_session) {
+  stop(session_file, " already exists. Move it, change session_name, or set overwrite_session <- TRUE.")
+}
 
 # ==== READ THE TABLES ====
 list_ids <- function(folder) {
   str_remove(list.files(folder, pattern = "_matching\\.csv$"), "_matching\\.csv$")
 }
 original_ids <- list_ids(path_networks)
-stopifnot(length(original_ids) > 0)
-network_folder <- setNames(rep(path_networks, length(original_ids)), original_ids)
-if (use_reduced) {
-  # a network is replaced by its reduced version(s) when script 04 made them: <id>_merged or <id>_<panel>
-  stopifnot(dir.exists(path_reduced))
-  reduced_ids <- list_ids(path_reduced)
-  stopifnot(length(reduced_ids) > 0)
-  replaced <- original_ids[vapply(original_ids, function(id) any(startsWith(reduced_ids, paste0(id, "_"))), logical(1))]
-  network_folder <- c(
-    network_folder[setdiff(original_ids, replaced)],
-    setNames(rep(path_reduced, length(reduced_ids)), reduced_ids)
-  )
-}
-network_ids <- sort(names(network_folder))
+stopifnot(length(original_ids) > 0, dir.exists(path_reduced))
+reduced_ids <- list_ids(path_reduced)
+stopifnot(length(reduced_ids) > 0)
+# a network is replaced by its reduced version(s) when script 04 made them: <id>_merged or <id>_<panel>
+replaced <- original_ids[vapply(original_ids, function(id) any(startsWith(reduced_ids, paste0(id, "_"))), logical(1))]
+kept_ids <- setdiff(original_ids, replaced)
 
-read_network <- function(id) {
-  names_file <- file.path(network_folder[[id]], paste0(id, "_names.csv"))
-  matching_file <- file.path(network_folder[[id]], paste0(id, "_matching.csv"))
+# folder of the tables of each network, for each group
+group_folder <- list(
+  setNames(rep(path_networks, length(original_ids)), original_ids),
+  c(setNames(rep(path_networks, length(kept_ids)), kept_ids), setNames(rep(path_reduced, length(reduced_ids)), reduced_ids))
+)
+names(group_folder) <- c(collection_original, collection_reduced)
+
+read_network <- function(id, folder) {
+  names_file <- file.path(folder, paste0(id, "_names.csv"))
+  matching_file <- file.path(folder, paste0(id, "_matching.csv"))
   stopifnot(file.exists(names_file), file.exists(matching_file))
 
   nodes <- read_csv(names_file, col_types = cols(.default = "c"), na = character())
@@ -98,7 +112,10 @@ read_network <- function(id) {
 
   list(nodes = as.data.frame(nodes), edges = as.data.frame(edges))
 }
-networks <- setNames(lapply(network_ids, read_network), network_ids)
+networks <- lapply(group_folder, function(folder) {
+  ids <- sort(names(folder))
+  setNames(lapply(ids, function(id) read_network(id, folder[[id]])), ids)
+})
 
 # ==== STYLE ====
 # Arrow of the "interacts with" edges: at the protein end (the source), as in the first run.
@@ -132,30 +149,32 @@ make_style <- function() {
       mapVisualProperty("NODE_FILL_COLOR", "type", "d", type_levels, fill_colours),
       mapVisualProperty("NODE_SHAPE", "type", "d", type_levels, shapes),
       mapVisualProperty("NODE_WIDTH", "type", "d", type_levels, widths),
-      mapVisualProperty("NODE_HEIGHT", "type", "d", type_levels, heights)
+      mapVisualProperty("NODE_HEIGHT", "type", "d", type_levels, heights),
+      mapVisualProperty("NODE_LABEL_WIDTH", "type", "d", type_levels, label_widths)
     )
   )
   lockNodeDimensions(FALSE, style_name) # width and height are set separately
 }
 
 # ==== BUILD AND DRAW ====
-for (id in network_ids) {
-  createNetworkFromDataFrames(
-    nodes = networks[[id]]$nodes, edges = networks[[id]]$edges,
-    title = id, collection = collection_name
-  )
-  if (id == network_ids[1]) make_style()
-  setVisualStyle(style_name)
-  layoutNetwork(layout_name)
-  fitContent()
-  message("done: ", id, " (", nrow(networks[[id]]$nodes), " nodes, ", nrow(networks[[id]]$edges), " edges)")
+# Every call names the network by its SUID: titles are not unique (the networks without a reduced version are in both groups).
+net_suids <- c()
+for (collection in names(networks)) {
+  for (id in names(networks[[collection]])) {
+    net <- networks[[collection]][[id]]
+    suid <- createNetworkFromDataFrames(nodes = net$nodes, edges = net$edges, title = id, collection = collection)
+    if (length(net_suids) == 0) make_style()
+    setVisualStyle(style_name, network = suid)
+    layoutNetwork(layout_name, network = suid)
+    fitContent(network = suid)
+    net_suids <- c(net_suids, suid)
+    message("done: ", collection, " / ", id, " (", nrow(net$nodes), " nodes, ", nrow(net$edges), " edges)")
+  }
 }
 
-# make_style() replaces the style of the same name, and networks that were using the old one (for example those of a
-# session opened before running the script) fall back to the default style. The style is therefore applied to every
-# network of the session, so original and reduced networks look the same.
-for (net_title in getNetworkList()) setVisualStyle(style_name, network = net_title)
+# The style is applied once more to every network of the session, so that all of them look the same.
+for (suid in net_suids) setVisualStyle(style_name, network = suid)
 
 if (save_session) {
-  saveSession(file.path(path_out, session_name))
+  saveSession(session_file)
 }
