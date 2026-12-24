@@ -15,7 +15,7 @@
 # Run it from the project root (the folder with the .Rproj), e.g. source("scripts/05-target-networks/05-immune_cytoscape-rcy3-figures.R").
 #
 # Style values (colours, shapes, sizes, label width, arrow) are the ones of the style used in the first run
-# (session enrichment_and_target.cys, style "default"). Node labels = the `name` column, shown as text without quotes
+# (session enrichment_and_target.cys, style "default"). Node labels = the `label` column (the `name` with line breaks inside the RP20 identifiers), shown as text without quotes
 # (long enriched terms are wrapped at the label width).
 #
 # Layout: the first-run figures were arranged by hand. Here a force-directed layout is used (layout_name below);
@@ -102,7 +102,12 @@ read_network <- function(id, folder) {
 
   nodes <- read_csv(names_file, col_types = cols(.default = "c"), na = character())
   stopifnot(identical(names(nodes), c("name", "type")), all(nodes$type %in% type_levels), !anyDuplicated(nodes$name))
-  nodes <- nodes %>% transmute(id = name, type)
+  # `label` is the text shown on the node: the name, with line breaks inside protein names of the form "SYMBOL (RP20_ID)"
+  # so that the identifier fits in the node ("SYMBOL", "(RP20_", "ID)"). The `name` column is not changed.
+  nodes <- nodes %>% transmute(
+    id = name, type,
+    label = if_else(type == "protein", str_replace(name, " \\((RP20_)", "\n(\\1\n"), name)
+  )
 
   # first column = protein (source), second column = enriched term or miRNA (target)
   raw <- read_csv(matching_file, col_types = cols(.default = "c"), na = character())
@@ -145,7 +150,7 @@ make_style <- function() {
       EDGE_TARGET_ARROW_SHAPE = "NONE"
     ),
     mappings = list(
-      mapVisualProperty("NODE_LABEL", "name", "p"),
+      mapVisualProperty("NODE_LABEL", "label", "p"),
       mapVisualProperty("NODE_FILL_COLOR", "type", "d", type_levels, fill_colours),
       mapVisualProperty("NODE_SHAPE", "type", "d", type_levels, shapes),
       mapVisualProperty("NODE_WIDTH", "type", "d", type_levels, widths),
