@@ -48,15 +48,15 @@ min_fields <- 3 # a node with fewer informative annotation fields than this is "
 # column = column name in Cytoscape (short, numeric 0/1). colour = same colour in the Cytoscape pie and in the legend.
 categories <- tribble(
   ~short, ~category, ~colour,
-  "signaling", "Signaling cascades", "#F1C40F",
-  "apoptosis_growth", "Apoptosis, cell cycle and growth", "#E74C3C",
-  "transcription_rna", "Transcription, RNA binding and post-transcriptional regulation", "#E67E22",
-  "protein_homeostasis", "Protein homeostasis and degradation", "#8E44AD",
-  "cytoskeleton_adhesion", "Cytoskeleton, adhesion and trafficking", "#27AE60",
-  "development", "Development and differentiation", "#2E5EAA",
-  "metabolism", "Metabolism and mitochondria", "#795548",
-  "retrotransposon", "Retrotransposon / mobile element", "#E91E9C",
-  "unknown", "Unknown / insufficient annotation", "#9E9E9E"
+  "signaling", "Signaling cascades", "#FFF163",
+  "apoptosis_growth", "Apoptosis, cell cycle and growth", "#FF8C92",
+  "transcription_rna", "Transcription, RNA binding and post-transcriptional regulation", "#FFAC63",
+  "protein_homeostasis", "Protein homeostasis and degradation", "#D88CFF",
+  "cytoskeleton_adhesion", "Cytoskeleton, adhesion and trafficking", "#72B68F",
+  "development", "Development and differentiation", "#7B94BC",
+  "metabolism", "Metabolism and mitochondria", "#9F7D71",
+  "retrotransposon", "Retrotransposon / mobile element", "#ED67B6",
+  "unknown", "Unknown / insufficient annotation", "#C9C2C2"
 ) %>%
   mutate(column = paste0("cat_", short))
 cat_retro <- "Retrotransposon / mobile element"
