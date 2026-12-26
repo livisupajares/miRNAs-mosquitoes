@@ -1,5 +1,14 @@
-# ~~~~~~ FOLD ENRICHMENT ~~~~~
-# This script is made to create a dispersion graph of the fold enrichment (STRINGDB) of ALL Aedes aegypti and Aedes albopictus up-regulated and common miRNAs with targets.
+# ~~~~~~ FDR PLOTS OF IMMUNE-RELATED ENRICHED TERMS ~~~~~
+# This script makes the dispersion (lollipop) graphs of the false discovery rate (STRINGDB) of the immune-related
+# ("immune+") enriched terms of the predicted targets of the DENV-2 responsive miRNAs of Aedes aegypti and Aedes albopictus.
+# One graph per group; G1 is not used (the same enrichments appear in G2 and G3).
+#   Main figures        : aae G2, aae G3, aae G4, aal G2, aal G3, aal-miR-87 (G6)
+#   Supplementary figure: the weak enrichments (aal-miR-970-3p and aal-miR-998, G6), see `weak_mirnas` below
+# The terms are the ones of the tab "paper immune enrich" of the document "STRINGdb parameters 05 Dic 2026" (24 terms):
+# rows of the fused STRING tables with is_immune_non_domain == "yes" in groups G2, G3 and G4 (all-stringdb.csv)
+# and G6 (per-mirna-stringdb.csv). The script stops if this does not give 24 terms.
+# Run it from the repository root, because the paths are relative.
+# Output: one .pdf per figure in path_fig, and results/05-lollipop-charts/fdr_plot_data.csv (every plotted value and the figure it is in)
 
 # Source utils functions and import libraries
 # library(ggplot2)
@@ -8,178 +17,160 @@ library(scales)
 library(dplyr)
 library(stringr)
 
+# ==== Paths ====
+path_in <- "results/03-enrichment/03-fused-enrichments-by-species"
+path_fig <- "figures/fdr-plots"
+dir.create(path_fig, recursive = TRUE, showWarnings = FALSE)
+
+# ==== Settings ====
+groups_used <- c("G2", "G3", "G4") # groups of all-stringdb.csv (G1 is left out)
+mirna_groups_used <- "G6" # groups of per-mirna-stringdb.csv
+# Weak enrichments (very few nodes that are near-identical gene copies): they go in the supplementary figure
+weak_mirnas <- c("aal-miR-970-3p", "aal-miR-998")
+label_width <- 30 # characters per line of a term label
+
 # ==== Load enrichment results ====
 ## Import .csv files
-# All before filtering
-all <- read.csv("results/02-enrichment/07-tidying-results/03-final-enrichment/final_enrichment_all.csv")
-per_mirna <- read.csv("results/02-enrichment/07-tidying-results/03-final-enrichment/final_enrichment_per_mirna.csv")
+all <- read.csv(file.path(path_in, "all-stringdb.csv"))
+per_mirna <- read.csv(file.path(path_in, "per-mirna-stringdb.csv"))
 
 # ==== Add -LogFDR column ======
-per_mirna <- per_mirna |> mutate("neg_log_fdr" = -log(false_discovery_rate))
-
 # -log(fdr)
 all <- all |> mutate("neg_log_fdr" = -log(false_discovery_rate))
-
-# ==== Arrange data frame by fold_enrichment/signal =====
-## STRING DB
-# All
-all <- all |>
-  group_by(species) |>
-  group_by(category_of_interest) |>
-  arrange(desc(signal), .by_group = TRUE)
-
-# per-mirna
-per_mirna <- per_mirna |>
-  group_by(species) |>
-  group_by(category_of_interest) |>
-  arrange(desc(signal), .by_group = TRUE)
+per_mirna <- per_mirna |> mutate("neg_log_fdr" = -log(false_discovery_rate))
 
 # ======== FILTER DATA ========
-## Aedes aegypti
-# See how many distinct datasets are there for Aedes aegypti only
-aegypti_immune <- all |>
-  dplyr::filter(species == "Aedes aegypti", category_of_interest == "immune")
+# Immune-related terms (domain-only terms are not included), groups used
+immune_all <- all |>
+  dplyr::filter(group %in% groups_used, is_immune_non_domain == "yes")
+immune_per_mirna <- per_mirna |>
+  dplyr::filter(group %in% mirna_groups_used, is_immune_non_domain == "yes")
 
-## Aedes albopictus
-# Fuse all and per-miRNA for Aedes albopictus visualization
-albopictus_immune <- dplyr::bind_rows(
-  all |>
-    dplyr::filter(species == "Aedes albopictus", , category_of_interest == "immune"),
-  per_mirna |>
-    dplyr::filter(species == "Aedes albopictus", , category_of_interest == "immune")
-)
+immune <- dplyr::bind_rows(immune_all, immune_per_mirna) |>
+  mutate(
+    weak = !is.na(mirna) & mirna %in% weak_mirnas,
+    # "Mixed, incl." is removed from the term names, as in the network tables; per-miRNA terms start with the miRNA
+    term_label = str_remove(term_description, "^Mixed, incl\\. "),
+    term_label = if_else(is.na(mirna), term_label, paste0(mirna, ": ", term_label)),
+    term_label = str_wrap(term_label, label_width)
+  )
+stopifnot(nrow(immune) == 24)
+
 
 # ======== PLOTS ========
-# Aedes aegypti
-aegypti_immune |>
-  tidyplot(x = false_discovery_rate, y = term_description, color = neg_log_fdr) |>
-  add_data_points() |>
-  add_mean_bar(width = 0.01) |>
-  add_title("Immune-related Enriched Terms from Aedes aegypti miRNA targets in all up-regulated and \ncommon down-regulated miRNAs (GO Biological Process)") |>
-  rename_y_axis_labels(new_names = c("Regulation of receptor signaling pathway via JAK-STAT" = "Regulation of receptor \nsignaling pathway via \nJAK-STAT")) |>
-  adjust_x_axis(title = "False discovery rate") |>
-  adjust_y_axis(title = "Term Description") |>
-  adjust_legend_title("-log(FDR)") |>
-  adjust_colors(colors_diverging_blue2red) |>
-  save_plot("/Users/skinofmyeden/Documents/01-livs/20-work/upch-asistente-investigacion/miRNA-targets-fa5/figures-manuscript/aae-immune-all.pdf")
-# split_plot(by = mirna_expression)
+# Broken x-axis (optional, brk = c(a, b)): the axis is shown from 0 to a and from b to the largest value, the part
+# between a and b is cut out and marked with "//". The two parts have different scales: 0-a is enlarged so that the
+# smallest FDR values can be told apart from the axis (left_share = fraction of the axis used by 0-a).
+broken_axis <- function(brk, xmax, left_share = 0.3, gap_share = 0.05) {
+  a <- brk[1]; b <- brk[2]
+  kl <- left_share * (xmax - b) / (1 - left_share - gap_share) / a # scale factor of the 0-a part
+  w <- gap_share * (xmax - b) / (1 - left_share - gap_share) # visual width of the cut
+  fwd <- function(x) ifelse(x <= a, kl * x, ifelse(x < b, kl * a + w * (x - a) / (b - a), kl * a + w + (x - b)))
+  inv <- function(y) ifelse(y <= kl * a, y / kl, ifelse(y < kl * a + w, a + (y - kl * a) * (b - a) / w, b + (y - kl * a - w)))
+  list(trans = scales::new_transform("broken", fwd, inv), a = a, b = b)
+}
 
-## Aedes albopictus
-# Due to the long range of -log(FDR), create breaks that cover the range nicely like in Aedes aegypti using the scales package.
+# One lollipop graph; terms are sorted by FDR (lowest on top)
+plot_fdr <- function(data, title, file, brk = NULL, brk_ticks = NULL, x_ticks = NULL) {
+  data <- data |>
+    mutate(term_label = factor(term_label, levels = unique(term_label[order(false_discovery_rate, decreasing = TRUE)])))
+  # Figure height grows with the number of terms (labels wrap onto several lines); width is the tidyplots default
+  plot_height <- max(50, 9 * nrow(data)) # mm
+  plt <- data |>
+    tidyplot(x = false_discovery_rate, y = term_label, color = neg_log_fdr, height = plot_height) |>
+    # thin grey stem and dark point outline below the coloured ones, so that near-white values (the middle of the
+    # blue-to-red scale) stay visible; they have no mapped colour, so the legend is not affected
+    add(ggplot2::geom_segment(
+      ggplot2::aes(x = 0, xend = false_discovery_rate, y = term_label, yend = term_label),
+      colour = "grey60", linewidth = 0.25
+    )) |>
+    add(ggplot2::geom_point(colour = "grey30", size = 1.9)) |>
+    add_data_points() |>
+    add_mean_bar(width = 0.01) |>
+    add_title(title) |>
+    adjust_x_axis(title = "False discovery rate") |>
+    adjust_y_axis(title = "Term Description") |>
+    adjust_legend_title("-log(FDR)") |>
+    adjust_colors(colors_diverging_icefire,
+      breaks = breaks_extended(6),
+      labels = number_format(accuracy = 0.01)
+    )
+  if (!is.null(brk)) {
+    ba <- broken_axis(brk, xmax = max(data$false_discovery_rate) * 1.05)
+    ticks <- c(0, brk[1] * 2 / 3, pretty(c(brk[2], max(data$false_discovery_rate)), n = 2))
+    ticks <- ticks[ticks <= max(data$false_discovery_rate) * 1.05 & !(ticks > brk[1] & ticks < brk[2])]
+    if (!is.null(brk_ticks)) ticks <- brk_ticks # x-axis ticks set by hand for this figure
+    plt <- plt |>
+      adjust_x_axis(
+        title = "False discovery rate", transform = ba$trans, breaks = ticks,
+        labels = function(x) ifelse(x == 0, "0", ifelse(x < 1e-4, formatC(x, format = "f", digits = 5), formatC(x, format = "f", digits = 4)))
+      ) |>
+      # the x axis line is drawn by hand so that it is interrupted at the break, with "//" written on it
+      add(ggplot2::theme(axis.line.x = ggplot2::element_blank())) |>
+      add(ggplot2::coord_cartesian(clip = "off")) |>
+      add(ggplot2::annotate("segment", x = -Inf, xend = brk[1] + 0.2 * diff(brk), y = -Inf, yend = -Inf, linewidth = 0.25)) |>
+      add(ggplot2::annotate("segment", x = brk[1] + 0.8 * diff(brk), xend = Inf, y = -Inf, yend = -Inf, linewidth = 0.25)) |>
+      add(ggplot2::annotate("text", x = mean(brk), y = -Inf, label = "//", vjust = 0.5, size = 3.5))
+  }
+  if (is.null(brk) && !is.null(x_ticks)) {
+    # x-axis ticks set by hand (fewer ticks, so that the labels do not overlap)
+    plt <- plt |> adjust_x_axis(
+      title = "False discovery rate", breaks = x_ticks,
+      labels = function(x) ifelse(x == 0, "0", formatC(x, format = "f", digits = 5))
+    )
+  }
+  save_plot(plt, file.path(path_fig, paste0(file, ".pdf")))
+}
 
-albopictus_immune |>
-  tidyplot(x = false_discovery_rate, y = term_description, color = neg_log_fdr) |>
-  add_data_points() |>
-  add_mean_bar(width = 0.01) |>
-  add_title("Immune-related Enriched Terms from Aedes albopictus miRNA targets \nin up-regulated miRNAs (Local Network Cluster)") |>
-  rename_y_axis_labels(new_names = c("DDE transposase retroviral integrase sub-family, and Reverse transcriptase/Diguanylate cyclase domain" = "DDE transposase retroviral \nintegrase sub-family, \nand Reverse transcriptase\n/Diguanylate cyclase domain", "Mixed, incl. Reverse transcriptase (RNA-dependent DNA polymerase), and Multifunctional anion exchangers" = "Reverse transcriptase \n(RNA-dependent DNA polymerase), \nand Multifunctional anion exchangers", "Mixed, incl. Attenuation phase, and Cyclosporin A binding" = "Attenuation phase, \nand Cyclosporin A binding", "Endonuclease-reverse transcriptase" = "Endonuclease-reverse \ntranscriptase")) |>
-  adjust_x_axis(title = "False discovery rate") |>
-  adjust_y_axis(title = "Term Description") |>
-  adjust_legend_title("-log(FDR)") |>
-  adjust_colors(colors_diverging_blue2red,
-    breaks = breaks_extended(6),
-    labels = number_format(accuracy = 0.01)
-  ) |>
-  save_plot("/Users/skinofmyeden/Documents/01-livs/20-work/upch-asistente-investigacion/miRNA-targets-fa5/figures-manuscript/aal-immune-all-per-mirna2.pdf")
-# split_plot(by = mirna)
-
-###############################################
-# DEBUGGING CODE - TO BE REMOVED LATER #
-# ###############################################
-
-albopictus_immune_sample <- as.data.frame(albopictus_immune |>
-  dplyr::select(term_description, false_discovery_rate, neg_log_fdr))
-
-aegypti_immune_sample <- as.data.frame(aegypti_immune |>
-  dplyr::select(term_description, false_discovery_rate, neg_log_fdr))
-
-# Debuggin 2. Minimal example:
-library(tidyplots)
-
-# Akin to Aedes aegypti
-
-df1 <- data.frame(
-  term_description = c("Term 1", "Term 2"),
-  false_discovery_rate = c(0.0093, 0.0097),
-  neg_log_fdr = c(4.677741, 4.635629) # Range: ~0.04
+# Main figures (G1 and the weak enrichments are not included)
+figures <- list(
+  list(
+    file = "aae_g2_up_immune_fdr", species = "Aedes aegypti", group = "G2", mirna = NA,
+    title = "Immune-related Enriched Terms from Aedes aegypti miRNA targets \nin up-regulated miRNAs (G2, all targets)"
+  ),
+  list(
+    file = "aae_g3_down_immune_fdr", species = "Aedes aegypti", group = "G3", mirna = NA, brk = c(0.00055, 0.00065), brk_ticks = c(0, 0.0004, 0.002, 0.004),
+    title = "Immune-related Enriched Terms from Aedes aegypti miRNA targets \nin down-regulated miRNAs (G3, all targets)"
+  ),
+  list(
+    file = "aae_g4_common_immune_fdr", species = "Aedes aegypti", group = "G4", mirna = NA,
+    title = "Immune-related Enriched Terms from Aedes aegypti miRNA targets \nin common miRNAs (G4, all down-regulated)"
+  ),
+  list(
+    file = "aal_g2_up_immune_fdr", species = "Aedes albopictus", group = "G2", mirna = NA, brk = c(0.00003, 0.0009),
+    title = "Immune-related Enriched Terms from Aedes albopictus miRNA targets \nin up-regulated miRNAs (G2, all targets)"
+  ),
+  list(
+    file = "aal_g3_down_immune_fdr", species = "Aedes albopictus", group = "G3", mirna = NA,
+    title = "Immune-related Enriched Terms from Aedes albopictus miRNA targets \nin down-regulated miRNAs (G3, all targets)"
+  ),
+  list(
+    file = "aal_g6_miR-87_up_immune_fdr", species = "Aedes albopictus", group = "G6", mirna = "aal-miR-87", x_ticks = c(0, 0.00005, 0.0001),
+    title = "Immune-related Enriched Terms from Aedes albopictus miRNA targets \nof aal-miR-87 (G6, up-regulated)"
+  ),
+  # Supplementary figure: weak enrichments
+  list(
+    file = "aal_g6_weak_supplementary_fdr", species = "Aedes albopictus", group = "G6", mirna = weak_mirnas,
+    title = "Weak enrichments of Aedes albopictus miRNA targets \nof aal-miR-970-3p and aal-miR-998 (G6, up-regulated)"
+  )
 )
 
-# Df1 range of -log(fdr) is very small: 0.042112 difference between max and min
-# Range calculation
-range(df1$neg_log_fdr) # Difference: 0.042112
+plotted <- list()
+for (f in figures) {
+  d <- immune |> dplyr::filter(species == f$species, group == f$group)
+  if (!all(is.na(f$mirna))) d <- d |> dplyr::filter(mirna %in% f$mirna) else d <- d |> dplyr::filter(is.na(mirna))
+  stopifnot(nrow(d) > 0)
+  # the weak enrichments are only in the supplementary figure, and the supplementary figure only holds them
+  stopifnot(all(d$weak == (f$file == "aal_g6_weak_supplementary_fdr")))
+  plot_fdr(d, f$title, f$file, brk = f$brk, brk_ticks = f$brk_ticks, x_ticks = f$x_ticks) # f$brk is NULL when the figure has no broken axis
+  plotted[[f$file]] <- d |> mutate(figure = f$file)
+}
 
-df1 |>
-  tidyplot(x = false_discovery_rate, y = term_description, color = neg_log_fdr) |>
-  add_data_points() |>
-  add_mean_bar(width = 0.01) |>
-  adjust_colors(colors_diverging_blue2red)
-
-# Legend shows decimals automatically (correct)
-
-# Akin to Aedes albopictus
-
-df2 <- data.frame(
-  term_description = c("Term 1", "Term 2", "Term 3", "Term 4"),
-  false_discovery_rate = c(0.00670, 0.00037, 0.00600, 0.00480),
-  neg_log_fdr = c(5.005648, 7.902008, 5.115996, 5.339139) # Range: ~2.9
-)
-
-# Df2 range of -log(fdr) is bigger than df1: 2.89636 difference between max and min
-range(df2$neg_log_fdr) # Difference: 2.89636
-
-df2 |>
-  tidyplot(x = false_discovery_rate, y = term_description, color = neg_log_fdr) |>
-  add_data_points() |>
-  add_mean_bar(width = 0.01) |>
-  adjust_legend_title("-log(FDR)") |>
-  adjust_colors(colors_diverging_blue2red)
-
-# -------------
-
-# Workaround of explicitely adding breaks and labels in df2 does show the decimals but it won't show 4 breaks just 2:
-
-min_fdr <- min(df2$neg_log_fdr)
-max_fdr <- max(df2$neg_log_fdr)
-
-# Create 4 breaks
-legend_breaks <- seq(floor(min_fdr * 100) / 100, ceiling(max_fdr * 100) / 100, length.out = 4)
-
-print(legend_breaks) # 5.00 5.97 6.94 7.91
-
-# Format labels with 2 decimal place based on legend_breaks
-legend_labels <- sprintf("%.2f", legend_breaks)
-
-df2 |>
-  tidyplot(x = false_discovery_rate, y = term_description, color = neg_log_fdr) |>
-  add_data_points() |>
-  add_mean_bar(width = 0.01) |>
-  adjust_legend_title("-log(FDR)") |>
-  adjust_colors(colors_diverging_blue2red,
-    breaks = breaks_extended(6),
-    labels = number_format(accuracy = 0.01)
-  )
-
-# --------------------------------
-# Using the scales package to overrride the default legend formatting which is given by ggplot2
-# requesting 5 breaks gives you 2
-# requesting 6 breaks gives you 5, PERFECT!!!
-df2 |>
-  tidyplot(x = false_discovery_rate, y = term_description, color = neg_log_fdr) |>
-  add_data_points() |>
-  add_mean_bar(width = 0.01) |>
-  adjust_legend_title("-log(FDR)") |>
-  adjust_colors(colors_diverging_blue2red,
-    breaks = breaks_extended(6),
-    labels = number_format(accuracy = 0.01)
-  )
-
-# forcing 4 breaks, looks BAD!!!
-df2 |>
-  tidyplot(x = false_discovery_rate, y = term_description, color = neg_log_fdr) |>
-  add_data_points() |>
-  add_mean_bar(width = 0.01) |>
-  adjust_legend_title("-log(FDR)") |>
-  adjust_colors(colors_diverging_blue2red,
-    breaks = function(x) seq(min(x), max(x), length.out = 4),
-    labels = number_format(accuracy = 0.01)
-  )
+# Every plotted value, with the figure it is in
+plotted <- dplyr::bind_rows(plotted) |>
+  select(figure, species, group, mirna, term_ID, term_description, observed_gene_count, background_gene_count,
+         false_discovery_rate, neg_log_fdr)
+stopifnot(nrow(plotted) == nrow(immune)) # every term is in exactly one figure
+path_res <- file.path("results", "05-lollipop-charts")
+dir.create(path_res, recursive = TRUE, showWarnings = FALSE)
+write.csv(plotted, file.path(path_res, "fdr_plot_data.csv"), row.names = FALSE)
