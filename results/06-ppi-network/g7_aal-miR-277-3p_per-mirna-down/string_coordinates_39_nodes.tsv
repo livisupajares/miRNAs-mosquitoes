@@ -1,0 +1,40 @@
+#node	identifier	x_position	y_position	color	annotation
+RP20_CCG001108	7160.A0A182G204	0.4238461538461539	0.3066787003610108	rgb(121,239,117)	Uncharacterized protein.
+RP20_CCG003540	7160.A0A182H7Y3	0.6001538461538461	0.7193140794223828	rgb(255,175,101)	Pyruvate carboxyltransferase domain-containing protein.
+RP20_CCG004025	7160.A0A182G6H9	0.5595384615384615	0.4528880866425993	rgb(117,239,173)	Uncharacterized protein.
+RP20_CCG004387	7160.A0A182G737	0.4349230769230769	0.6575812274368232	rgb(239,132,117)	Uncharacterized protein.
+RP20_CCG004562	7160.A0A182G7D3	0.3933846153846154	0.4236462093862816	rgb(239,177,117)	Homeobox domain-containing protein.
+RP20_CCG005757	7160.A0A182G9I1	0.5013846153846153	0.7306859205776174	rgb(239,192,117)	N2227 domain-containing protein.
+RP20_CCG006304	7160.A0A182GAE2	0.4016923076923077	0.7306859205776174	rgb(239,147,117)	Uncharacterized protein.
+RP20_CCG007208	7160.A0A182GBY2	0.5263076923076924	0.27743682310469314	rgb(117,230,239)	G_PROTEIN_RECEP_F1_2 domain-containing protein.
+RP20_CCG007353	7160.A0A182GC70	0.6260000000000001	0.27743682310469314	rgb(181,239,117)	Uncharacterized protein.
+RP20_CCG007390	7160.A0A182GC94	0.6426153846153847	0.3505415162454874	rgb(14,178,0)	L-type lectin-like domain-containing protein.
+RP20_CCG007477	7160.A0A182GCG2	0.6426153846153847	0.5990974729241878	rgb(150,101,255)	MFS domain-containing protein; Belongs to the major facilitator superfamily. Sugar transporter (TC 2.A.1.1) family.
+RP20_CCG007813	7160.A0A023ESJ5	0.4616923076923077	0.4951263537906137	rgb(117,239,128)	Actin-related protein 2; ATP-binding component of the Arp2/3 complex, a multiprotein complex that mediates actin polymerization upon stimulation by nucleation-promoting factor (NPF). The Arp2/3 complex mediates the formation of branched actin networks in the cytoplasm, providing the force for cell motility. Seems to contact the pointed end of the daughter actin filament.
+RP20_CCG008046	7160.A0A182GDI3	0.36015384615384616	0.5942238267148016	rgb(117,239,188)	Coronin; Belongs to the WD repeat coronin family.
+RP20_CCG008617	7160.A0A182GEP3	0.6675384615384615	0.8655234657039712	rgb(239,237,117)	Acyl-coenzyme A oxidase; Belongs to the acyl-CoA oxidase family.
+RP20_CCG009132	7160.A0A182GFQ8	0.36015384615384616	0.4967509025270758	rgb(211,239,117)	alpha-1,2-Mannosidase; Belongs to the glycosyl hydrolase 47 family.
+RP20_CCG009367	7160.A0A182GG74	0.6592307692307693	0.4236462093862816	rgb(187,255,101)	Sidoreflexin.
+RP20_CCG009621	7160.A0A182GGQ6	0.3435384615384615	0.23357400722021665	rgb(117,215,239)	Reverse transcriptase domain-containing protein.
+RP20_CCG009668	7160.A0A182GGU3	0.6675384615384615	0.4967509025270758	rgb(117,239,143)	Uncharacterized protein.
+RP20_CCG009711	7160.A0A182GGY1	0.5678461538461539	0.8037906137184117	rgb(255,0,0)	Uncharacterized protein.
+RP20_CCG009910	7160.A0A182GHC2	0.5678461538461539	0.5406137184115524	rgb(239,207,117)	Uncharacterized protein.
+RP20_CCG010168	7160.A0A182GHT4	0.46815384615384614	0.8037906137184117	rgb(117,239,234)	ANK_REP_REGION domain-containing protein.
+RP20_CCG010191	7160.A0A182GHV3	0.36846153846153845	0.8037906137184117	rgb(101,255,163)	AA_TRNA_LIGASE_II_ALA domain-containing protein; Catalyzes the attachment of alanine to tRNA(Ala) in a two- step reaction: alanine is first activated by ATP to form Ala-AMP and then transferred to the acceptor end of tRNA(Ala). Also edits incorrectly charged tRNA(Ala) via its editing domain.
+RP20_CCG010820	7160.A0A182GJ60	0.3352307692307692	0.6575812274368232	rgb(117,200,239)	Uncharacterized protein.
+RP20_CCG011856	7160.A0A182GL85	0.5013846153846153	0.20433212996389893	rgb(239,162,117)	Uncharacterized protein.
+RP20_CCG012725	7160.A0A182GMZ1	0.6010769230769232	0.20433212996389893	rgb(117,239,218)	Uncharacterized protein.
+RP20_CCG012982	7160.A0A182GNJ5	0.3186153846153846	0.3505415162454874	rgb(117,185,239)	Uncharacterized protein.
+RP20_CCG013111	7160.A0A023EFH1	0.5410769230769231	0.3489169675090253	rgb(101,199,255)	MICOS complex subunit MIC13; Component of the MICOS complex, a large protein complex of the mitochondrial inner membrane that plays crucial roles in the maintenance of crista junctions, inner membrane architecture, and formation of contact sites to the outer membrane.
+RP20_CCG014769	7160.A0A182GS42	0.7007692307692308	0.1604693140794224	rgb(166,239,117)	Uncharacterized protein.
+RP20_CCG014956	7160.A0A182GSH6	0.7007692307692308	0.6722021660649821	rgb(239,222,117)	Integrase catalytic domain-containing protein.
+RP20_CCG015229	7160.A0A182GT09	0.7007692307692308	0.7453068592057762	rgb(117,239,158)	Uncharacterized protein.
+RP20_CCG015582	7160.A0A182GTN5	0.30200000000000005	0.7306859205776174	rgb(0,28,178)	CRAL-TRIO domain-containing protein.
+RP20_CCG016227	7160.A0A182GV04	0.30200000000000005	0.1604693140794224	rgb(178,171,0)	Uncharacterized protein.
+RP20_CCG017552	7160.A0A182GXE6	0.4016923076923077	0.1604693140794224	rgb(151,239,117)	Transporter; Belongs to the sodium:neurotransmitter symporter (SNF) (TC 2.A.22) family.
+RP20_CCG020991	7160.A0A182H3L0	0.5678461538461539	0.8768953068592058	rgb(0,178,157)	AMP deaminase; Belongs to the metallo-dependent hydrolases superfamily. Adenosine and AMP deaminases family.
+RP20_CCG023286	7160.A0A182H7B1	0.46815384615384614	0.8768953068592058	rgb(196,239,117)	TGc domain-containing protein.
+RP20_CCG023410	7160.A0A182H7I4	0.5346153846153846	0.6559566787003611	rgb(239,117,117)	TPR_REGION domain-containing protein.
+RP20_CCG027101	7160.A0A182HDB8	0.36846153846153845	0.8768953068592058	rgb(136,239,117)	EXS domain-containing protein.
+RP20_CCG027331	7160.A0A182HDN6	0.2936923076923077	0.4236462093862816	rgb(226,239,117)	Reverse transcriptase domain-containing protein.
+RP20_CCG028475	7160.A0A182HFC1	0.5013846153846153	0.1312274368231047	rgb(117,239,203)	Uncharacterized protein.
