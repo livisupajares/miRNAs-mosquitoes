@@ -45,7 +45,7 @@ import sys
 from pathlib import Path
 
 FAILED_RE = re.compile(r"FAILED TO FETCH (\S+) AFTER ALL ATTEMPTS")
-INPUT_PREFIX = "results/02-enrichment/01-raw-input-output/input/"
+INPUT_PREFIX = "results/03-enrichment/01-raw-input-output/input/"
 
 
 # Same detection of the computer as in fetch-uniprot-prot-seq.py

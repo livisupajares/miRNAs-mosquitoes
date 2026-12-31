@@ -166,7 +166,7 @@ def main():
             sys.exit(1)
         with open(manifest_file, newline="") as f:
             for row in csv.DictReader(f):
-                rel = Path(row["file"].replace("results/02-enrichment/01-raw-input-output/input/", "")).with_suffix(".fasta")
+                rel = Path(row["file"].replace("results/03-enrichment/01-raw-input-output/input/", "")).with_suffix(".fasta")
                 n_txt_ids[str(rel)] = int(row["n_ids"])
                 fasta_files.append(output_base / rel)
     missing = [p for p in fasta_files if not p.exists()]

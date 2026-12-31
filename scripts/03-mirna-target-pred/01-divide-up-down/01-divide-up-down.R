@@ -36,7 +36,7 @@ library("tidylog", warn.conflicts = FALSE)
 # ===== Parameters ===== #
 energy_cutoff <- -20 # keep targets with energy <= -20 kcal/mol (more negative = stronger)
 score_cutoff <- 140 # keep targets with miRanda score >= 140
-output_dir <- "results/01-target-prediction/01-divide-up-down"
+output_dir <- "results/02-target-prediction/01-divide-up-down"
 dir.create(output_dir, showWarnings = FALSE, recursive = TRUE)
 
 # ===== Importing data ===== #
@@ -52,7 +52,7 @@ aal_up_names <- read.csv("results/00-isolating-mature-sequences/aal_mat_denv_up_
 aal_down_names <- read.csv("results/00-isolating-mature-sequences/aal_mat_denv_down_seq.csv")$mirna_name
 
 # Shared miRNA pairs from the global pairwise alignment
-mirna_pairs <- read.csv("results/similarities-mirna-aedes/top_pairs_results.csv")
+mirna_pairs <- read.csv("results/01-similarities-mirna-aedes/top_pairs_results.csv")
 shared_pairs <- mirna_pairs %>%
   dplyr::filter(shared, seed_mm == 0)
 stopifnot(nrow(shared_pairs) > 0)

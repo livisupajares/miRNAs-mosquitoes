@@ -273,7 +273,7 @@ for (k in seq_along(main_rows)) {
 # - rank / in_top10: ranking by shared, percent identity and score (supplementary figures).
 # - seed_rank / main_figure_n: ranking by shared, seed mismatches, then percent
 #   identity (main figures use the pairs with seed_mm == 0).
-tables_out_dir <- "results/similarities-mirna-aedes"
+tables_out_dir <- "results/01-similarities-mirna-aedes"
 fasta_out_dir <- "sequences/02-similarities-mirna-aedes"
 dir.create(tables_out_dir, showWarnings = FALSE, recursive = TRUE)
 dir.create(fasta_out_dir, showWarnings = FALSE, recursive = TRUE)
@@ -356,7 +356,7 @@ if (length(main_rows) > 0) {
 # This repeats all alignments once per combination (18 with the default grid),
 # so set run_sensitivity <- FALSE to skip it.
 run_sensitivity <- TRUE
-sens_out_dir <- "results/similarities-mirna-aedes" # change if you keep results elsewhere
+sens_out_dir <- "results/01-similarities-mirna-aedes" # change if you keep results elsewhere
 
 if (run_sensitivity) {
   dir.create(sens_out_dir, showWarnings = FALSE, recursive = TRUE)

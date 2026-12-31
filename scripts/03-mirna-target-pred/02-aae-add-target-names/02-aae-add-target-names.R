@@ -16,7 +16,7 @@
 # (aae-uniprot-summary.csv) count unique ids and say how many come from the
 # same VectorBase transcript id.
 #
-# Outputs, in results/01-target-prediction/02-add-target-names/aae/:
+# Outputs, in results/02-target-prediction/02-add-target-names/aae/:
 # - aae-<group>-annotated.csv: every site x id
 # - aae-<group>-unique-ids.csv: the best site (highest score, lowest energy) of
 #   every unique id. Input of the enrichment analysis
@@ -35,14 +35,14 @@ library("tidylog", warn.conflicts = FALSE)
 source("scripts/03-mirna-target-pred/functions-add-target-names.R")
 
 # ===== Parameters ===== #
-divide_dir <- "results/01-target-prediction/01-divide-up-down"
-output_dir <- "results/01-target-prediction/02-add-target-names/aae"
+divide_dir <- "results/02-target-prediction/01-divide-up-down"
+output_dir <- "results/02-target-prediction/02-add-target-names/aae"
 energy_cutoff <- -20 # already applied in 01-divide-up-down.R, checked here
 
 # ===== Importing data ===== #
 # Aedes aegypti biomart metadata with uniprots for transcripts.
 # This is the direct output from the previous script: `01-fetch-aae-uniprot.R`
-aae_biomart <- read.csv("results/01-target-prediction/01-ensembl-metazoa-biomart/uniprots_aae_biomart.csv")
+aae_biomart <- read.csv("results/02-target-prediction/01-ensembl-metazoa-biomart/uniprots_aae_biomart.csv")
 stopifnot(identical(
   colnames(aae_biomart),
   c("ensembl_gene_id", "ensembl_transcript_id", "uniprotsptrembl")

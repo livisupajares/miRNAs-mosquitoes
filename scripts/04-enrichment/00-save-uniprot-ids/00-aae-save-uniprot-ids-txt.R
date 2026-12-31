@@ -8,7 +8,7 @@
 #
 # miRNA DENV-2 groups (one directory each, because the Python script reads the
 # .txt files of ONE directory at a time). Directories are inside
-# results/02-enrichment/01-raw-input-output/input/ :
+# results/03-enrichment/01-raw-input-output/input/ :
 #   i)    all/                                 all targets, up- or down-regulated miRNAs
 #                                              uniprot-aae-miranda-all.txt
 #   ii)   up/                                  targets of up-regulated miRNAs
@@ -50,9 +50,9 @@ library("dplyr")
 # ===== Parameters ===== #
 species <- "aae"
 # Output of 02-aae-add-target-names.R
-targets_dir <- "results/01-target-prediction/02-add-target-names/aae"
+targets_dir <- "results/02-target-prediction/02-add-target-names/aae"
 # Input of the enrichment analysis
-input_dir <- "results/02-enrichment/01-raw-input-output/input"
+input_dir <- "results/03-enrichment/01-raw-input-output/input"
 per_mirna_dir <- file.path(input_dir, "per-mirna")
 groups <- c("up", "down", "common")
 

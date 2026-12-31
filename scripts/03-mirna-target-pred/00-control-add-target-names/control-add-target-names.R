@@ -85,11 +85,11 @@ print(result_all)
 # save tcontrol_final to csv
 # miranda
 write.csv(t_control_miranda,
-  "results/01-target-prediction/00-miRNAconsTarget/hsa_controls/t-control-miranda.csv",
+  "results/02-target-prediction/01-divide-up-down/hsa_controls/t-control-miranda.csv",
   row.names = FALSE
 )
 
 # save mRNA predicted proteins location
 # miranda
-write.csv(result_miranda_miR_548ba2, "results/01-target-prediction/00-miRNAconsTarget/hsa_controls/t-mir-548ba.csv", row.names = FALSE)
-write.csv(result_miranda_let_7b2, "results/01-target-prediction/00-miRNAconsTarget/hsa_controls/t-let-7b.csv", row.names = FALSE)
+write.csv(result_miranda_miR_548ba2, "results/02-target-prediction/01-divide-up-down/hsa_controls/t-mir-548ba.csv", row.names = FALSE)
+write.csv(result_miranda_let_7b2, "results/02-target-prediction/01-divide-up-down/hsa_controls/t-let-7b.csv", row.names = FALSE)

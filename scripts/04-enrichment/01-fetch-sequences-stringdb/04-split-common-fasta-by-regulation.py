@@ -54,7 +54,7 @@ import shutil
 import sys
 from pathlib import Path
 
-INPUT_PREFIX = "results/02-enrichment/01-raw-input-output/input/"
+INPUT_PREFIX = "results/03-enrichment/01-raw-input-output/input/"
 SPECIES = ("aae", "aal")
 REMOVED_COLUMNS = ["file", "accession", "kept_header", "removed_header",
                    "sequence_length", "identical_sequence", "removed"]

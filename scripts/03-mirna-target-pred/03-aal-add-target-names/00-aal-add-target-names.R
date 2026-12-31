@@ -12,7 +12,7 @@
 # id, so the statistics (aal-uniprot-summary.csv) say how many ids come from
 # transcripts with more than one id.
 #
-# Outputs, in results/01-target-prediction/02-add-target-names/aal/:
+# Outputs, in results/02-target-prediction/02-add-target-names/aal/:
 # - aal-<group>-annotated.csv: every site x id
 # - aal-<group>-unique-ids.csv: the best site (highest score, lowest energy) of
 #   every unique id. Input of the enrichment analysis
@@ -31,8 +31,8 @@ library("tidylog", warn.conflicts = FALSE)
 source("scripts/03-mirna-target-pred/functions-add-target-names.R")
 
 # ===== Parameters ===== #
-divide_dir <- "results/01-target-prediction/01-divide-up-down"
-output_dir <- "results/01-target-prediction/02-add-target-names/aal"
+divide_dir <- "results/02-target-prediction/01-divide-up-down"
+output_dir <- "results/02-target-prediction/02-add-target-names/aal"
 energy_cutoff <- -20 # already applied in 01-divide-up-down.R, checked here
 
 # ===== Importing data ===== #
