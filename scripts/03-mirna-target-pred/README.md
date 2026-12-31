@@ -253,7 +253,7 @@ Reading the tables: for example, in the aae common group 945 transcripts (315 ge
 | `aae_up/`, `aae_down/`, `aal_up/` | Old results of runs made per regulation group. They are not used by the current scripts. |
 | `hsa_controls/miranda.csv` | Raw output of the human positive controls. |
 
-### `01-divide-up-down.R` (`results/01-target-prediction/01-divide-up-down/`)
+### `01-divide-up-down.R` (`results/02-target-prediction/01-divide-up-down/`)
 
 | File | Contents |
 | --- | --- |
@@ -280,7 +280,7 @@ Reading the tables: for example, in the aae common group 945 transcripts (315 ge
 
 Columns of `summary-divide-up-down.csv`: `species`, `group`, `n_mirnas`, `n_sites`, `n_transcripts`, `n_genes`. `summary-by-mirna.csv` has `species`, `group`, `microRNA`, `n_sites`, `n_transcripts`, `n_genes`.
 
-### Add target names (`results/01-target-prediction/02-add-target-names/{aae,aal}/`)
+### Add target names (`results/02-target-prediction/02-add-target-names/{aae,aal}/`)
 
 | File | Contents |
 | --- | --- |
@@ -337,7 +337,7 @@ Used in `<sp>-uniprot-summary-groups.csv` and `<sp>-uniprot-summary-by-mirna.csv
 
 | | *Ae. aegypti* | *Ae. albopictus* |
 | --- | --- | --- |
-| Lookup table | `results/01-target-prediction/01-ensembl-metazoa-biomart/uniprots_aae_biomart.csv` (Ensembl Metazoa, from `01-fetch-aae-uniprot.R`) | `databases/02-target-prediction/aal-transcript-names-vectorbase.csv` (VectorBase, Foshan strain) |
+| Lookup table | `results/02-target-prediction/01-ensembl-metazoa-biomart/uniprots_aae_biomart.csv` (Ensembl Metazoa, from `01-fetch-aae-uniprot.R`) | `databases/02-target-prediction/aal-transcript-names-vectorbase.csv` (VectorBase, Foshan strain) |
 | Columns used | `ensembl_transcript_id`, `uniprotsptrembl` | `source_id`, `Transcript Product Description`, `UniProt ID(s)` |
 | Ids per cell | One id per row; transcripts repeat | Several ids separated by commas; they are split into one row per id |
 | No id | Not present in the table | `N/A`, converted to empty |
@@ -359,11 +359,11 @@ Packages: dplyr, tidyr, tidylog, biomaRt (the fetch and control scripts).
 ## Limitations and pending
 
 - The raw `miranda.txt` files come from a web server, so the run itself is not reproducible from this repository. Keep the server log file of each run with the raw output.
-- miRanda was run with a permissive energy threshold and filtered at -20 kcal/mol afterwards. The sensitivity of the results to this cutoff was not tested.
+- miRanda was run on the web server with an energy threshold of 1.0 (`-en 1.0`), because the server did not run when the threshold was set to -20. The hits were filtered at -20 kcal/mol afterwards in R. The sensitivity of the results to this cutoff was not tested.
 - A transcript maps to several ids. Counts of ids are therefore higher than counts of transcripts or genes (for example 864 ids for 620 transcripts in the aal up group). Gene counts give the number of targets, and id counts are the enrichment input.
-- The scripts in `scripts/04-enrichment/00-save-uniprot-ids/` still read the old outputs of the add-target-names scripts and have to be updated to the `unique-ids` files.
-- `databases/.../aae_up`, `aae_down`, `aal_up` and `results/01-target-prediction/00-miRNAconsTarget/` hold results of the previous version of the pipeline and are not read by the current scripts.
+<!--
 - `03-aae-down-add-target-names.R` was replaced by the group loop of `02-aae-add-target-names.R` and moved to `scripts/not-used/`.
+-->
 
 ## Software versions
 

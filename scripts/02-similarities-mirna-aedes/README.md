@@ -132,7 +132,7 @@ No paper was found that gives match, mismatch or gap values for comparing two ma
 
 ## Outputs
 
-### `results/similarities-mirna-aedes/`
+### `results/01-similarities-mirna-aedes/`
 
 | File | Contents |
 | --- | --- |

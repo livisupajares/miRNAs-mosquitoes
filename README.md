@@ -81,7 +81,7 @@ The predicted targets of the DENV-2-responsive miRNAs are saved as UniProtKB/Uni
 
 | Step | Script | What it does |
 |---|---|---|
-| 1 | `00-save-uniprot-ids/00-aae-save-uniprot-ids-txt.R`, `01-aal-save-uniprot-ids-txt.R` | Write the id `.txt` files of each group below, `<sp>-ids-manifest.csv` (every file with its group, regulation and miRNA) and `<sp>-ids-summary.csv` (files and ids per group; also printed in the console). Input: `results/01-target-prediction/02-add-target-names/` |
+| 1 | `00-save-uniprot-ids/00-aae-save-uniprot-ids-txt.R`, `01-aal-save-uniprot-ids-txt.R` | Write the id `.txt` files of each group below, `<sp>-ids-manifest.csv` (every file with its group, regulation and miRNA) and `<sp>-ids-summary.csv` (files and ids per group; also printed in the console). Input: `results/02-target-prediction/02-add-target-names/` |
 | 2 | `01-fetch-sequences-stringdb/01-fetch-uniprot-prot-seq.py` | Downloads the sequence of every id (UniProt REST API; takes about two days for all the groups). `python 01-fetch-uniprot-prot-seq.py --dry-run` lists the files and ids without downloading; group names as arguments run only those groups |
 | 3 | `01-fetch-sequences-stringdb/02-retry-failed-uniprot-seq.py` | Retries the ids that failed (fallback to UniParc for obsolete accessions) |
 | 4 | `01-fetch-sequences-stringdb/03-dedupe-fasta-records.py` | Reports (and with `--apply` removes) duplicated records, and checks that records = ids in the `.txt` file − unresolved ids − duplicates |
@@ -90,7 +90,7 @@ The predicted targets of the DENV-2-responsive miRNAs are saved as UniProtKB/Uni
 
 If you only changed the groups of the common miRNAs, do not run step 2 again: run step 1, then steps 5, 4 (report only) and 6.
 
-**Groups.** Each group is a folder in `results/02-enrichment/01-raw-input-output/input/` (the `.txt` files) and in `sequences/04-enrichment/00-stringdb-input/` (the FASTA files, same structure):
+**Groups.** Each group is a folder in `results/03-enrichment/01-raw-input-output/input/` (the `.txt` files) and in `sequences/04-enrichment/00-stringdb-input/` (the FASTA files, same structure):
 
 | Group | Folder | Targets of |
 |---|---|---|

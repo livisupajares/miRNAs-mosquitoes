@@ -1,8 +1,3 @@
----
-output:
-  pdf_document: default
-  html_document: default
----
 # 01 - Isolating mature sequences
 
 Scripts that take the curated miRNA tables (literature-derived, one row per miRNA per study) and produce the lists and FASTA files of mature miRNA sequences that are used as input for target prediction.
