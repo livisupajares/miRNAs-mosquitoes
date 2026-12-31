@@ -6,18 +6,11 @@ Every number in this document comes from the CSV files listed under [Outputs](#o
 
 ## Workflow
 
-```
-00-fetch-aae-3-utr.R          Ae. aegypti 3'UTR sequences (Ensembl Metazoa)
-        |
-        v
-miRNAconsTarget web server    miRanda, one run per species (up + down miRNAs together)
-        |
-        v
-01-divide-up-down.R           filter by energy, divide into up / down / common and per miRNA
-        |
-        +--> 02-aae-add-target-names.R   add UniProt/UniParc ids (Ae. aegypti, biomart)
-        +--> 00-aal-add-target-names.R   add UniProt ids (Ae. albopictus, VectorBase)
-```
+<p align="center"><img src="docs/img/01-workflow.png" alt="Flowchart of the miRNA target prediction" width="620"></p>
+
+Ovals are the start and the end, rectangles are scripts, inverted trapezoids are manual steps (the web server used by hand) and parallelograms are data or files. The source of the flowchart is `docs/flowcharts/01-workflow.dot` (Graphviz). It was rendered from this folder with `dot -Tpng -Gdpi=150 docs/flowcharts/01-workflow.dot -o docs/img/01-workflow.png`.
+
+The positive control (`00-control-add-target-names/control-add-target-names.R`, two human miRNAs: hsa-miR-548ba and hsa-let-7b-5p) is not part of the workflow. It was run only to test the miRNAconsTarget server (miRanda algorithm), and its output is not used by any later step.
 
 ## Scripts
 

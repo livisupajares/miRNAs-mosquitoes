@@ -1,0 +1,29 @@
+digraph workflow { rankdir=TB; graph [fontname="DejaVu Sans", fontsize=12, nodesep=0.4, ranksep=0.5, pad=0.3, bgcolor="white"];
+node [fontname="DejaVu Sans", fontsize=11, style=filled, color="#4a5560", penwidth=1.2, margin="0.16,0.08"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#3c4650", arrowsize=0.8];
+st [label="Start\nmature sequences of the\nDENV-responsive miRNAs", shape=oval, fillcolor="#e6e6e6"];
+mir [label="aae: 32 miRNAs (4 up, 28 down)\naal: 46 miRNAs (24 up, 22 down)", shape=parallelogram, fillcolor="#d9f0d9", margin="0.02,0.06"];
+fetch [label="01-divide-up-down/00-fetch-aae-3-utr.R\n3'UTRs of Ae. aegypti (Ensembl Metazoa)", shape=box, fillcolor="#dcebfa"];
+utr [label="aae_3utr.fasta\n27,624 sequences", shape=parallelogram, fillcolor="#d9f0d9", margin="0.02,0.06"];
+db [label="Built-in 3'UTR database\nof the server (Ae. albopictus)", shape=parallelogram, fillcolor="#d9f0d9", margin="0.02,0.06"];
+srv [label="miRNAconsTarget (miRanda), one run per species\n-sc 140 -en 1.0 -scale 4.0 -go -4.0 -ge -9.0", shape=invtrapezium, fillcolor="#fde3bf", margin="0.05,0.05"];
+raw [label="Raw miRanda output\naae-miranda.txt, aal-miranda.txt", shape=parallelogram, fillcolor="#d9f0d9", margin="0.02,0.06"];
+pairs [label="Shared aae / aal miRNA pairs\n(step 02)", shape=parallelogram, fillcolor="#d9f0d9", margin="0.02,0.06"];
+div [label="01-divide-up-down/01-divide-up-down.R\nkeep energy <= -20 (score >= 140);\ndivide into up / down / common and per miRNA", shape=box, fillcolor="#dcebfa"];
+fa [label="02-aae-add-target-names/01-fetch-aae-uniprot.R\n02-aae-add-target-names.R\nUniProt / UniParc ids (Ensembl Metazoa)", shape=box, fillcolor="#dcebfa"];
+fl [label="03-aal-add-target-names/00-aal-add-target-names.R\nUniProt ids (VectorBase)", shape=box, fillcolor="#dcebfa"];
+out [label="Targets with ids, per group and per miRNA\nresults/02-target-prediction/", shape=parallelogram, fillcolor="#d9f0d9", margin="0.02,0.06"];
+en [label="End\nto 04-enrichment", shape=oval, fillcolor="#e6e6e6"];
+st -> mir; mir -> srv;
+fetch -> utr; utr -> srv [label=" aae"]; db -> srv [label=" aal"];
+srv -> raw -> div; pairs -> div;
+div -> fa [label=" aae"]; div -> fl [label=" aal"];
+fa -> out; fl -> out; out -> en;
+{rank=same; fetch; db; st}
+subgraph cluster_leg { label="Symbols"; fontsize=10; style="rounded"; color="#c8c8c8";
+ l1 [label="start / end", fontsize=9, shape=oval, fillcolor="#e6e6e6"];
+ l2 [label="process (script)", fontsize=9, shape=box, fillcolor="#dcebfa"];
+ l3 [label="manual step\n(web server)", fontsize=9, shape=invtrapezium, fillcolor="#fde3bf", margin="0.05,0.05"];
+ l4 [label="data / file", fontsize=9, shape=parallelogram, fillcolor="#d9f0d9", margin="0.02,0.06"];
+ l1 -> l2 -> l3 -> l4 [style=invis]; }
+}
