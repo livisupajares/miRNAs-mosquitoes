@@ -1,0 +1,37 @@
+digraph pipeline { rankdir=TB; graph [fontname="DejaVu Sans", fontsize=12, nodesep=0.35, ranksep=0.45, pad=0.3, bgcolor="white"];
+node [fontname="DejaVu Sans", fontsize=11, style=filled, color="#4a5560", penwidth=1.2, margin="0.16,0.08"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#3c4650", arrowsize=0.8];
+lit [label="Literature check (manual)\nXu et al. 2021 and the studies\nit cites, checked one by one", shape=invtrapezium, fillcolor="#fde3bf", margin="0.05,0.05"];
+mb [label="00-mirbase-scrapping\nmiRBase hairpin table (aae)\nreference table", shape=box, fillcolor="#dcebfa"];
+cur [label="Curated miRNA tables\n(aae-mirna.csv, aal-mirna.csv)", shape=parallelogram, fillcolor="#d9f0d9", margin="0.02,0.06"];
+s01 [label="01-isolating-mature-sequences\nmature sequences of the up- and\ndown-regulated miRNAs (DENV-2)", shape=box, fillcolor="#dcebfa"];
+s02 [label="02-similarities-mirna-aedes\nglobal pairwise alignment:\n5 shared pairs, 0 seed mismatches", shape=box, fillcolor="#dcebfa"];
+utr [label="3'UTR sequences\naae: Ensembl Metazoa (script)\naal: server database", shape=parallelogram, fillcolor="#d9f0d9", margin="0.02,0.06"];
+srv [label="miRNAconsTarget (miRanda)\none run per species", shape=invtrapezium, fillcolor="#fde3bf", margin="0.05,0.05"];
+s03 [label="03-mirna-target-pred\nfilter (energy <= -20), divide into\nup / down / common, add UniProt ids", shape=box, fillcolor="#dcebfa"];
+s04a [label="04-enrichment (scripts)\nid lists and sequences per group", shape=box, fillcolor="#dcebfa"];
+str [label="STRING v12.5\nenrichment, FDR <= 0.01", shape=invtrapezium, fillcolor="#fde3bf", margin="0.05,0.05"];
+egg [label="eggNOG-mapper v2.1.14\nannotation", shape=invtrapezium, fillcolor="#fde3bf", margin="0.05,0.05"];
+s04b [label="04-enrichment (scripts)\nfuse, annotate, tidy", shape=box, fillcolor="#dcebfa"];
+fin [label="Final enrichment tables", shape=parallelogram, fillcolor="#d9f0d9", margin="0.02,0.06"];
+s05 [label="05-target-networks\nimmune networks and node\ncategories for Cytoscape", shape=box, fillcolor="#dcebfa"];
+s06 [label="06-lollipop-charts\nFDR charts of the\nimmune terms", shape=box, fillcolor="#dcebfa"];
+s07 [label="07-ppi-networks\nnode tables for the\nSTRING PPI networks", shape=box, fillcolor="#dcebfa"];
+cyt [label="Cytoscape v3.10.5\nnetwork figures", shape=invtrapezium, fillcolor="#fde3bf", margin="0.05,0.05"];
+mb -> cur [style=dashed, label=" manual check"];
+lit -> cur;
+cur -> s01 -> s02;
+s01 -> srv; utr -> srv; srv -> s03;
+s02 -> s03 [label=" shared pairs"];
+s03 -> s04a -> str; s04a -> egg;
+str -> s04b; egg -> s04b; s04b -> fin;
+fin -> s05; fin -> s07;
+s04b -> s06 [label=" fused STRING tables"];
+str -> s07 [style=dashed, label=" STRING exports"];
+s05 -> cyt; s07 -> cyt;
+subgraph cluster_leg { label="Symbols"; fontsize=10; style="rounded"; color="#c8c8c8";
+ l1 [label="process (script)", fontsize=9, shape=box, fillcolor="#dcebfa"];
+ l2 [label="manual step\n(web server or app)", fontsize=9, shape=invtrapezium, fillcolor="#fde3bf", margin="0.05,0.05"];
+ l3 [label="data / file", fontsize=9, shape=parallelogram, fillcolor="#d9f0d9", margin="0.02,0.06"];
+ l1 -> l2 -> l3 [style=invis]; }
+}
