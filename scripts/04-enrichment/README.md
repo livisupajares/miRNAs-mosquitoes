@@ -376,10 +376,11 @@ For G1 of aae (corrected network of 1,998 proteins; export of 498 terms with row
 
 | Tier | Meaning | Use |
 | --- | --- | --- |
-| A | Pathway or effector named in the mosquito antiviral literature: STAT signalling, melanization, RNA silencing (2 terms) | Report |
-| B | Cellular process linked to antiviral defence, but broad or with partial support: JNK and MAPK, Wnt, apoptosis, phagocytosis, generic endocytosis | Report JNK (CL:5077), MAPK, Wnt and apoptosis with reservations; phagocytosis is optional |
+| A | Pathway or effector with functional antiviral evidence in mosquitoes: STAT signalling, melanization, RNA silencing, MAPK (ERK arm [34], JNK arm [6]), apoptosis, phagocytosis, Notch | Report; Notch is B if a conservative tier is preferred |
+| B | Cellular process linked to antiviral defence, but broad or with partial support: JNK cluster (provisional until its member proteins are named), negative regulation of MAPK, actin and phagocytic cup cluster, generic endocytosis | Report JNK (CL:5077) with reservations; the other terms support the A terms |
 | C | Looks immune but is structural or non-specific: immunoglobulin-like domains, haemostasis, wounds and stress, transcription by RNA polymerase II | Do not report |
-| D | Immune candidates (Hippo, TGF-beta, Notch and EGFR) without antiviral evidence in mosquitoes in the literature reviewed | After literature review, only Notch had support |
+| D | Immune candidates (Hippo, TGF-beta and EGFR) without antiviral evidence in mosquitoes in the literature reviewed | Do not report until the literature is checked |
+| E | Dropped from the immune group after the literature review: Wnt signalling (KEGG aag04310, Reactome MAP-3858494) | Enrichment only, no immune assignment |
 | P | Post-transcriptional regulation: RNA binding, translational repression, mRNA degradation, P-bodies and granules | Context of the miRNA layer |
 | M | Placeholder row for retrotransposons and mobile elements: no enriched term names them | Nothing to colour |
 
@@ -391,10 +392,12 @@ Main findings of that analysis (values of the corrected network; genes / backgro
 | JNK signalling | CL:5077 JNK cascade (12 / 20) | 2.6e-4 |
 | RNA silencing | GO:0016441 Post-transcriptional gene silencing (21 / 71); related GO:0035278 (4 / 4, FDR 3.2e-3) | 1.8e-3 |
 | Melanization | GO:0035006 Melanization defense response (16 / 53) | 6.7e-3 |
-| Apoptosis | GO:0043067 Regulation of programmed cell death (57 / 249) | 1.1e-4 |
+| Apoptosis | GO:0043065 Positive regulation of apoptotic process (23 / 72); related GO:0042981 (48 / 220, FDR 1.4e-3) | 2.9e-4 |
 | Phagocytosis | GO:0006911 Phagocytosis, engulfment (8 / 17) | 6.2e-3 |
-| Wnt signalling | aag04310 Wnt signaling pathway (25 / 74) | 1.7e-4 |
-| MAPK signalling | aag04013 MAPK signaling pathway - fly (23 / 75) | 1.7e-3 |
+| Notch signalling | GO:0008593 Regulation of Notch signaling pathway (20 / 73) | 6.2e-3 |
+| MAPK signalling | aag04013 MAPK signaling pathway - fly (23 / 75); related GO:0000165 MAPK cascade (16 / 47, FDR 1.8e-3) | 1.7e-3 |
+
+The tiers of the MAPK, JNK, Notch, apoptosis, phagocytosis and Wnt terms were revised after the literature review of 13 December: MAPK (KEGG aag04013), apoptosis and phagocytosis moved from B to A, the JNK cluster moved from A to a provisional B, Notch moved from D to A (B if conservative) and Wnt was excluded. The tiers of the other terms were not revised and the number of terms per tier was not recounted. Wnt was enriched (KEGG aag04310, 25 / 74, FDR 1.7e-4) but was not kept because the evidence in mosquitoes is limited: the only functional test is the silencing of dishevelled in *Aedes aegypti* infected with Rift Valley fever virus [12], and dishevelled also regulates JNK signalling, so a Wnt effect cannot be separated from a JNK effect; in the same study the relationship was not seen in *Culex tarsalis*; the other mosquito support is transcriptional [11, 33]; and no antiviral study of Wnt in *Drosophila* was found. Evidence from human cells was not considered. Notch (20 / 73, FDR 6.2e-3) was kept because silencing the Notch ligand Delta increased dengue virus infection of the *Ae. aegypti* midgut [30]. Two further studies of the *Ae. aegypti* midgut point to Delta-Notch, one as a hypothesis [31] and one as a correlative rise of transcripts after a second challenge [32], and Notch was enriched among the upregulated genes of DENV-2-infected *Aedes albopictus* C6/36 cells [33]. The evidence is limited to the midgut, two of the three *Ae. aegypti* studies share a first author, and the proposed mechanism is cell regeneration and not direct restriction of the virus. No antiviral study of Notch in *Drosophila* was found. References 12 and 30-33 were read as abstracts.
 
 The Toll (KEGG aag04620) and Reactome apoptosis (MAP-109581) terms that appeared in the first run no longer met FDR <= 0.01 after the network correction and are not reported. The list has no terms for the IMD pathway, antimicrobial peptides, complement, response to virus, defense response or innate immune response. Many targets lack annotation, so the absence does not show that those genes are not targets. G1 pools up- and down-regulated miRNAs, so the enrichment does not indicate direction.
 
@@ -404,14 +407,15 @@ Literature used for the tiers (full references in [References](#references)):
 - JNK pathway, complement and apoptosis: [6, 9].
 - RNA silencing (Dicer-2, siRNA, Argonaute 2): [7-9].
 - Phagocytosis and haemocytes: [10].
-- Wnt and MAPK: [11, 12].
+- MAPK: [6, 11, 12, 34].
+- Wnt (excluded) and Notch: [11, 12, 30-33].
 - Melanization: [29].
 - Toll (not reported after the correction): [13]. IMD: [14].
 - General reviews: [15, 16].
 - Tier P, miRNAs of Aedes in arbovirus infection: [17-22].
 - Tier M, endogenous viral elements, piRNAs and transposable elements: [23-28].
 
-References 11, 13 and 15 are older than five years and are kept as foundational works for their pathway. Reference 29 is a book chapter and is not indexed in PubMed.
+References 11, 13 and 15 are older than five years and are kept as foundational works for their pathway. References 30-32 are also older than five years and are the mosquito studies found for Notch. Reference 29 is a book chapter and is not indexed in PubMed.
 
 ## Output files and columns
 
@@ -537,6 +541,11 @@ Vancouver style. Each entry was checked in PubMed (author, title, year and DOI),
 27. Garambois C, Boulesteix M, Fablet M. Effects of arboviral infections on transposable element transcript levels in Aedes aegypti. Genome Biol Evol. 2024;16(5):evae092. doi:10.1093/gbe/evae092
 28. Blair CD. Deducing the role of virus genome-derived PIWI-associated RNAs in the mosquito-arbovirus arms race. Front Genet. 2019;10:1114. doi:10.3389/fgene.2019.01114
 29. Nakhleh J, El Moussawi L, Osta MA. The melanization response in insect immunity. Adv Insect Physiol. 2017;52:83-109. doi:10.1016/bs.aiip.2016.11.002
+30. Taracena ML, Bottino-Rojas V, Talyuli OAC, Walter-Nuno AB, Oliveira JHM, Angleró-Rodriguez YI, et al. Regulation of midgut cell proliferation impacts Aedes aegypti susceptibility to dengue virus. PLoS Negl Trop Dis. 2018;12(5):e0006498. doi:10.1371/journal.pntd.0006498
+31. Serrato-Salas J, Hernández-Martínez S, Martínez-Barnetche J, Condé R, Alvarado-Delgado A, Zumaya-Estrada F, et al. De novo DNA synthesis in Aedes aegypti midgut cells as a complementary strategy to limit dengue viral replication. Front Microbiol. 2018;9:801. doi:10.3389/fmicb.2018.00801
+32. Serrato-Salas J, Izquierdo-Sánchez J, Argüello M, Conde R, Alvarado-Delgado A, Lanz-Mendoza H. Aedes aegypti antiviral adaptive response against DENV-2. Dev Comp Immunol. 2018;84:28-36. doi:10.1016/j.dci.2018.01.022
+33. Li M, Xing D, Su D, Wang D, Gao H, Lan C, et al. Transcriptome analysis of responses to dengue virus 2 infection in Aedes albopictus (Skuse) C6/36 cells. Viruses. 2021;13(2):343. doi:10.3390/v13020343
+34. Liu WQ, Chen SQ, Bai HQ, Wei QM, Zhang SN, Chen C, et al. The Ras/ERK signaling pathway couples antimicrobial peptides to mediate resistance to dengue virus in Aedes mosquitoes. PLoS Negl Trop Dis. 2020;14(8):e0008660. doi:10.1371/journal.pntd.0008660
 
 ## Software versions
 
