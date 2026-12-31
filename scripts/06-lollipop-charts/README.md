@@ -2,7 +2,7 @@
 
 This folder draws the false discovery rate (FDR) of the immune-related enriched terms of the predicted targets of the DENV-2 responsive miRNAs of *Aedes aegypti* (aae) and *Aedes albopictus* (aal), one lollipop chart per group. **What matters most is to see at a glance which immune (or immune-adjacent) terms, or possible mobile-element terms, are the most strongly enriched in each group.**
 
-I did it in one script, `01-tidy-fold-enrichment-graph.R`, which uses the tidyplots package. Run it from the repository root, because the paths are relative.
+The step has one script, `01-tidy-fold-enrichment-graph.R`, which uses the tidyplots package. Run it from the repository root, because the paths are relative.
 
 Every number in this document comes from a file of the repository. The file is named where it matters.
 

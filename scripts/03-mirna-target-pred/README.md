@@ -34,12 +34,12 @@ miRNAconsTarget web server    miRanda, one run per species (up + down miRNAs tog
 
 ## Target prediction with miRNAconsTarget
 
-The targets were predicted with the **miRNAconsTarget** web server of sRNAtoolbox, using the miRanda algorithm. One run per species was made with the up- and down-regulated miRNAs together. Up/down labels are assigned afterwards in R.
+The targets were predicted with the **miRNAconsTarget** web server of sRNAtoolbox (https://arn.ugr.es/srnatoolbox/amirconstarget/), using the miRanda algorithm. One run per species was made with the up- and down-regulated miRNAs together. Up/down labels are assigned afterwards in R.
 
 | | *Ae. aegypti* | *Ae. albopictus* |
 | --- | --- | --- |
 | miRNA input | `sequences/01-isolating-mature-sequences/aae_mat_denv_up_down.fasta` (32 miRNAs: 4 up, 28 down) | `sequences/01-isolating-mature-sequences/aal_mat_denv_up_down.fasta` (46 miRNAs: 24 up, 22 down) |
-| 3'UTR input | Uploaded by us: `sequences/03-target-prediction/aae_3utr.fasta` (27,624 sequences from `00-fetch-aae-3-utr.R`), because the server has no *Ae. aegypti* 3'UTR database | Built-in *Ae. albopictus* 3'UTR database of the server (`Aedes_albopictus3p_UTR.fa`, according to `aal-conf.json`) |
+| 3'UTR input | Uploaded: `sequences/03-target-prediction/aae_3utr.fasta` (27,624 sequences from `00-fetch-aae-3-utr.R`), because the server has no *Ae. aegypti* 3'UTR database | Built-in *Ae. albopictus* 3'UTR database of the server (`Aedes_albopictus3p_UTR.fa`, according to `aal-conf.json`) |
 | Raw output used | `databases/02-target-prediction/00-miRNAconsTarget/aae-up-down/aae-miranda.txt` | `databases/02-target-prediction/00-miRNAconsTarget/aal-up-down/aal-miranda.txt` |
 
 Parameters entered in the server (miRanda):
@@ -349,7 +349,7 @@ All target transcripts were found in both lookup tables, and the gene ids of the
 ## Reproducing the results
 
 1. `01-divide-up-down/00-fetch-aae-3-utr.R` (needs internet, writes `sequences/03-target-prediction/aae_3utr.fasta`).
-2. Run miRNAconsTarget for each species with the parameters above and save the raw miranda table to `databases/02-target-prediction/00-miRNAconsTarget/<sp>-up-down/<sp>-miranda.txt`.
+2. Run miRNAconsTarget (https://arn.ugr.es/srnatoolbox/amirconstarget/) for each species with the parameters above and save the raw miranda table to `databases/02-target-prediction/00-miRNAconsTarget/<sp>-up-down/<sp>-miranda.txt`.
 3. `01-divide-up-down/01-divide-up-down.R` (needs `scripts/02-similarities-mirna-aedes/02-pairwise-alignment-global.R` run first, for the shared pairs).
 4. `02-aae-add-target-names/01-fetch-aae-uniprot.R` (needs internet), then `02-aae-add-target-names/02-aae-add-target-names.R`.
 5. `03-aal-add-target-names/00-aal-add-target-names.R`.
@@ -360,7 +360,7 @@ Packages: dplyr, tidyr, tidylog, biomaRt (the fetch and control scripts).
 
 - The raw `miranda.txt` files come from a web server, so the run itself is not reproducible from this repository. Keep the server log file of each run with the raw output.
 - miRanda was run with a permissive energy threshold and filtered at -20 kcal/mol afterwards. The sensitivity of the results to this cutoff was not tested.
-- A transcript maps to several ids. Counts of ids are therefore higher than counts of transcripts or genes (for example 864 ids for 620 transcripts in the aal up group). Use the gene counts when you need the number of targets, and the id counts for the enrichment input.
+- A transcript maps to several ids. Counts of ids are therefore higher than counts of transcripts or genes (for example 864 ids for 620 transcripts in the aal up group). Gene counts give the number of targets, and id counts are the enrichment input.
 - The scripts in `scripts/04-enrichment/00-save-uniprot-ids/` still read the old outputs of the add-target-names scripts and have to be updated to the `unique-ids` files.
 - `databases/.../aae_up`, `aae_down`, `aal_up` and `results/01-target-prediction/00-miRNAconsTarget/` hold results of the previous version of the pipeline and are not read by the current scripts.
 - `03-aae-down-add-target-names.R` was replaced by the group loop of `02-aae-add-target-names.R` and moved to `scripts/not-used/`.

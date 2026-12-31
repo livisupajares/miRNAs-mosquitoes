@@ -58,7 +58,7 @@ Worked checks against the output (match = 1, mismatch = -1, gap_open = 5, gap_ex
 | 9 | aal-miR-33b-5p vs aae-miR-33-5p | 17 matches, a 3-nt gap and a 1-nt gap at the ends: 17 - 11 - 7 | -1 |
 | 10 | aal-miR-2a-3p vs aae-miR-2b-3p | 17 matches, 1 mismatch, a 1-nt and a 2-nt end gap: 17 - 1 - 7 - 9 | 0 |
 
-**Why a score of 0 or -1 can still be a good alignment.** Global alignment penalizes end gaps. For miRNAs of about 20 nt, two end gaps cost about as much as all the matches. The score therefore combines identity with a penalty for length differences and 5'/3' offsets. It does not tell you whether the alignment has gaps inside the sequence, which is the criterion used here. For that reason the score is only used to break ties, and the call is made with percent identity and the internal gap count.
+**Why a score of 0 or -1 can still be a good alignment.** Global alignment penalizes end gaps. For miRNAs of about 20 nt, two end gaps cost about as much as all the matches. The score therefore combines identity with a penalty for length differences and 5'/3' offsets. It does not show whether the alignment has gaps inside the sequence, which is the criterion used here. For that reason the score is only used to break ties, and the call is made with percent identity and the internal gap count.
 
 ### 3. Percent identity (PID4)
 
@@ -89,6 +89,20 @@ On this dataset the two conditions agree: ranks 1-10 have no internal gaps and P
 The seed (nucleotides 2-8 from the 5' end) drives target recognition. 5'-isomiRs have a shifted seed and different targets, while 3' differences do not change it [5][6][7][8]. Percent identity cannot capture this, so seed mismatches are counted on the original sequences (positions 2-8 of each sequence), not on the alignment. A 1-nt 5' offset therefore shows up as several seed mismatches even when PID4 is above 95%.
 
 The seed mismatch count is used to rank pairs for the main figure: pairs with 0 seed mismatches have an identical seed.
+
+**Shared miRNA pairs used in the analysis.** Among the 10 alignments with PID4 >= 80% and no internal gaps, the 5 with 0 seed mismatches are taken as the shared miRNA pairs for the analysis (aae miRNA with its aal counterpart):
+
+- aae-miR-10 and aal-miR-10-5p
+- aae-miR-124 and aal-miR-124
+- aae-miR-276-2-3p and aal-miR-276-5p
+- aae-miR-281-3p and aal-miR-281-3p
+- aae-miR-2945-3p and aal-miR-2945-3p
+
+The other 5 alignments (ranks 5, 6, 7, 9 and 10) have 5-7 seed mismatches and are not used as shared pairs.
+
+**Why the seed is used as the criterion.** The seed is the most constrained region of mammalian mature miRNAs, more than the rest of the mature sequence, the star sequence and the loop [10]. In teleosts, major strands are under stronger purifying selection than minor strands, especially in the seed and the 3'-complementary region [11], and few miRNA paralogs change their seed after genome duplication [12]. A single nucleotide substitution in the seed changes the spectrum of targets by more than 50% [13], and sites where pairing at the 3' end compensates for a seed mismatch are less than 2% of the conserved sites detected in human 3' UTRs [14]. MicroRNAs are grouped into families by the identity of the extended seed (nucleotides 2-8), and members of one family share the same predicted targets [15,16]. The homolog search tool miRNAminer filters candidates on 100% conservation of the seed (nucleotides 2-8) [17]. Two miRNAs with an identical seed are therefore expected to recognise the same seed-matching sites even when the rest of the sequence has diverged, whereas a high whole-sequence identity does not ensure this (see the 1-nt 5' offset pairs).
+
+Limits of this criterion: an identical seed does not establish orthology, which also uses genomic synteny [10,18]; the 3' end can still contribute to target recognition [14,19]; and the seed depends on the exact 5' end of the reported sequence, which can shift between isomiRs [20].
 
 ### 6. Sensitivity analysis
 
@@ -125,7 +139,7 @@ No paper was found that gives match, mismatch or gap values for comparing two ma
 | `top_pairs_results.csv` | One row per pair for the 20 best matches. Columns: `rank`, `albo_name`, `aegypti_name`, `albo_regulation`, `aegypti_regulation`, `pct_id` (PID4), `score`, `n_internal_gaps`, `shared`, `seed_mm` (seed mismatches), `seed_match` (seed_mm == 0), `in_top10`, `seed_rank`, `main_figure_n`, `albo_seq`, `aegypti_seq`. `rank` orders by shared, identity, then score. `seed_rank` orders the shared pairs by seed mismatches, then identity. `main_figure_n` is the number of the file `main_figure_alignment_<n>`. |
 | `sensitivity_summary.csv` | 18 rows, one per parameter combination: `n_mirnas`, `n_shared`, and `n_same_best_partner` (aal miRNAs whose best aae partner equals the baseline partner). |
 | `sensitivity_pair_stability.csv` | One row per pair that was shared in at least one combination, with `n_combos_shared` and `prop_combos_shared`. This is the table to cite for robustness. |
-| `sensitivity_best_partners.csv` | 828 rows (46 aal miRNAs x 18 combinations): best partner, `pct_id`, `n_internal_gaps`, `shared` and the parameters. Use it to follow a miRNA that is close to the threshold. |
+| `sensitivity_best_partners.csv` | 828 rows (46 aal miRNAs x 18 combinations): best partner, `pct_id`, `n_internal_gaps`, `shared` and the parameters. It allows following a miRNA that is close to the threshold. |
 
 ### `sequences/02-similarities-mirna-aedes/`
 
@@ -161,7 +175,7 @@ Of 46 aal miRNAs, 10 have an aae partner that is shared (PID4 >= 80% and no inte
 | 9 | aal-miR-33b-5p (up) | aae-miR-33-5p (down) | 89.5 | -1 | 5 | Related family members |
 | 10 | aal-miR-2a-3p (up) | aae-miR-2b-3p (down) | 87.2 | 0 | 7 | Related family members |
 
-- **Identical seed (main figure):** 5 pairs (ranks 1, 2, 3, 4, 8). These are the strongest candidates for shared function.
+- **Identical seed (main figure):** 5 pairs (ranks 1, 2, 3, 4, 8). These are the shared miRNA pairs used in the analysis (section 5).
 - **1-nt 5' offset:** ranks 5, 6 and 7 have an identical core sequence, but one miRNA starts one nucleotide earlier, which shifts the seed (6-7 mismatches). They may be isomiRs or annotation differences. This was not checked against miRBase or the source papers.
 - **Related family members:** ranks 9 and 10 have lower identity and different paralog names, so they are related, not the same miRNA.
 - **Renamed pairs:** 5 of the 10 pairs have the same name in both species (ranks 2, 4, 5, 7 and 8), which name matching also finds. The other 5 are named differently (ranks 1, 3, 6, 9 and 10), and only the sequence comparison finds them.
@@ -176,13 +190,16 @@ Of 46 aal miRNAs, 10 have an aae partner that is shared (PID4 >= 80% and no inte
 - `n_same_best_partner` ranges from 13 to 46 (46 is the baseline by definition). This is expected: the 36 aal miRNAs without a real counterpart receive whichever aae miRNA scores slightly higher under each setting. It does not affect the 10 shared pairs.
 - Not tested: the 80% threshold, the PID4 choice, and very cheap gaps (gap opening below 2). The result is stable mainly because of the wide gap in identity between rank 10 (87.2%) and rank 11 (72.3%).
 
+<!--
 ## Suggested text for the manuscript
 
 **Methods.** Mature miRNA sequences of *Ae. aegypti* (n = 32) and *Ae. albopictus* (n = 46) responding to DENV-2 were compared by global pairwise alignment (Needleman-Wunsch, `pwalign::pairwiseAlignment`, R) with a match score of +1, a mismatch score of -1, a gap opening penalty of 5 and a gap extension penalty of 2. Percent identity was calculated as identical positions divided by the mean length of the two sequences (PID4 in `pwalign`) [3][4]. For each *Ae. albopictus* miRNA, the *Ae. aegypti* miRNA with the highest percent identity was kept. A pair was considered shared when percent identity was at least 80% and the alignment had no internal gaps. The seed region (nucleotides 2-8) was compared on the original sequences. Robustness was assessed by repeating the analysis over 18 combinations of gap opening (2, 5, 10), gap extension (1, 2, 4) and mismatch score (-1, -2).
 
 **Results.** Ten *Ae. albopictus* miRNAs had a shared *Ae. aegypti* counterpart (percent identity 87.2-100%). Five pairs had an identical seed. All ten pairs were identified under all 18 parameter combinations.
 
-Check the numbers in these paragraphs against the CSV files before submission, and cite the sources below. **Note:** the sources have not been fully verified yet; see the reminder at the end of this file.
+The numbers in these paragraphs are to be checked against the CSV files before submission, and the sources below cited. The sources have not been re-read in full yet (see the reminder at the end of this file).
+
+-->
 
 ## Limitations
 
@@ -192,26 +209,38 @@ Check the numbers in these paragraphs against the CSV files before submission, a
 - The 1-nt offset pairs (ranks 5-7) may reflect isomiR annotation. Check them against miRBase and the source papers before reporting them as the same miRNA.
 - The sequences of both species are taken as reported in the source studies. Results depend on those reported isomiR sequences.
 - Not done: positive and negative controls (conserved miRNAs and shuffled sequences) and a Z-score against randomized sequences, which Raghava and Barton found tracks similarity better than percent identity for proteins [4].
-- The script has not been checked for the 12 R warnings reported on the last run. Run `warnings()` after sourcing.
+- A seed-based call does not test orthology and does not cover target recognition by the 3' end (section 5). No study of seed conservation in *Aedes* was found; the supporting studies are from mammals, teleosts and other metazoans.
 
 ## Sources
 
-1. pwalign: Pairwise Sequence Alignments vignette (Bioconductor). https://bioconductor.statistik.tu-dortmund.de/packages/3.21/bioc/vignettes/pwalign/inst/doc/PairwiseAlignments.pdf
-2. `pairwiseAlignment` reference (Biostrings). https://rdrr.io/bioc/Biostrings/man/pairwiseAlignment.html
-3. May ACW (2004). Percent sequence identity. *Structure*. https://consensus.app/papers/details/w:e60cbb28-4ac2-426a-9fe6-bbfd52adae8c/
-4. Raghava GPS, Barton GJ (2006). Quantification of the variation in percentage identity for protein sequence alignments. *BMC Bioinformatics*. https://consensus.app/papers/details/w:8a60f587-17de-451b-ae66-9ffbdf706e91/
-5. Manzano M et al. (2015). Divergent target recognition by coexpressed 5'-isomiRs of miR-142-3p and selective viral mimicry. *RNA*. https://doi.org/10.1261/rna.048876.114
-6. Nersisyan S et al. (2022). isomiRTar: a comprehensive portal of pan-cancer 5'-isomiR targeting. *PeerJ*. https://doi.org/10.7717/peerj.14205
-7. Bofill-De Ros X et al. (2020). IsomiRs: expanding the miRNA repression toolbox beyond the seed. *Biochim Biophys Acta Gene Regul Mech*. https://doi.org/10.1016/j.bbagrm.2019.03.005
-8. Tan GC et al. (2015). IsomiRs have functional importance. *Malays J Pathol*. https://pubmed.ncbi.nlm.nih.gov/26277662/
-9. Gagniuc PA et al. (2026). The sequence alignment problem: boundary conditions as the unifying principle. *Briefings in Bioinformatics*. https://consensus.app/papers/details/w:b7a8a770-fe8a-46c4-a46b-b54cdcc73290/ (background on global and local alignment and on parameter bias)
-10. Power et al. (2025, preprint). Comparative genomics reveals deep conservation and lineage-specific evolution of mammalian microRNAs. *bioRxiv*. https://consensus.app/papers/details/w:5067493e-4def-4fc5-962e-520d41eb34a2/ (seed is the most constrained region of mammalian miRNAs)
+1. Aboyoun P. Pairwise sequence alignments [Internet]. pwalign package vignette, Bioconductor 3.21; 2025 Jan 22 [cited 2026 Dec 30]. Available from: https://bioconductor.statistik.tu-dortmund.de/packages/3.21/bioc/vignettes/pwalign/inst/doc/PairwiseAlignments.pdf
+2. Aboyoun P, Gentleman R. pwalign: perform pairwise sequence alignments [Internet]. Bioconductor; [cited 2026 Dec 30]. doi:10.18129/B9.bioc.pwalign. Available from: https://bioconductor.org/packages/pwalign
+3. May ACW. Percent sequence identity: the need to be explicit. Structure. 2004;12(5):737-8. doi:10.1016/j.str.2004.04.001
+4. Raghava GPS, Barton GJ. Quantification of the variation in percentage identity for protein sequence alignments. BMC Bioinformatics. 2006;7:415. doi:10.1186/1471-2105-7-415
+5. Manzano M, Forte E, Raja AN, Schipma MJ, Gottwein E. Divergent target recognition by coexpressed 5'-isomiRs of miR-142-3p and selective viral mimicry. RNA. 2015;21(9):1606-20. doi:10.1261/rna.048876.114
+6. Nersisyan S, Gorbonos A, Makhonin A, Zhiyanov A, Shkurnikov M, Tonevitsky A. isomiRTar: a comprehensive portal of pan-cancer 5'-isomiR targeting. PeerJ. 2022;10:e14205. doi:10.7717/peerj.14205
+7. Bofill-De Ros X, Yang A, Gu S. IsomiRs: expanding the miRNA repression toolbox beyond the seed. Biochim Biophys Acta Gene Regul Mech. 2020;1863(4):194373. doi:10.1016/j.bbagrm.2019.03.005
+8. Tan GC, Dibb N. IsomiRs have functional importance. Malays J Pathol. 2015;37(2):73-81. PMID: 26277662
+9. Gagniuc PA, Gagniuc E. The sequence alignment problem: boundary conditions as the unifying principle. Brief Bioinform. 2026;27(3):bbag333. doi:10.1093/bib/bbag333 (background on global and local alignment and on parameter bias)
+10. Power S, Huang Z. Comparative genomics reveals deep conservation and lineage-specific evolution of mammalian microRNAs. bioRxiv [Preprint]. 2025 Dec 25. doi:10.64898/2025.12.23.696236 (the seed is the most constrained region of mammalian miRNAs)
+11. Desvignes T, Sydes J, Montfort J, Bobe J, Postlethwait JH. Evolution after whole-genome duplication: teleost microRNAs. Mol Biol Evol. 2021;38(8):3308-31. doi:10.1093/molbev/msab105
+12. Peterson KJ, Beavan A, Chabot PJ, McPeek MA, Pisani D, Fromm B, et al. MicroRNAs as indicators into the causes and consequences of whole-genome duplication events. Mol Biol Evol. 2022;39(1):msab344. doi:10.1093/molbev/msab344
+13. Hill CG, Jabbari N, Matyunina LV, McDonald JF. Functional and evolutionary significance of human microRNA seed region mutations. PLoS One. 2014;9(12):e115241. doi:10.1371/journal.pone.0115241
+14. Friedman RC, Farh KK, Burge CB, Bartel DP. Most mammalian mRNAs are conserved targets of microRNAs. Genome Res. 2009;19(1):92-105. doi:10.1101/gr.082701.108
+15. Bartel DP. Metazoan microRNAs. Cell. 2018;173(1):20-51. doi:10.1016/j.cell.2018.03.006
+16. Bartel DP. MicroRNAs: target recognition and regulatory functions. Cell. 2009;136(2):215-33. doi:10.1016/j.cell.2009.01.002
+17. Artzi S, Kiezun A, Shomron N. miRNAminer: a tool for homologous microRNA gene search. BMC Bioinformatics. 2008;9:39. doi:10.1186/1471-2105-9-39
+18. Langschied F, Leisegang MS, Brandes RP, Ebersberger I. ncOrtho: efficient and reliable identification of miRNA orthologs. Nucleic Acids Res. 2023;51(13):e71. doi:10.1093/nar/gkad467
+19. Łaski A, Brümmer A, Lucic M, Federici E, Mestres-Pascual I, Imig J, et al. Seedless 3' pairing enables miR-17 family miRNAs to seize let-7 target sites. Nucleic Acids Res. 2026;54(15):gkag767. doi:10.1093/nar/gkag767
+20. Wheeler BM, Heimberg AM, Moy VN, Sperling EA, Holstein TW, Heber S, et al. The deep evolution of metazoan microRNAs. Evol Dev. 2009;11(1):50-68. doi:10.1111/j.1525-142X.2008.00302.x
 
 No source in this list validates the specific gap penalties or the 80% threshold.
 
+<!-- 
 > **Reminder (TODO): re-check the sources before submission.**
-> - These references were collected with literature searches and were not re-read in full. Open each paper and confirm the authors, year, journal, DOI and the claim it is cited for.
-> - Sources 9 and 10 are background only. Source 10 is a bioRxiv preprint (not peer reviewed), so check whether it has been published.
+> - The authors, year, journal and DOI of sources 3 to 10 were checked against PubMed and bioRxiv on 2026-12-30. The papers were not re-read in full: open each one and confirm the claim it is cited for.
+> - Sources 9 and 10 are background only. Source 10 is a bioRxiv preprint (not peer reviewed); bioRxiv listed no journal version on 2026-12-30.
 > - Sources 3 and 4 study proteins. They support the choice of the PID denominator, not any identity threshold for miRNAs.
 > - The 1-nt 5' offset pairs (ranks 5-7) still need to be checked against miRBase and the source papers.
 > - Check that the text in the manuscript still matches the CSV files if the script is re-run with different data or parameters.
+-->

@@ -2,7 +2,7 @@
 
 This folder takes the immune (and immune-adjacent) enrichments of the predicted targets of the DENV-2 responsive miRNAs of *Aedes aegypti* (aae) and *Aedes albopictus* (aal) and turns them into the input tables for Cytoscape: which proteins sit behind each enriched term, and which broad functional category each protein belongs to. **What matters most is to see which targets might influence immune pathways (or immune-adjacent ones), or mobile elements, in the mosquito against arboviruses.**
 
-I did it in six scripts: (1) the network tables (arrows and nodes), (2) a table with the categories of every protein node, (3) the Cytoscape-ready node tables with the category columns, a palette and a bar plot, (4) smaller versions of the networks for the paper, (5) the networks drawn in Cytoscape through RCy3, and (6) the category rings drawn on the protein nodes through RCy3. <!-- A seventh script (Python, optional, not tracked by git) checks the DOIs of the references behind the category tags that come from knowledge of the gene.--> Run the scripts from the repository root, because the paths are relative.
+The step has six scripts: (1) the network tables (arrows and nodes), (2) a table with the categories of every protein node, (3) the Cytoscape-ready node tables with the category columns, a palette and a bar plot, (4) smaller versions of the networks for the paper, (5) the networks drawn in Cytoscape through RCy3, and (6) the category rings drawn on the protein nodes through RCy3. <!-- A seventh script (Python, optional, not tracked by git) checks the DOIs of the references behind the category tags that come from knowledge of the gene.--> Run the scripts from the repository root, because the paths are relative.
 
 Every number in this document comes from a file of the repository. The file is named where it matters.
 
@@ -73,7 +73,7 @@ Only the groups of the sub-tab "Significant immune enrichments" of the STRING pa
 
 How the groups were chosen, and what was left out:
 
-- **G1 is not used**, because the same enrichments appear in G2 and G3 (up and down). Say this in the manuscript.
+- **G1 is not used**, because the same enrichments appear in G2 and G3 (up and down). This is to be stated in the manuscript.
 - **G4b is not used**, because it is the same set as G4 (the script checks it and stops if it is not).
 - **G4 is labelled `down`.** In the table it is `both`, but at FDR <= 0.01 only aae has enrichment for the common miRNAs, and all the common miRNAs of aae are down-regulated.
 - **aal-miR-193-5p is not used** (it is not in the immune table).
@@ -163,7 +163,7 @@ Number of nodes by primary category (`node_categories_reviewed.csv`):
 | Unknown / insufficient annotation | 5 | 1 | 6 |
 | **Total** | **110** | **67** | **177** |
 
-Rules worth knowing:
+Category rules:
 
 - `Unknown` is never combined with another category.
 - Nodes with conflicting annotation (UBA1 of aal, Q17NA0 and Q17NA3) are `Unknown`, not forced into a category. J9I002, Q16M89 and TM2D2 are `Unknown` too.

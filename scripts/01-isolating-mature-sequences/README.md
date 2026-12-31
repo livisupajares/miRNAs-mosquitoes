@@ -21,6 +21,17 @@ Located in `databases/01-isolating-mature-sequences/`:
 - `aae-mirna.csv`: *Aedes aegypti* miRNAs with expression data per study (infection, expression direction, citation, etc.).
 - `aal-mirna.csv`: *Aedes albopictus* miRNAs with expression data per study.
 
+## Curation of the input tables
+
+Each miRNA is recorded as a separate entry for every unique combination of study, biological condition, tissue or cell type and infection status. A miRNA reported in more than one study, or under different conditions (for example DENV-2 infection in midguts versus whole mosquitoes, or different developmental stages), has several entries. The entries keep the miRNA name, species, reference, experimental design, tissue or cell line, infection agent, direction of regulation and supporting evidence. Inclusion or exclusion is therefore decided for each piece of evidence and not for the miRNA as a whole.
+
+Inclusion and exclusion criteria for DENV-2-associated miRNAs (as described in the manuscript Methods):
+
+- The miRNAs reported as differentially expressed during DENV-2 infection in Xu et al. [1] were checked in the corresponding publications (status and direction of regulation).
+- A study is included if it (i) used *Aedes* mosquitoes or mosquito-derived cell lines infected with DENV-2, (ii) specified the tissue or cell line analyzed, and (iii) provided evidence of differential expression.
+- RNA-Seq studies must report |log2FC| >= 1 (a few applied stricter thresholds, for example |log2FC| >= 2). RT-qPCR studies must compare DENV-2-infected samples directly with uninfected controls under matched conditions.
+- A study is excluded if its read counts are extremely low without orthogonal validation, or if its expression levels are missing or inconsistent with the values reported by Xu et al. [1].
+
 ## Workflow
 
 ### `cleaning-data-aae.R`
@@ -58,6 +69,10 @@ The FASTA files are the input of the target prediction step (`scripts/03-mirna-t
 
 - **Naming (*Ae. aegypti*):** miRNA names follow miRBase (v23.1 conventions). For example, `aae-miR-34-5p` is `aae-miR-34-3p` for the mature sequence used, and `aae-miR-999-5p` is `aae-miR-999`.
 - **Naming (*Ae. albopictus*):** There are no *Ae. albopictus* miRNAs in miRBase. Names and mature sequences in `aal-mirna.csv` are used as reported in the source studies, so they may not follow miRBase conventions (for example, names without an arm suffix).
-- **IsomiRs:** Some DENV miRNA sequences are taken as reported in the original study (for example Campbell et al., 2014) and may be isomiRs of the miRBase mature sequence (shifted or trimmed ends). A 5' shift changes the seed region and therefore the predicted targets. A mismatch against miRBase in `scripts/00-mirbase-scrapping/01-diff-mirbasev22-v23.R` is not necessarily an error.
+- **IsomiRs:** Some DENV miRNA sequences are taken as reported in the original study (for example Campbell et al., 2014) and may be isomiRs of the miRBase mature sequence (shifted or trimmed ends). A 5' shift changes the seed region and therefore the predicted targets. A mismatch against miRBase is not necessarily an error: the sequences reported in the original papers can differ from the miRBase mature sequence by a shifted or trimmed end.
 - **Ambiguous miRNAs (*Ae. albopictus*):** miRNAs reported as both up- and down-regulated in DENV studies are excluded from every output of `cleaning-data-aal.R`.
 - **Re-running:** If `aae-mirna.csv` or `aal-mirna.csv` changes, re-run the matching script and update the hard-coded miRNA name lists in the downstream target prediction scripts, then re-run target prediction.
+
+## Sources
+
+1. Xu TL, Sun YW, Feng XY, Zhou XN, Zheng B. Development of miRNA-based approaches to explore the interruption of mosquito-borne disease transmission. Front Cell Infect Microbiol. 2021;11:665444. doi:10.3389/fcimb.2021.665444

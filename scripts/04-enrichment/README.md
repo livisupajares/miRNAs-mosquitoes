@@ -2,7 +2,7 @@
 
 This folder takes the predicted targets of the DENV-2 responsive miRNAs of *Aedes aegypti* (aae) and *Aedes albopictus* (aal) and answers one question: which biological processes are enriched among them, and which proteins are behind each process? **What matters most is to know which of these targets might influence immune pathways (or immune-adjacent ones), or endonucleases and mobile elements, in the mosquito against arboviruses.**
 
-I did it in five parts: save the ids, download the sequences (UniProt API), run STRING (enrichment) and eggNOG-mapper (annotation) on the web servers, annotate the enriched proteins with the UniProt, UniParc and VectorBase APIs (plus the eggNOG tables), and tidy everything into the final tables. The STRING and eggNOG runs were done by hand on web servers, so they are written down here with their settings. Everything else is a script. Run the scripts from the repository root, because the paths are relative.
+The step has five parts: save the ids, download the sequences (UniProt API), run STRING (enrichment) and eggNOG-mapper (annotation) on the web servers, annotate the enriched proteins with the UniProt, UniParc and VectorBase APIs (plus the eggNOG tables), and tidy everything into the final tables. The STRING and eggNOG runs were done by hand on web servers, so they are written down here with their settings. Everything else is a script. Run the scripts from the repository root, because the paths are relative.
 
 Every number in this document comes from a file of the repository (the statistics CSVs, the fused tables or the final tables). The file is named where it matters.
 
@@ -22,15 +22,15 @@ Every number in this document comes from a file of the repository (the statistic
 
 <p align="center"><img src="docs/img/01-overview.png" alt="Overview of the enrichment pipeline" width="580"></p>
 
-The flowcharts use the usual symbols: ovals are the start and the end, rectangles are processes (a script), inverted trapezoids are manual steps (the web servers I used by hand), parallelograms are data or files, and diamonds are decisions, with the yes / no branches labeled. Dashed shapes are things not done (or not imported) yet. The flowchart sources are in `docs/flowcharts/` (Graphviz `.dot` files). The PNG files are the ones that were rendered and checked.
+The flowcharts use the usual symbols: ovals are the start and the end, rectangles are processes (a script), inverted trapezoids are manual steps (the web servers used by hand), parallelograms are data or files, and diamonds are decisions, with the yes / no branches labeled. Dashed shapes are things not done (or not imported) yet. The flowchart sources are in `docs/flowcharts/` (Graphviz `.dot` files). The PNG files are the ones that were rendered and checked.
 
 In words:
 
 1. The ids of the targets are saved in text files, one file per group.
 2. The sequences of those ids are downloaded as FASTA files.
-3. The FASTA files go to STRING, which gives the enriched terms (and the PPI networks, not imported yet). At the same time, the FASTA of G1 (all targets) of each species goes to eggNOG-mapper.
+3. The FASTA files go to STRING, which gives the enriched terms and the PPI networks (the networks are handled in `scripts/07-ppi-networks/README.md`). At the same time, the FASTA of G1 (all targets) of each species goes to eggNOG-mapper.
 4. The STRING tables are fused, expanded to one row per protein and annotated with UniProt, UniParc and VectorBase.
-5. Some enriched proteins were never sent to eggNOG, so I found them, downloaded their sequences and ran eggNOG a second time only for them.
+5. Some enriched proteins were never sent to eggNOG, so they were identified, their sequences were downloaded and eggNOG was run a second time only for them.
 6. The eggNOG and UniProt annotations are merged and the final tables are written.
 
 ## Folders and scripts
@@ -72,12 +72,12 @@ Where things are saved:
 
 ## The groups (G1 to G7)
 
-A group is a set of targets that I sent to STRING as one analysis. The same group name is used in the file names (`g1_aae-all_0.6.tsv`), in the `group` column of the tables and in the folders of the FASTA files.
+A group is a set of targets sent to STRING as one analysis. The same group name is used in the file names (`g1_aae-all_0.6.tsv`), in the `group` column of the tables and in the folders of the FASTA files.
 
-First, two words I use all the time:
+Two terms used throughout:
 
 - **Up / down**: the miRNA is up- or down-regulated during DENV-2 infection in that species. In aae there are 32 miRNAs (4 up, 28 down). In aal there are 46 (24 up, 22 down). (See `scripts/03-mirna-target-pred/README.md`.)
-- **Common miRNAs**: miRNAs that are paired between the two species. I took the top 10 shared pairs of the pairwise alignment and kept the 5 pairs with 0 mismatches in the seed region (nucleotides 2 to 8). They are miR-10, miR-124, miR-276, miR-281 and miR-2945. Details are in `scripts/02-similarities-mirna-aedes/README.md`. In aae all five common miRNAs are down-regulated. In aal, miR-276-5p, miR-281-3p and miR-2945-3p are up-regulated and miR-10-5p and miR-124 are down-regulated.
+- **Common miRNAs**: miRNAs that are paired between the two species. The top 10 shared pairs of the pairwise alignment were taken, and the 5 pairs with 0 mismatches in the seed region (nucleotides 2 to 8) were kept. They are miR-10, miR-124, miR-276, miR-281 and miR-2945. Details are in `scripts/02-similarities-mirna-aedes/README.md`. In aae all five common miRNAs are down-regulated. In aal, miR-276-5p, miR-281-3p and miR-2945-3p are up-regulated and miR-10-5p and miR-124 are down-regulated.
 
 | Group | Name | Targets of | `mirna_regulation` | `common_both_species` | Folder of the FASTA / txt |
 | --- | --- | --- | --- | --- | --- |
@@ -97,7 +97,7 @@ Some details that are easy to forget:
 - G1 to G4b are **pooled** (all the targets of the group in one list). G5a to G7 are **per miRNA** (one list for each miRNA). The fused tables are split like this: `all-stringdb.csv` for the pooled groups and `per-mirna-stringdb.csv` for the per-miRNA groups.
 - G4 is the union of the targets of the 5 common miRNAs. For aae it is the same list as G4b, because all five are down. That is why aae has no G4a.
 - The common miRNAs are not repeated in G6 and G7. Their per-miRNA analyses are G5a and G5b.
-- The `common` miRNAs of aal changed from an older version of this analysis because I changed the parameters of the pairwise alignment. The current groups use the current alignment.
+- The `common` miRNAs of aal changed from an older version of this analysis because the parameters of the pairwise alignment were changed. The current groups use the current alignment.
 
 How many targets each group has, and how many of those groups had significant enrichment (FDR <= 0.01):
 
@@ -114,7 +114,7 @@ How many targets each group has, and how many of those groups had significant en
 | G6 | 4 files | 21 files | 4 miRNAs, 324 rows (247 different terms) | 12 miRNAs, 36 terms |
 | G7 | 23 files | 20 files | 22 miRNAs, 637 rows (520 different terms) | 9 miRNAs, 18 terms |
 
-("Terms" are the rows of the fused tables with `export_status = exported`. For the per-miRNA groups the same term can appear for several miRNAs, so I give rows and different terms. "Files" is the number of per-miRNA id lists.)
+("Terms" are the rows of the fused tables with `export_status = exported`. For the per-miRNA groups the same term can appear for several miRNAs, so rows and different terms are both given. "Files" is the number of per-miRNA id lists.)
 
 Groups with no significant enrichment have no STRING export. They are not dropped: the fused table has one row for each of them with `export_status = no export` and the reason in `export_note`.
 
@@ -134,19 +134,19 @@ Some aae targets have a UniParc id (`UPI...`) and not a UniProt accession, becau
 
 `03-dedupe-fasta-records.py` checks that the number of records is the number of ids minus the unresolved ids minus the duplicates. aae lost 3 records in G1 (4,483 ids, 4,480 records), 1 in G2 and 2 in G3. aal lost none.
 
-`04-split-common-fasta-by-regulation.py` is only for the common groups. It copies the FASTA of each common miRNA from the up or down per-miRNA folder and builds `common-up` and `common-down` from them. It does not download anything. I only need it again if the list of common miRNAs changes.
+`04-split-common-fasta-by-regulation.py` is only for the common groups. It copies the FASTA of each common miRNA from the up or down per-miRNA folder and builds `common-up` and `common-down` from them. It does not download anything. It is needed again only if the list of common miRNAs changes.
 
 In the FASTA files of G1, a record that comes from an active entry has a header like `>tr|ACCESSION|NAME`. A record of a deleted entry has a header like `>UPI... status=...`. This matters later, in step 5.
 
 ### Step 2. STRING (web server, by hand)
 
-I uploaded the FASTA file of every group to STRING and exported the enrichment tables as `.tsv`. The files are named `<group>_<species>-<set>_<similarity>.tsv`, for example `g1_aae-all_0.6.tsv` or `g6_aal-miR-87.tsv`. A file with `-imm` in the name has only the immune-related terms of the same analysis (62 complete tables and 12 immune subsets, 74 files in total).
+The FASTA file of every group was uploaded to STRING and the enrichment tables were exported as `.tsv`. The files are named `<group>_<species>-<set>_<similarity>.tsv`, for example `g1_aae-all_0.6.tsv` or `g6_aal-miR-87.tsv`. A file with `-imm` in the name has only the immune-related terms of the same analysis (62 complete tables and 12 immune subsets, 74 files in total).
 
-The number at the end is the value of "merge rows by similarity" that I used in the web server (0.6 or 0.7). It is not the confidence score of the network. G1 aae used 0.6, and G1 aal, G2 aal and G3 aae used 0.7. The other files have no value in their name, so the fused table has `merge_similarity` empty for them.
+The number at the end is the value of "merge rows by similarity" used in the web server (0.6 or 0.7). It is not the confidence score of the network. G1 aae used 0.6, and G1 aal, G2 aal and G3 aae used 0.7. The other files have no value in their name, so the fused table has `merge_similarity` empty for them.
 
 The settings of STRING are in [Settings of the external tools](#settings-of-the-external-tools).
 
-**The PPI networks.** In the same STRING runs I also got the protein-protein interaction networks. They are saved, but I have not imported them into this pipeline yet. Their network links are in my notes (Google Doc of parameters).
+**The PPI networks.** The same STRING runs also gave the protein-protein interaction networks. Their import and the Cytoscape/NDEx steps are described in `scripts/07-ppi-networks/README.md`.
 
 ### Step 3. Fuse, expand and annotate (`02-fetch-prot-names-enriched-processes`)
 
@@ -159,7 +159,7 @@ The settings of STRING are in [Settings of the external tools](#settings-of-the-
 **03-annotation-uniprot.py.** Every distinct protein id is asked once (2,820 ids in total), and the answer is copied to all the rows with that id.
 
 - **UniProtKB REST**: protein name, function, GO biological process, GO molecular function, keywords and sequence similarity. 494 of the 2,820 ids are active.
-- **UniParc**: for the ids that UniProt deleted (2,326 of 2,820, `uniprot_status = inactive_deleted`) there is no entry any more. For those I used UniParc: protein name, the InterPro entries hit by the sequence, and the predicted keywords. These values are predictions, so the column `annotation_from_uniparc` says `yes` when the values came from there (2,127 ids). If a deleted entry was merged into one current accession, that accession is annotated and written in `uniprot_id_current`.
+- **UniParc**: for the ids that UniProt deleted (2,326 of 2,820, `uniprot_status = inactive_deleted`) there is no entry any more. For those, UniParc was used: protein name, the InterPro entries hit by the sequence, and the predicted keywords. These values are predictions, so the column `annotation_from_uniparc` says `yes` when the values came from there (2,127 ids). If a deleted entry was merged into one current accession, that accession is annotated and written in `uniprot_id_current`.
 - **VectorBase web service**: product description and gene name for each id. 2,817 of the 2,820 ids have a description. It needs a personal API key. The script reads it only from the environment variable `VEUPATHDB_API_KEY`. The key is never written in the script, the logs or the cache.
 
 The STRING `annotation` column is renamed `annotation_string`.
@@ -168,7 +168,7 @@ The STRING `annotation` column is renamed `annotation_string`.
 
 ### Step 4. eggNOG-mapper, first run (web server, by hand)
 
-At the same time as STRING, I ran eggNOG-mapper (legacy version) on the FASTA of **G1** of each species: `uniprot-aae-miranda-all.fasta` (4,480 sequences) and `uniprot-aal-miranda-all.fasta` (1,564 sequences). I used G1 because it has all the targets of the species. This way I did not have to run eggNOG for every group. eggNOG annotates proteins, not groups, so one table per species is enough, and later it is joined by protein id.
+At the same time as STRING, eggNOG-mapper (legacy version) was run on the FASTA of **G1** of each species: `uniprot-aae-miranda-all.fasta` (4,480 sequences) and `uniprot-aal-miranda-all.fasta` (1,564 sequences). G1 was used because it has all the targets of the species, so eggNOG did not have to be run for every group. eggNOG annotates proteins, not groups, so one table per species is enough, and later it is joined by protein id.
 
 The tables came as Excel files in `databases/04-eggnog-annotation/`: `g1_aae_all_eggnog.xlsx` (4,437 rows) and `g1_aal_all_eggnog.xlsx` (1,480 rows). eggNOG does not list the sequences it found no hit for, so the rows are fewer than the sequences.
 
@@ -176,7 +176,7 @@ The tables came as Excel files in `databases/04-eggnog-annotation/`: `g1_aae_all
 
 <p align="center"><img src="docs/img/04-eggnog.png" alt="Flowchart of the eggNOG steps" width="600"></p>
 
-When I compared the enriched proteins with the eggNOG input, some enriched ids were not in it. `03-uniprot-ids-txt.R` finds them by looking at the headers of the G1 FASTA files: an enriched id counts as already run if its accession is in a header, or its UniParc id (column `uniparc_id`) is.
+Comparing the enriched proteins with the eggNOG input showed that some enriched ids were not in it. `03-uniprot-ids-txt.R` finds them by looking at the headers of the G1 FASTA files: an enriched id counts as already run if its accession is in a header, or its UniParc id (column `uniparc_id`) is.
 
 | | aae | aal |
 | --- | --- | --- |
@@ -187,9 +187,9 @@ When I compared the enriched proteins with the eggNOG input, some enriched ids w
 
 The script writes `aae_missing_eggnog.txt`, `aal_missing_eggnog.txt` and `missing_eggnog_ids.csv` (with the reason and the status of each id) to `results/03-enrichment/05-eggnog-annotation/uniprot_ids_txt/`.
 
-Then I used the python script again, with the `eggnog-missing` option, to get their sequences. 5 ids failed the first time. I fixed the script so that it uses the UniParc ids as a hint, and then they downloaded. The FASTA files are in `sequences/04-enrichment/01-eggnog-input-missing/` (`aae_missing_eggnog.fasta`: 179 sequences, `aal_missing_eggnog.fasta`: 95).
+The python script was then used again, with the `eggnog-missing` option, to get their sequences. 5 ids failed the first time. The script was fixed to use the UniParc ids as a hint, and then they downloaded. The FASTA files are in `sequences/04-enrichment/01-eggnog-input-missing/` (`aae_missing_eggnog.fasta`: 179 sequences, `aal_missing_eggnog.fasta`: 95).
 
-I ran those two files through eggNOG-mapper (legacy, same settings). The tables are `g1_aae_all_eggnog_missing.xlsx` (178 rows) and `g1_aal_all_eggnog_missing.xlsx` (95 rows).
+Those two files were run through eggNOG-mapper (legacy, same settings). The tables are `g1_aae_all_eggnog_missing.xlsx` (178 rows) and `g1_aal_all_eggnog_missing.xlsx` (95 rows).
 
 ### Step 6. eggNOG statistics and merge (`04-eggnog-statistics.R`, `05-merge-eggnog-uniprot-ann.R`)
 
@@ -215,7 +215,7 @@ An id counts as **not annotated** when it has no eggNOG row (`no_eggnog_hit`) or
 
 ### STRING
 
-The same settings were used for all the groups. STRING version 12.5. Reference: Szklarczyk D, Nastou K, Koutrouli M, Kirsch R, Mehryary F, Hachilif R, Hu D, Peluso ME, Huang Q, Fang T, Doncheva NT, Pyysalo S, Bork P, Jensen LJ, von Mering C. The STRING database in 2025: protein networks with directionality of regulation. *Nucleic Acids Res*. 2025 Jan 6;53(D1):D730-D737. [doi:10.1093/nar/gkae1113](https://doi.org/10.1093/nar/gkae1113). PMID: 39558183; PMCID: PMC11701646.
+The same settings were used for all the groups. STRING version 12.5. Reference: Szklarczyk D, Nastou K, Koutrouli M, Kirsch R, Mehryary F, Hachilif R, et al. The STRING database in 2025: protein networks with directionality of regulation. *Nucleic Acids Res*. 2025;53(D1):D730-7. [doi:10.1093/nar/gkae1113](https://doi.org/10.1093/nar/gkae1113).
 
 | Setting | Value |
 | --- | --- |
@@ -226,7 +226,7 @@ The same settings were used for all the groups. STRING version 12.5. Reference: 
 | Minimum required interaction score | 0.400 (medium confidence) |
 | Max number of interactors to show | 1st shell: none. 2nd shell: none |
 | Disconnected nodes | Hidden |
-| FDR stringency | High, 1 percent (I report FDR <= 0.01) |
+| FDR stringency | High, 1 percent (FDR <= 0.01 is reported) |
 | Background | Whole genome (default) |
 | Merge rows by term similarity | 0.6 or 0.7, see step 2 |
 | Minimum count in network | 2 |
@@ -239,7 +239,7 @@ The network clustering of STRING used the Leiden algorithm, and only to explore 
 
 ### eggNOG-mapper
 
-Both runs (first run on G1, second run on the missing ids) used the **legacy** web server, eggNOG-mapper v2.1.14 with the eggNOG 5.0 database. The settings, as I wrote them down:
+Both runs (first run on G1, second run on the missing ids) used the **legacy** web server, eggNOG-mapper v2.1.14 with the eggNOG 5.0 database. The settings, as recorded:
 
 | Setting | Value |
 | --- | --- |
@@ -272,18 +272,18 @@ The jobs on the eggNOG-mapper server:
 
 The eggNOG terms (GO, KEGG, COG, PFAM, EC and gene names) are transferred from the orthologs inside the automatic taxonomic scope. Each annotation carries a confidence tag.
 
-- eggNOG-mapper (the tool): Cantalapiedra CP, Hernández-Plaza A, Letunic I, Bork P, Huerta-Cepas J. eggNOG-mapper v2: Functional Annotation, Orthology Assignments, and Domain Prediction at the Metagenomic Scale. *Mol Biol Evol*. 2021;38(12):5825-5829. [doi:10.1093/molbev/msab293](https://doi.org/10.1093/molbev/msab293)
-- eggNOG 5.0 (the database): Huerta-Cepas J, Szklarczyk D, Heller D, et al. eggNOG 5.0: a hierarchical, functionally and phylogenetically annotated orthology resource. *Nucleic Acids Res*. 2019;47(D1):D309-D314. [doi:10.1093/nar/gky1085](https://doi.org/10.1093/nar/gky1085)
+- eggNOG-mapper (the tool): Cantalapiedra CP, Hernández-Plaza A, Letunic I, Bork P, Huerta-Cepas J. eggNOG-mapper v2: functional annotation, orthology assignments, and domain prediction at the metagenomic scale. *Mol Biol Evol*. 2021;38(12):5825-9. [doi:10.1093/molbev/msab293](https://doi.org/10.1093/molbev/msab293)
+- eggNOG 5.0 (the database): Huerta-Cepas J, Szklarczyk D, Heller D, Hernández-Plaza A, Forslund SK, Cook H, et al. eggNOG 5.0: a hierarchical, functionally and phylogenetically annotated orthology resource based on 5090 organisms and 2502 viruses. *Nucleic Acids Res*. 2019;47(D1):D309-14. [doi:10.1093/nar/gky1085](https://doi.org/10.1093/nar/gky1085)
 
 ### UniProt, UniParc and VectorBase
 
-| Service | How I used it |
+| Service | Use |
 | --- | --- |
 | UniProtKB REST (`rest.uniprot.org/uniprotkb/<id>`) | Name, function, GO P / F, keywords, similarity. Marks inactive entries (`inactive_deleted`, `inactive_merged`...). |
 | UniParc | Only for ids that UniProt deleted and could not annotate through a successor. Values are predictions, flagged with `annotation_from_uniparc`. |
 | VectorBase web service (VEuPathDB) | Search of the ids as a list, then the standard transcript report with the product description and gene name. Ids are sent in batches of 100. If an id has more than one value, they go to `annotation_vb_2`, `annotation_vb_3`... |
 
-**About the VectorBase fetch.** VectorBase (VEuPathDB) has no simple "ask one id" call for this, so `03-annotation-uniprot.py` uses its web service the same way the website does. First it saves the ids of a batch as a list in the VectorBase account (`POST /users/current/datasets`, which returns a list number). Then it runs the transcript search `GeneByLocusTag` on that list and reads the standard report (product description and gene name). Every result row is tied back to the id I sent through its `input_id`. Each batch leaves one small saved list in the VectorBase account. The API key comes only from `VEUPATHDB_API_KEY`, and is never saved in the files.
+**About the VectorBase fetch.** VectorBase (VEuPathDB) has no simple "ask one id" call for this, so `03-annotation-uniprot.py` uses its web service the same way the website does. First it saves the ids of a batch as a list in the VectorBase account (`POST /users/current/datasets`, which returns a list number). Then it runs the transcript search `GeneByLocusTag` on that list and reads the standard report (product description and gene name). Every result row is tied back to the id that was sent, through its `input_id`. Each batch leaves one small saved list in the VectorBase account. The API key comes only from `VEUPATHDB_API_KEY`, and is never saved in the files.
 
 The answers of the three services are cached in `results/03-enrichment/04-enrich-full-anotation/output_uniprot_annotation/cache/`, so running the script again does not repeat the requests.
 
@@ -324,7 +324,7 @@ From `results/03-enrichment/05-eggnog-annotation/statistics/eggnog-summary.csv`.
 
 `aae_per_mirna_immune` is empty: no per-miRNA immune term was found in aae. In `aae_all`, 2 ids have no eggNOG row at all, and in `aal_all` 3 (the other not annotated ids have a row with everything NA).
 
-The most common way of matching is by UniParc id, because most of the targets are deleted entries that I sent to eggNOG as UniParc sequences.
+The most common way of matching is by UniParc id, because most of the targets are deleted entries that were sent to eggNOG as UniParc sequences.
 
 ### Annotation of the final tables
 
@@ -392,7 +392,7 @@ There is one row per protein of each enriched term, so a term appears many times
 | `export_status`, `export_note` | `exported`, or `no export` with the reason (placeholder rows of groups without significant enrichment). |
 | `term_ID`, `term_description` | The enriched term (GO, KEGG, Reactome, etc.). |
 | `observed_gene_count`, `background_gene_count` | Proteins of the group with the term, and proteins of the genome with the term. |
-| `strength`, `signal`, `false_discovery_rate` | STRING enrichment values. I only keep FDR <= 0.01. |
+| `strength`, `signal`, `false_discovery_rate` | STRING enrichment values. Only FDR <= 0.01 is kept. |
 | `uniprot_id` | The protein id of the STRING network (the accession, also for deleted ones). |
 | `protein_name` | Name of the protein (only in `prot_final_exp_ann_*`), see step 7. |
 | `matching_proteins_labels_network` | The label that STRING shows for the protein. |
@@ -410,14 +410,14 @@ There is one row per protein of each enriched term, so a term appears many times
 | `is_immune_non_domain` | `yes` if the term is immune and its `dataset` is not InterPro, UniProt Keywords, Pfam or SMART. |
 | `enrichment_method`, `protein_db` | `stringdb` and the version (`STRINGv12.5`). |
 | `taxon_id`, `assembly_name`, `stringdb_id` | Species metadata (7159 / 7160). |
-| `merge_similarity` | Value of "merge rows by term similarity" used in STRING (0.6 or 0.7, empty if I did not keep it). |
+| `merge_similarity` | Value of "merge rows by term similarity" used in STRING (0.6 or 0.7, empty if it was not recorded). |
 
 ## Things to keep in mind
 
 - **Both species are poorly annotated, *Ae. albopictus* much worse.** *Ae. aegypti* also has many proteins with no name or function, but *Ae. albopictus* is far worse. This shows in the smaller number of enriched terms in *Ae. albopictus*. It is not a failure of the pipeline.
 - **Mobile elements.** Terms like reverse transcriptase are kept as possible but not conclusive, because the annotation of these species is incomplete.
 - **Deleted UniProt entries.** Most of the targets (2,326 of the 2,820 enriched ids) were deleted from UniProtKB. Their annotation comes from UniParc (predicted) or from eggNOG. This is why there are two flags: `uniprot_status` and `annotation_from_uniparc`.
-- **STRING PPI networks** are done but not imported yet.
+- **STRING PPI networks** are covered in `scripts/07-ppi-networks/README.md`.
 
 ## Order to run everything
 
