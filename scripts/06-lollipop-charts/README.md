@@ -96,3 +96,15 @@ Rscript scripts/06-lollipop-charts/01-tidy-fold-enrichment-graph.R
 ```
 
 The header of the script explains its input, its output and its settings.
+
+## Software versions
+
+R 4.6.2. Package versions are those locked in `renv.lock` at the root of the repository (`renv::restore()`).
+
+| R package | Version |
+| --- | --- |
+| dplyr | 1.2.1 |
+| ggplot2 | 4.0.5 |
+| scales | 1.4.0 |
+| stringr | 1.6.0 |
+| tidyplots | 0.4.0 |

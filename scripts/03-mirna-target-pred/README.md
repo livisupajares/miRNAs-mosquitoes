@@ -364,3 +364,14 @@ Packages: dplyr, tidyr, tidylog, biomaRt (the fetch and control scripts).
 - The scripts in `scripts/04-enrichment/00-save-uniprot-ids/` still read the old outputs of the add-target-names scripts and have to be updated to the `unique-ids` files.
 - `databases/.../aae_up`, `aae_down`, `aal_up` and `results/01-target-prediction/00-miRNAconsTarget/` hold results of the previous version of the pipeline and are not read by the current scripts.
 - `03-aae-down-add-target-names.R` was replaced by the group loop of `02-aae-add-target-names.R` and moved to `scripts/not-used/`.
+
+## Software versions
+
+R 4.6.2; Bioconductor 3.24. Package versions are those locked in `renv.lock` at the root of the repository (`renv::restore()`).
+
+| R package | Version |
+| --- | --- |
+| biomaRt | 2.70.7 |
+| dplyr | 1.2.1 |
+| tidylog | 1.1.0 |
+| tidyr | 1.3.2 |

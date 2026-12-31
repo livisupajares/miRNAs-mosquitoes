@@ -73,6 +73,14 @@ The FASTA files are the input of the target prediction step (`scripts/03-mirna-t
 - **Ambiguous miRNAs (*Ae. albopictus*):** miRNAs reported as both up- and down-regulated in DENV studies are excluded from every output of `cleaning-data-aal.R`.
 - **Re-running:** If `aae-mirna.csv` or `aal-mirna.csv` changes, re-run the matching script and update the hard-coded miRNA name lists in the downstream target prediction scripts, then re-run target prediction.
 
-## Sources
+## Software versions
 
+R 4.6.2. Package versions are those locked in `renv.lock` at the root of the repository (`renv::restore()`).
+
+| R package | Version |
+| --- | --- |
+| dplyr | 1.2.1 |
+| tidylog | 1.1.0 |
+
+## Sources
 1. Xu TL, Sun YW, Feng XY, Zhou XN, Zheng B. Development of miRNA-based approaches to explore the interruption of mosquito-borne disease transmission. Front Cell Infect Microbiol. 2021;11:665444. doi:10.3389/fcimb.2021.665444

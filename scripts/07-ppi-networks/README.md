@@ -135,3 +135,14 @@ The 18 NDEx networks are:
 - [g7_aae-miR-3722-5p_per-mirna-down](https://www.ndexbio.org/viewer/networks/bbf63430-0461-11f2-a65b-005056ae3c32?accesskey=5227f1a0dc7ace3bef215b4ce7b72b1338832703bb484beffd8e2937bf21348f)
 - [g7_aae-miR-5108-5p_per-mirna-down](https://www.ndexbio.org/viewer/networks/bac14133-0462-11f2-a65b-005056ae3c32?accesskey=ce9e552e185da1068484eaf349715828499a2f08e607fa7a686f01ad3d9cabcb)
 - [g7_aal-miR-277-3p_per-mirna-down](https://www.ndexbio.org/viewer/networks/2f2e3f56-0463-11f2-a65b-005056ae3c32?accesskey=df399fc9afa846cfee4751872c8d2b8ed8282f6940791b40e5d6d0e7a1992e8d)
+
+## Software versions
+
+R 4.6.2. Package versions are those locked in `renv.lock` at the root of the repository (`renv::restore()`).
+
+| R package | Version |
+| --- | --- |
+| dplyr | 1.2.1 |
+| stringr | 1.6.0 |
+| tidylog | 1.1.0 |
+| tidyr | 1.3.2 |

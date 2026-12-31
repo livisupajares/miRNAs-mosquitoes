@@ -457,3 +457,26 @@ Rscript scripts/04-enrichment/04-tidying-results/02-add-protein-names.R
 ```
 
 `03-dedupe-fasta-records.py` without `--apply` only reports. Use `--apply` only after reading the report. The options of each script are explained in its header.
+
+## Software versions
+
+R 4.6.2. Package versions are those locked in `renv.lock` at the root of the repository (`renv::restore()`).
+
+| R package | Version |
+| --- | --- |
+| dplyr | 1.2.1 |
+| purrr | 1.3.0 |
+| readr | 2.2.0 |
+| readxl | 1.6.0 |
+| stringr | 1.6.0 |
+| tibble | 3.3.1 |
+| tidylog | 1.1.0 |
+| tidyr | 1.3.2 |
+
+Python 3.13.2. Package versions are those of `environment.yml` at the root of the repository.
+
+| Python package | Version |
+| --- | --- |
+| pandas | 2.2.3 |
+| requests | 2.32.3 |
+| tqdm | 4.67.1 |

@@ -251,3 +251,19 @@ python3 scripts/05-target-networks/category-evidence-citations.py
 -->
 
 The header of each script explains its input, its output and its settings.
+
+## Software versions
+
+R 4.6.2; Bioconductor 3.24. Package versions are those locked in `renv.lock` at the root of the repository (`renv::restore()`).
+
+| R package | Version |
+| --- | --- |
+| dplyr | 1.2.1 |
+| ggplot2 | 4.0.5 |
+| purrr | 1.3.0 |
+| RCy3 | 2.34.0 |
+| readr | 2.2.0 |
+| stringr | 1.6.0 |
+| tibble | 3.3.1 |
+| tidylog | 1.1.0 |
+| tidyr | 1.3.2 |

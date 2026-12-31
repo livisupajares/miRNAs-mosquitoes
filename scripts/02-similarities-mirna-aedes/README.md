@@ -211,8 +211,18 @@ The numbers in these paragraphs are to be checked against the CSV files before s
 - Not done: positive and negative controls (conserved miRNAs and shuffled sequences) and a Z-score against randomized sequences, which Raghava and Barton found tracks similarity better than percent identity for proteins [4].
 - A seed-based call does not test orthology and does not cover target recognition by the 3' end (section 5). No study of seed conservation in *Aedes* was found; the supporting studies are from mammals, teleosts and other metazoans.
 
-## Sources
+## Software versions
 
+R 4.6.2; Bioconductor 3.24. Package versions are those locked in `renv.lock` at the root of the repository (`renv::restore()`).
+
+| R package | Version |
+| --- | --- |
+| Biostrings | 2.82.0 |
+| ggmsa | 1.20.0 |
+| ggplot2 | 4.0.5 |
+| pwalign | 1.10.0 |
+
+## Sources
 1. Aboyoun P. Pairwise sequence alignments [Internet]. pwalign package vignette, Bioconductor 3.21; 2025 Jan 22 [cited 2026 Dec 30]. Available from: https://bioconductor.statistik.tu-dortmund.de/packages/3.21/bioc/vignettes/pwalign/inst/doc/PairwiseAlignments.pdf
 2. Aboyoun P, Gentleman R. pwalign: perform pairwise sequence alignments [Internet]. Bioconductor; [cited 2026 Dec 30]. doi:10.18129/B9.bioc.pwalign. Available from: https://bioconductor.org/packages/pwalign
 3. May ACW. Percent sequence identity: the need to be explicit. Structure. 2004;12(5):737-8. doi:10.1016/j.str.2004.04.001

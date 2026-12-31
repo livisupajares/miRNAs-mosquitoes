@@ -67,3 +67,14 @@ The 11 columns removed in the `aae` table because every value was `NA` are `comm
 
 - **Page structure:** the script finds the data by the html classes of the miRBase pages. If miRBase changes its pages, the script has to be updated.
 - **Re-running:** the tables reflect miRBase at the day of the scraping. A new run can differ from `aae-v23.csv` if miRBase was updated.
+
+## Software versions
+
+Python 3.13.2. Package versions are those of `environment.yml` at the root of the repository.
+
+| Python package | Version |
+| --- | --- |
+| beautifulsoup4 (imported as `bs4`) | 4.13.3 |
+| lxml | 5.3.1 |
+| pandas | 2.2.3 |
+| requests | 2.32.3 |
