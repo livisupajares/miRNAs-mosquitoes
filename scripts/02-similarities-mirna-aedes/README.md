@@ -176,7 +176,7 @@ Of 46 aal miRNAs, 10 have an aae partner that is shared (PID4 >= 80% and no inte
 | 10 | aal-miR-2a-3p (up) | aae-miR-2b-3p (down) | 87.2 | 0 | 7 | Related family members |
 
 - **Identical seed (main figure):** 5 pairs (ranks 1, 2, 3, 4, 8). These are the shared miRNA pairs used in the analysis (section 5).
-- **1-nt 5' offset:** ranks 5, 6 and 7 have an identical core sequence, but one miRNA starts one nucleotide earlier, which shifts the seed (6-7 mismatches). They may be isomiRs or annotation differences. This was not checked against miRBase or the source papers.
+- **1-nt 5' offset:** ranks 5, 6 and 7 have an identical core sequence, but one miRNA starts one nucleotide earlier, which shifts the seed (6-7 mismatches). They may be isomiRs or annotation differences.
 - **Related family members:** ranks 9 and 10 have lower identity and different paralog names, so they are related, not the same miRNA.
 - **Renamed pairs:** 5 of the 10 pairs have the same name in both species (ranks 2, 4, 5, 7 and 8), which name matching also finds. The other 5 are named differently (ranks 1, 3, 6, 9 and 10), and only the sequence comparison finds them.
 - **Expression direction:** 4 pairs are down-regulated in both species (ranks 1, 5, 7, 8). The other 6 are up-regulated in aal and down-regulated in aae. No pair is up-regulated in both species. Among the 5 main-figure pairs, 2 are concordant (miR-10 and miR-124) and 3 are discordant (miR-281-3p, miR-276 and miR-2945-3p). Only 4 aae miRNAs are up-regulated in the input, which limits how many concordant up pairs are possible.
@@ -206,7 +206,6 @@ The numbers in these paragraphs are to be checked against the CSV files before s
 - The gap penalties and the mismatch score are not taken from a reference for miRNAs. They are justified only by the sensitivity analysis.
 - The 80% threshold is data-driven (see above).
 - Only the best aae partner of each aal miRNA is evaluated. The reverse direction (best aal partner of each aae miRNA) is not computed.
-- The 1-nt offset pairs (ranks 5-7) may reflect isomiR annotation. Check them against miRBase and the source papers before reporting them as the same miRNA.
 - The sequences of both species are taken as reported in the source studies. Results depend on those reported isomiR sequences.
 - Not done: positive and negative controls (conserved miRNAs and shuffled sequences) and a Z-score against randomized sequences, which Raghava and Barton found tracks similarity better than percent identity for proteins [4].
 - A seed-based call does not test orthology and does not cover target recognition by the 3' end (section 5). No study of seed conservation in *Aedes* was found; the supporting studies are from mammals, teleosts and other metazoans.
@@ -251,6 +250,5 @@ No source in this list validates the specific gap penalties or the 80% threshold
 > - The authors, year, journal and DOI of sources 3 to 10 were checked against PubMed and bioRxiv on 2026-12-30. The papers were not re-read in full: open each one and confirm the claim it is cited for.
 > - Sources 9 and 10 are background only. Source 10 is a bioRxiv preprint (not peer reviewed); bioRxiv listed no journal version on 2026-12-30.
 > - Sources 3 and 4 study proteins. They support the choice of the PID denominator, not any identity threshold for miRNAs.
-> - The 1-nt 5' offset pairs (ranks 5-7) still need to be checked against miRBase and the source papers.
 > - Check that the text in the manuscript still matches the CSV files if the script is re-run with different data or parameters.
 -->

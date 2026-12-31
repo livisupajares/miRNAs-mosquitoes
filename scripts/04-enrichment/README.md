@@ -367,6 +367,52 @@ Terms flagged `is_immune_non_domain = yes` in the fused tables (these leave out 
 
 The other groups have none.
 
+### Tier classification of the G1 aae analysis
+<!--
+This analysis is described in the Google Doc "STRINGdb parameters" (the tabs on immune terms), not in the scripts of this folder.-->
+This step was done manually. It is summarised here so that the README holds the full method. <!--The supporting files are `immune_related_terms_aae_all_corrected_0.6.csv`, `graph_colour_terms_aae_all.csv` and `metadata_immune_term_files_aae_all.csv`, described in that document.-->
+
+For G1 of aae (corrected network of 1,998 proteins; export of 498 terms with rows merged at similarity >= 0.6) the terms were compared by description with a word list built from the literature: Toll, IMD, JAK-STAT, JNK, RNAi and siRNA, antimicrobial peptides, complement, melanization, phagocytosis, apoptosis, autophagy and general words for immunity and defence. Each term was assigned a tier:
+
+| Tier | Meaning | Use |
+| --- | --- | --- |
+| A | Pathway or effector named in the mosquito antiviral literature: STAT signalling, melanization, RNA silencing (2 terms) | Report |
+| B | Cellular process linked to antiviral defence, but broad or with partial support: JNK and MAPK, Wnt, apoptosis, phagocytosis, generic endocytosis | Report JNK (CL:5077), MAPK, Wnt and apoptosis with reservations; phagocytosis is optional |
+| C | Looks immune but is structural or non-specific: immunoglobulin-like domains, haemostasis, wounds and stress, transcription by RNA polymerase II | Do not report |
+| D | Immune candidates (Hippo, TGF-beta, Notch and EGFR) without antiviral evidence in mosquitoes in the literature reviewed | After literature review, only Notch had support |
+| P | Post-transcriptional regulation: RNA binding, translational repression, mRNA degradation, P-bodies and granules | Context of the miRNA layer |
+| M | Placeholder row for retrotransposons and mobile elements: no enriched term names them | Nothing to colour |
+
+Main findings of that analysis (values of the corrected network; genes / background is the number of proteins of the network with the term over the number of Aedes aegypti background proteins with the term):
+
+| Finding | Main term (genes / background) | FDR |
+| --- | --- | --- |
+| STAT signalling | GO:1904892 Regulation of receptor signaling pathway via STAT (14 / 28) | 4.1e-5 |
+| JNK signalling | CL:5077 JNK cascade (12 / 20) | 2.6e-4 |
+| RNA silencing | GO:0016441 Post-transcriptional gene silencing (21 / 71); related GO:0035278 (4 / 4, FDR 3.2e-3) | 1.8e-3 |
+| Melanization | GO:0035006 Melanization defense response (16 / 53) | 6.7e-3 |
+| Apoptosis | GO:0043067 Regulation of programmed cell death (57 / 249) | 1.1e-4 |
+| Phagocytosis | GO:0006911 Phagocytosis, engulfment (8 / 17) | 6.2e-3 |
+| Wnt signalling | aag04310 Wnt signaling pathway (25 / 74) | 1.7e-4 |
+| MAPK signalling | aag04013 MAPK signaling pathway - fly (23 / 75) | 1.7e-3 |
+
+The Toll (KEGG aag04620) and Reactome apoptosis (MAP-109581) terms that appeared in the first run no longer met FDR <= 0.01 after the network correction and are not reported. The list has no terms for the IMD pathway, antimicrobial peptides, complement, response to virus, defense response or innate immune response. Many targets lack annotation, so the absence does not show that those genes are not targets. G1 pools up- and down-regulated miRNAs, so the enrichment does not indicate direction.
+
+Literature used for the tiers (full references in [References](#references)):
+
+- JAK-STAT against dengue: [4, 5].
+- JNK pathway, complement and apoptosis: [6, 9].
+- RNA silencing (Dicer-2, siRNA, Argonaute 2): [7-9].
+- Phagocytosis and haemocytes: [10].
+- Wnt and MAPK: [11, 12].
+- Melanization: [29].
+- Toll (not reported after the correction): [13]. IMD: [14].
+- General reviews: [15, 16].
+- Tier P, miRNAs of Aedes in arbovirus infection: [17-22].
+- Tier M, endogenous viral elements, piRNAs and transposable elements: [23-28].
+
+References 11, 13 and 15 are older than five years and are kept as foundational works for their pathway. Reference 29 is a book chapter and is not indexed in PubMed.
+
 ## Output files and columns
 
 There is one row per protein of each enriched term, so a term appears many times.
@@ -457,6 +503,40 @@ Rscript scripts/04-enrichment/04-tidying-results/02-add-protein-names.R
 ```
 
 `03-dedupe-fasta-records.py` without `--apply` only reports. Use `--apply` only after reading the report. The options of each script are explained in its header.
+
+## References
+
+Vancouver style. Each entry was checked in PubMed (author, title, year and DOI), except reference 29, a book chapter checked through its DOI and publisher records.
+
+1. Szklarczyk D, Nastou K, Koutrouli M, Kirsch R, Mehryary F, Hachilif R, et al. The STRING database in 2025: protein networks with directionality of regulation. Nucleic Acids Res. 2025;53(D1):D730-7. doi:10.1093/nar/gkae1113
+2. Cantalapiedra CP, Hernández-Plaza A, Letunic I, Bork P, Huerta-Cepas J. eggNOG-mapper v2: functional annotation, orthology assignments, and domain prediction at the metagenomic scale. Mol Biol Evol. 2021;38(12):5825-9. doi:10.1093/molbev/msab293
+3. Huerta-Cepas J, Szklarczyk D, Heller D, Hernández-Plaza A, Forslund SK, Cook H, et al. eggNOG 5.0: a hierarchical, functionally and phylogenetically annotated orthology resource based on 5090 organisms and 2502 viruses. Nucleic Acids Res. 2019;47(D1):D309-14. doi:10.1093/nar/gky1085
+4. Souza-Neto JA, Sim S, Dimopoulos G. An evolutionary conserved function of the JAK-STAT pathway in anti-dengue defense. Proc Natl Acad Sci U S A. 2009;106(42):17841-6. doi:10.1073/pnas.0905006106
+5. Jupatanakul N, Sim S, Angleró-Rodríguez YI, Souza-Neto J, Das S, Poti KE, et al. Engineered Aedes aegypti JAK/STAT Pathway-Mediated Immunity to Dengue Virus. PLoS Negl Trop Dis. 2017;11(1):e0005187. doi:10.1371/journal.pntd.0005187
+6. Chowdhury A, Modahl CM, Tan ST, Wong Wei Xiang B, Missé D, Vial T, et al. JNK pathway restricts DENV2, ZIKV and CHIKV infection by activating complement and apoptosis in mosquito salivary glands. PLoS Pathog. 2020;16(8):e1008754. doi:10.1371/journal.ppat.1008754
+7. Samuel GH, Pohlenz T, Dong Y, Coskun N, Adelman ZN, Dimopoulos G, et al. RNA interference is essential to modulating the pathogenesis of mosquito-borne viruses in the yellow fever mosquito Aedes aegypti. Proc Natl Acad Sci U S A. 2023;120(11):e2213701120. doi:10.1073/pnas.2213701120
+8. Dong Y, Dong S, Dizaji NB, Rutkowski N, Pohlenz T, Myles K, et al. The Aedes aegypti siRNA pathway mediates broad-spectrum defense against human pathogenic viruses and modulates antibacterial and antifungal defenses. PLoS Biol. 2022;20(6):e3001668. doi:10.1371/journal.pbio.3001668
+9. Dong S, Dimopoulos G. Aedes aegypti Argonaute 2 controls arbovirus infection and host mortality. Nat Commun. 2023;14(1):5773. doi:10.1038/s41467-023-41370-y
+10. Cardoso-Jaime V, Tikhe CV, Tavadia M, Dimopoulos G. Aedes aegypti Hemocytes Mediate Antiviral Immunity. Int J Mol Sci. 2025;26(18):8779. doi:10.3390/ijms26188779
+11. Behura SK, Gomez-Machorro C, Harker BW, deBruyn B, Lovin DD, Hemme RR, et al. Global cross-talk of genes of the mosquito Aedes aegypti in response to dengue virus infection. PLoS Negl Trop Dis. 2011;5(11):e1385. doi:10.1371/journal.pntd.0001385
+12. Smith CB, Hodges NF, Kading RC, Campbell CL. Dishevelled Has Anti-Viral Activity in Rift Valley Fever Virus Infected Aedes aegypti. Viruses. 2023;15(11):2140. doi:10.3390/v15112140
+13. Xi Z, Ramirez JL, Dimopoulos G. The Aedes aegypti toll pathway controls dengue virus infection. PLoS Pathog. 2008;4(7):e1000098. doi:10.1371/journal.ppat.1000098
+14. Russell TA, Ayaz A, Davidson AD, Fernandez-Sesma A, Maringer K. Imd pathway-specific immune assays reveal NF-κB stimulation by viral RNA PAMPs in Aedes aegypti Aag2 cells. PLoS Negl Trop Dis. 2021;15(2):e0008524. doi:10.1371/journal.pntd.0008524
+15. Sim S, Jupatanakul N, Dimopoulos G. Mosquito immunity against arboviruses. Viruses. 2014;6(11):4479-504. doi:10.3390/v6114479
+16. Lee WS, Webster JA, Madzokere ET, Stephenson EB, Herrero LJ. Mosquito antiviral defense mechanisms: a delicate balance between innate immunity and persistent viral infection. Parasit Vectors. 2019;12(1):165. doi:10.1186/s13071-019-3433-8
+17. Yen PS, Chen CH, Sreenu V, Kohl A, Failloux AB. Assessing the Potential Interactions between Cellular miRNA and Arboviral Genomic RNA in the Yellow Fever Mosquito, Aedes aegypti. Viruses. 2019;11(6):540. doi:10.3390/v11060540
+18. Miesen P, Ivens A, Buck AH, van Rij RP. Small RNA Profiling in Dengue Virus 2-Infected Aedes Mosquito Cells Reveals Viral piRNAs and Novel Host miRNAs. PLoS Negl Trop Dis. 2016;10(2):e0004452. doi:10.1371/journal.pntd.0004452
+19. Saldaña MA, Etebari K, Hart CE, Widen SG, Wood TG, Thangamani S, et al. Zika virus alters the microRNA expression profile and elicits an RNAi response in Aedes aegypti mosquitoes. PLoS Negl Trop Dis. 2017;11(7):e0005760. doi:10.1371/journal.pntd.0005760
+20. She L, Shi M, Cao T, Yuan H, Wang R, Wang W, et al. Wolbachia mediates crosstalk between miRNA and Toll pathways to enhance resistance to dengue virus in Aedes aegypti. PLoS Pathog. 2024;20(6):e1012296. doi:10.1371/journal.ppat.1012296
+21. Su J, Wang G, Li C, Xing D, Yan T, Zhu X, et al. Screening for differentially expressed miRNAs in Aedes albopictus (Diptera: Culicidae) exposed to DENV-2 and their effect on replication of DENV-2 in C6/36 cells. Parasit Vectors. 2019;12(1):44. doi:10.1186/s13071-018-3261-2
+22. Li Y, Cui C, Ding J, Wang Y, Yun J, Li F, et al. Host serum-circulating flavivirus NS1 co-opts mosquito miRNA processing to suppress early immune defense. Nat Commun. 2026;17(1). doi:10.1038/s41467-026-72631-1
+23. Whitfield ZJ, Dolan PT, Kunitomi M, Tassetto M, Seetin MG, Oh S, et al. The Diversity, Structure, and Function of Heritable Adaptive Immunity Sequences in the Aedes aegypti Genome. Curr Biol. 2017;27(22):3511-3519.e7. doi:10.1016/j.cub.2017.09.067
+24. Palatini U, Miesen P, Carballar-Lejarazu R, Ometto L, Rizzo E, Tu Z, et al. Comparative genomics shows that viral integrations are abundant and express piRNAs in the arboviral vectors Aedes aegypti and Aedes albopictus. BMC Genomics. 2017;18(1):512. doi:10.1186/s12864-017-3903-3
+25. Suzuki Y, Baidaliuk A, Miesen P, Frangeul L, Crist AB, Merkling SH, et al. Non-retroviral endogenous viral element limits cognate virus replication in Aedes aegypti ovaries. Curr Biol. 2020;30(18):3495-506.e6. doi:10.1016/j.cub.2020.06.057
+26. Ter Horst AM, Nigg JC, Dekker FM, Falk BW. Endogenous viral elements are widespread in arthropod genomes and commonly give rise to PIWI-interacting RNAs. J Virol. 2019;93(6):e02124-18. doi:10.1128/JVI.02124-18
+27. Garambois C, Boulesteix M, Fablet M. Effects of arboviral infections on transposable element transcript levels in Aedes aegypti. Genome Biol Evol. 2024;16(5):evae092. doi:10.1093/gbe/evae092
+28. Blair CD. Deducing the role of virus genome-derived PIWI-associated RNAs in the mosquito-arbovirus arms race. Front Genet. 2019;10:1114. doi:10.3389/fgene.2019.01114
+29. Nakhleh J, El Moussawi L, Osta MA. The melanization response in insect immunity. Adv Insect Physiol. 2017;52:83-109. doi:10.1016/bs.aiip.2016.11.002
 
 ## Software versions
 
