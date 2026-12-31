@@ -14,3 +14,4 @@ databases/02-target-prediction/00-miRNAconsTarget/aae_up/datos_secuenciacion.ods
 /results/04-target-networks/node-categories/node_categories_citations.csv
 /scripts/05-target-networks/category-evidence-citations.py
 /figures/fdr-plots
+/scripts/01-isolating-mature-sequences/README.pdf
